@@ -8,8 +8,7 @@ import { Card, CardContent } from "@/components/ui/Card"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
 import LatestNotificationsSection from "@/components/common/LatestNotificationsSection"
-import { settingsAPI, sliderAPI, feedbackAPI, govResultsAPI, latestJobsAPI, sarkariAdmitCardAPI, examsAPI } from "@/lib/api"
-import api from "@/lib/api"
+import { settingsAPI, sliderAPI, feedbackAPI } from "@/lib/api"
 import { useRouter } from "next/navigation"
 import {
   BookOpen,
@@ -56,11 +55,6 @@ export default function HomePage() {
   const { data: settingsData } = useQuery(["settings"], () => settingsAPI.getSettings())
   const { data: slidersData, isLoading: slidersLoading } = useQuery(["sliders"], () => sliderAPI.getSliders())
   const { data: feedbackData } = useQuery(["approved-feedback"], feedbackAPI.getApproved)
-  const { data: govResultsData } = useQuery(["gov-results"], () => govResultsAPI.getGovResults({ limit: 6 }))
-  const { data: latestJobsData } = useQuery(["latest-jobs"], () => latestJobsAPI.getLatestJobs({ limit: 6 }))
-  const { data: sarkariAdmitCardsData } = useQuery(["sarkari-admit-cards"], () => sarkariAdmitCardAPI.getSarkariAdmitCards({ limit: 6 }))
-  const { data: examsData } = useQuery(["exams"], () => examsAPI.getExams({ limit: 12 }))
-
   const settings = settingsData?.data?.settings
   const sliders = slidersData?.data?.sliders || []
   const feedback = feedbackData?.data?.feedback || []
@@ -71,36 +65,6 @@ export default function HomePage() {
     mockTests: settings?.heroStats?.mockTests !== undefined ? Number(settings.heroStats.mockTests).toLocaleString() : "0",
     questions: settings?.heroStats?.questions !== undefined ? Number(settings.heroStats.questions).toLocaleString() : "0"
   }
-
-  // Fallback rich updates if DB empty
-  const defaultLatestExams = [
-    { id: "up-police-constable", title: "UP Police Constable 2026 Full Mock Test", subtitle: "150 Questions • 300 Marks", link: "/exams" },
-    { id: "ssc-cgl-tier1", title: "SSC CGL 2026 Tier-1 All India Live Test", subtitle: "100 Questions • 200 Marks", link: "/exams" },
-    { id: "rrb-ntpc-cbt1", title: "Railway RRB NTPC CBT-1 Mega Mock", subtitle: "100 Questions • 90 Mins", link: "/exams" }
-  ]
-
-  const defaultAdmitCards = [
-    { id: "1", title: "SSC GD Constable 2026 Admit Card Out", link: "/admitcards", date: "Available Now" },
-    { id: "2", title: "Railway RPF Sub-Inspector Hall Ticket", link: "/admitcards", date: "Release: Live" },
-    { id: "3", title: "UPSSSC PET 2026 Exam City Slip", link: "/admitcards", date: "Download Direct" }
-  ]
-
-  const defaultJobs = [
-    { id: "1", title: "UP Police 60,244 Constable Recruitment", link: "/latest-jobs", lastDate: "Apply Active" },
-    { id: "2", title: "SSC CGL 2026 (17,727 Vacancies) Form", link: "/latest-jobs", lastDate: "Online Form" },
-    { id: "3", title: "Railway RRB ALP & Technician 18,799 Posts", link: "/latest-jobs", lastDate: "Apply Now" }
-  ]
-
-  const defaultGovResults = [
-    { id: "1", title: "SSC CHSL 2025 Tier-1 Final Result Declared", link: "/results", date: "Merit List PDF" },
-    { id: "2", title: "Bihar Police SI Preliminary Result & Cutoff", link: "/results", date: "Cutoff Marks" },
-    { id: "3", title: "IBPS Clerk Prelims 2025 Scorecard Live", link: "/results", date: "Scorecard Out" }
-  ]
-
-  const govResults = (govResultsData?.data?.govResults && govResultsData.data.govResults.length > 0) ? govResultsData.data.govResults : defaultGovResults
-  const latestJobs = (latestJobsData?.data?.latestJobs && latestJobsData.data.latestJobs.length > 0) ? latestJobsData.data.latestJobs : defaultJobs
-  const sarkariAdmitCards = (sarkariAdmitCardsData?.data?.admitCards && sarkariAdmitCardsData.data.admitCards.length > 0) ? sarkariAdmitCardsData.data.admitCards : defaultAdmitCards
-  const realExams = (examsData?.data?.exams && examsData.data.exams.length > 0) ? examsData.data.exams : defaultLatestExams
 
   // Rich Curated Popular Exams List
   const allPopularExams = [
