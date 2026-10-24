@@ -547,113 +547,157 @@ export default function HomePage() {
       </section>
 
       {/* 4. Interactive Popular Mock Tests with Category Tabs */}
-      <section className="py-12 sm:py-20">
+      <section className="py-10 sm:py-20 bg-slate-50/60 dark:bg-slate-950/40">
         <div className="container mx-auto px-4">
 
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold text-xs uppercase tracking-wider mb-3">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-bold text-xs uppercase tracking-wider mb-2.5">
               <Sparkles className="h-3.5 w-3.5" /> High-Yield Preparation
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white">
-              Popular Online Mock Test Series
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Popular Online <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">Mock Test Series</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-2">
+            <p className="text-xs sm:text-base text-slate-600 dark:text-slate-400 mt-2 max-w-xl mx-auto">
               Latest pattern, negative marking aur previous year question papers par aadharit mock tests.
             </p>
 
             {/* Category Filter Pills (Horizontal scrollable strip on mobile, wrapped on desktop) */}
-            <div className="flex items-center overflow-x-auto no-scrollbar gap-2 mt-6 py-2 px-1 justify-start sm:justify-center sm:flex-wrap">
+            <div className="flex items-center overflow-x-auto no-scrollbar gap-2 mt-5 sm:mt-7 py-1 px-1 justify-start sm:justify-center sm:flex-wrap">
               {[
-                { id: "all", label: "All Exams" },
-                { id: "police", label: "Police & Defence" },
-                { id: "ssc", label: "SSC Exams" },
-                { id: "railway", label: "Railway (RRB)" },
-                { id: "banking", label: "Banking" },
-                { id: "state", label: "State PCS / SI" }
+                { id: "all", label: "All Exams", icon: "🔥" },
+                { id: "police", label: "Police & Defence", icon: "👮" },
+                { id: "ssc", label: "SSC Exams", icon: "🏛️" },
+                { id: "railway", label: "Railway (RRB)", icon: "🚆" },
+                { id: "banking", label: "Banking", icon: "🏦" },
+                { id: "state", label: "State PCS / SI", icon: "⚖️" }
               ].map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 whitespace-nowrap ${selectedCategory === cat.id
-                    ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/25 scale-105"
-                    : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-800"
-                    }`}
+                  className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 whitespace-nowrap flex items-center gap-1.5 active:scale-95 ${
+                    selectedCategory === cat.id
+                      ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md shadow-indigo-500/25 ring-2 ring-indigo-500/30 scale-[1.02]"
+                      : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-800 shadow-xs"
+                  }`}
                 >
-                  {cat.label}
+                  <span className="text-sm">{cat.icon}</span>
+                  <span>{cat.label}</span>
                 </button>
               ))}
             </div>
-
           </div>
 
           {/* Mock Test Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {filteredExams.map((exam) => (
               <div
                 key={exam.id}
-                className="group relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between"
+                className="group relative rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 sm:hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
               >
+                {/* Mobile Left Colored Accent Line */}
+                <div className={`sm:hidden absolute top-0 left-0 bottom-0 w-1.5 bg-gradient-to-b ${exam.color}`} />
+
                 <div>
                   {/* Top Bar: Category & Badge */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+                  <div className="flex items-center justify-between gap-2 mb-3 pl-1 sm:pl-0">
+                    <span className="text-[10px] sm:text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 sm:px-2.5 py-0.5 rounded-md">
                       {exam.categoryName}
                     </span>
-                    <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-900/50">
+                    <span className="text-[10px] sm:text-[11px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/50 px-2 py-0.5 rounded-full border border-amber-200 dark:border-amber-900/50">
                       {exam.badge}
                     </span>
                   </div>
 
                   {/* Title & Icon Header */}
-                  <div className="flex items-start gap-3 mb-4">
+                  <div className="flex items-center sm:items-start gap-3 mb-3.5 pl-1 sm:pl-0">
                     <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${exam.color} flex items-center justify-center text-white flex-shrink-0 shadow-md group-hover:scale-105 transition-transform`}>
                       <BookOpen className="h-5 w-5" />
                     </div>
-                    <div>
-                      <h3 className="font-bold text-base text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors leading-snug line-clamp-1 sm:line-clamp-2">
                         {exam.title}
                       </h3>
-                      <div className="flex items-center gap-1 text-xs text-amber-500 font-semibold mt-0.5">
-                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                        <span>{exam.rating}</span>
-                        <span className="text-slate-400">({exam.attempts} attempts)</span>
+                      <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <span className="flex items-center gap-0.5 text-amber-500 font-bold">
+                          <Star className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-amber-400 text-amber-400" />
+                          <span>{exam.rating}</span>
+                        </span>
+                        <span>•</span>
+                        <span className="truncate">{exam.attempts} attempts</span>
+                        <span className="hidden sm:inline">•</span>
+                        <span className="hidden sm:inline font-semibold text-emerald-600 dark:text-emerald-400">{exam.mockTestCount}</span>
                       </div>
                     </div>
                   </div>
 
-                  {/* Test Metadata Specs */}
-                  <div className="grid grid-cols-3 gap-2 py-3 px-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-center mb-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    <div>
-                      <p className="text-[10px] text-slate-400 font-normal">Questions</p>
-                      <p className="font-bold">{exam.questionsCount}</p>
+                  {/* Test Metadata Specs (Horizontal compact bar on mobile & desktop) */}
+                  <div className="flex items-center justify-between py-2 px-2.5 sm:px-3 rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 text-center mb-2.5 sm:mb-4 text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <div className="flex-1 flex flex-col items-center justify-center">
+                      <div className="flex items-center gap-1 text-[10px] text-slate-400 font-medium">
+                        <FileText className="h-3 w-3 text-indigo-500" />
+                        <span>Questions</span>
+                      </div>
+                      <p className="font-extrabold text-slate-900 dark:text-white mt-0.5 text-xs sm:text-sm">{exam.questionsCount}</p>
                     </div>
-                    <div className="border-x border-slate-200 dark:border-slate-700">
-                      <p className="text-[10px] text-slate-400 font-normal">Max Marks</p>
-                      <p className="font-bold">{exam.maxMarks}</p>
+
+                    <div className="w-[1px] h-6 bg-slate-200 dark:bg-slate-700/80" />
+
+                    <div className="flex-1 flex flex-col items-center justify-center">
+                      <div className="flex items-center gap-1 text-[10px] text-slate-400 font-medium">
+                        <Award className="h-3 w-3 text-purple-500" />
+                        <span>Marks</span>
+                      </div>
+                      <p className="font-extrabold text-slate-900 dark:text-white mt-0.5 text-xs sm:text-sm">{exam.maxMarks}</p>
                     </div>
-                    <div>
-                      <p className="text-[10px] text-slate-400 font-normal">Duration</p>
-                      <p className="font-bold">{exam.timeMinutes}</p>
+
+                    <div className="w-[1px] h-6 bg-slate-200 dark:bg-slate-700/80" />
+
+                    <div className="flex-1 flex flex-col items-center justify-center">
+                      <div className="flex items-center gap-1 text-[10px] text-slate-400 font-medium">
+                        <Clock className="h-3 w-3 text-emerald-500" />
+                        <span>Duration</span>
+                      </div>
+                      <p className="font-extrabold text-slate-900 dark:text-white mt-0.5 text-xs sm:text-sm">{exam.timeMinutes}</p>
                     </div>
                   </div>
                 </div>
 
-                {/* Card CTA */}
-                <Link href={exam.link} className="block mt-2">
-                  <Button className="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-xs sm:text-sm shadow-md group-hover:shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
-                    <Play className="h-3.5 w-3.5 fill-white" />
-                    Start Mock Test
-                  </Button>
-                </Link>
+                {/* Bottom Row / Card CTA */}
+                <div className="pt-2 sm:pt-1 border-t border-slate-100 dark:border-slate-800/60 mt-1">
+                  {/* Mobile Compact Action Bar (Single horizontal row) */}
+                  <div className="flex sm:hidden items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
+                      <span>Free Test Available</span>
+                    </div>
+
+                    <Link href={exam.link} className="flex-shrink-0">
+                      <Button size="sm" className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-xs shadow-md shadow-indigo-600/20 flex items-center gap-1.5 active:scale-95">
+                        <Play className="h-3 w-3 fill-white" />
+                        Start Test
+                      </Button>
+                    </Link>
+                  </div>
+
+                  {/* Desktop Action Bar */}
+                  <div className="hidden sm:block">
+                    <Link href={exam.link} className="block">
+                      <Button className="w-full py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-indigo-600/15 group-hover:shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
+                        <Play className="h-3.5 w-3.5 fill-white" />
+                        Start Mock Test
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
 
               </div>
             ))}
           </div>
 
           {/* View All Button */}
-          <div className="text-center mt-10">
+          <div className="text-center mt-8 sm:mt-12">
             <Link href="/exams">
-              <Button size="lg" variant="outline" className="rounded-xl px-8 py-6 font-bold border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40">
+              <Button size="lg" variant="outline" className="rounded-xl px-7 sm:px-8 py-5 sm:py-6 font-extrabold border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 shadow-sm active:scale-95 transition-all">
                 View All 650+ Mock Tests <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
             </Link>
