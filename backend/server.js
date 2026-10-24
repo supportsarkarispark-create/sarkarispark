@@ -15,7 +15,6 @@ const {
   resultRoutes,
   paymentRoutes,
   adminRoutes,
-  admitCardRoutes,
   settingsRoutes,
   govResultsRoutes,
   sliderRoutes,
@@ -27,7 +26,6 @@ const {
   studyMaterialRoutes,
   latestJobRoutes,
   mediaRoutes,
-  sarkariAdmitCardRoutes,
   feedbackRoutes,
   couponRoutes,
   sarkariWorkRoutes
@@ -89,7 +87,6 @@ app.use('/api/questions', questionRoutes);
 app.use('/api/results', resultRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
-app.use('/api/admitcards', admitCardRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/gov-results', govResultsRoutes);
 app.use('/api/sliders', sliderRoutes);
@@ -101,7 +98,6 @@ app.use('/api/exam-categories', examCategoryRoutes);
 app.use('/api/study-materials', studyMaterialRoutes);
 app.use('/api/latest-jobs', latestJobRoutes);
 app.use('/api/media', mediaRoutes);
-app.use('/api/sarkari-admit-cards', sarkariAdmitCardRoutes);
 app.use('/api/feedback', feedbackRoutes);
 app.use('/api/coupons', couponRoutes);
 app.use('/api/sarkari-works', sarkariWorkRoutes);

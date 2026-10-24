@@ -15,8 +15,4 @@ router.delete('/users/:id', protect, adminOnly, adminController.deleteUser);
 // Payment management
 router.get('/payments', protect, adminOnly, adminController.getAllPayments);
 
-// Admit Card management
-router.get('/admitcards', protect, adminOnly, adminController.getAllAdmitCards);
-router.post('/admitcards', protect, adminOnly, adminController.generateAdmitCards);
-
 module.exports = router;

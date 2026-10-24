@@ -246,7 +246,7 @@ export default function AccountPage() {
             </Link>
 
             <Link
-              href="/admitcards"
+              href="/sarkari-kam"
               className="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-cyan-500/5 to-transparent border border-cyan-500/20 hover:border-cyan-500/40 transition-all flex flex-col justify-between group"
             >
               <div className="w-9 h-9 rounded-xl bg-cyan-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform mb-2">
@@ -254,10 +254,10 @@ export default function AccountPage() {
               </div>
               <div>
                 <p className="font-extrabold text-sm text-slate-900 dark:text-white group-hover:text-cyan-600 transition-colors">
-                  Admit Cards
+                  Sarkari Kam
                 </p>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                  Direct Hall Ticket Download
+                  Govt Schemes & Services
                 </p>
               </div>
             </Link>

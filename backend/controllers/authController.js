@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 const { validationResult } = require('express-validator');
-const { User, Media, Result, Payment, AdmitCard } = require('../models');
+const { User, Media, Result, Payment } = require('../models');
 const { generateToken, generatePaymentToken } = require('../middleware/auth');
 const { isUserPaid } = require('../utils/subscriptionHelper');
 const { ErrorResponse } = require('../middleware/errorHandler');
@@ -437,7 +437,6 @@ exports.deleteAccount = async (req, res, next) => {
     // Cascade delete all related data
     await Result.deleteMany({ userId: user._id });
     await Payment.deleteMany({ userId: user._id });
-    await AdmitCard.deleteMany({ userId: user._id });
 
     // Delete the user
     await user.deleteOne();

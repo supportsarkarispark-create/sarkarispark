@@ -146,20 +146,6 @@ export const adminAPI = {
 
   // Payments
   getPayments: (params?: any) => api.get("/admin/payments", { params }),
-
-  // Admit Cards
-  getAdmitCards: (params?: any) => api.get("/admin/admitcards", { params }),
-  generateAdmitCards: (data: any) => api.post("/admin/admitcards", data),
-  deleteAdmitCard: (id: string) => api.delete(`/admin/admitcards/${id}`),
-}
-
-// Admit Cards API
-export const admitCardsAPI = {
-  getMyAdmitCards: () => api.get("/admitcards"),
-  getAdmitCard: (id: string) => api.get(`/admitcards/${id}`),
-  downloadAdmitCard: (id: string) => api.get(`/admitcards/${id}/download`),
-  searchAdmitCard: (rollNumber: string, examId: string) =>
-    api.get("/admitcards/search", { params: { rollNumber, examId } }),
 }
 
 // Settings API
@@ -322,13 +308,6 @@ export const feedbackAPI = {
   delete: (id: string) => api.delete(`/feedback/${id}`),
   toggleApproval: (id: string) => api.patch(`/feedback/${id}/approve`),
   toggleFeatured: (id: string) => api.patch(`/feedback/${id}/feature`),
-}
-
-// Sarkari Admit Card API
-export const sarkariAdmitCardAPI = {
-  getSarkariAdmitCards: (params?: any) => api.get("/sarkari-admit-cards", { params }),
-  getSarkariAdmitCard: (id: string) => api.get(`/sarkari-admit-cards/${id}`),
-  getAllSarkariAdmitCardsAdmin: () => api.get("/sarkari-admit-cards/admin/all"),
 }
 
 // Sarkari Works API

@@ -4,7 +4,6 @@ const questionController = require('./questionController');
 const resultController = require('./resultController');
 const paymentController = require('./paymentController');
 const adminController = require('./adminController');
-const admitCardController = require('./admitCardController');
 const settingsController = require('./settingsController');
 const govResultController = require('./govResultController');
 const sliderController = require('./sliderController');
@@ -14,7 +13,6 @@ const computerCourseResultController = require('./computerCourseResultController
 const examCategoryController = require('./examCategoryController');
 const studyMaterialController = require('./studyMaterialController');
 const latestJobController = require('./latestJobController');
-const sarkariAdmitCardController = require('./sarkariAdmitCardController');
 const couponController = require('./couponController');
 const sarkariWorkController = require('./sarkariWorkController');
 
@@ -25,7 +23,6 @@ module.exports = {
   resultController,
   paymentController,
   adminController,
-  admitCardController,
   settingsController,
   govResultController,
   sliderController,
@@ -35,7 +32,6 @@ module.exports = {
   examCategoryController,
   studyMaterialController,
   latestJobController,
-  sarkariAdmitCardController,
   couponController,
   sarkariWorkController
 };

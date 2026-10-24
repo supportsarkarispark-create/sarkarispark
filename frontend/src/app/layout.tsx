@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     template: "%s | Sarkari Spark",
   },
   description:
-    "India's leading government exam preparation platform. Free & Premium Mock Tests for SSC CGL, GD, CHSL, Railway RRB NTPC, Group D, Banking IBPS PO, State Police & Teaching Exams with All-India Rank, Latest Jobs, Admit Card & Result updates.",
+    "India's leading government exam preparation platform. Free & Premium Mock Tests for SSC CGL, GD, CHSL, Railway RRB NTPC, Group D, Banking IBPS PO, State Police & Teaching Exams with All-India Rank, Latest Jobs & Result updates.",
   keywords: [
     "Sarkari Spark",
     "sarkari exam mock test",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "State Police exam test series",
     "sarkari result",
     "latest sarkari naukri 2026",
-    "sarkari admit card",
+    "sarkari yojna services",
     "bilingual mock tests hindi english",
     "all india rank test series",
   ],
@@ -98,7 +98,7 @@ export default function RootLayout({
         url: siteUrl,
         name: "Sarkari Spark",
         description:
-          "Government Exam Mock Tests, Test Series, Latest Govt Jobs, Results & Admit Cards",
+          "Government Exam Mock Tests, Test Series, Latest Govt Jobs & Results",
         publisher: {
           "@id": `${siteUrl}/#organization`,
         },

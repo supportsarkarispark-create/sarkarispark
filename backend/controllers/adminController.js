@@ -1,4 +1,4 @@
-const { User, Exam, Question, Result, Payment, AdmitCard, Media } = require('../models');
+const { User, Exam, Question, Result, Payment, Media } = require('../models');
 
 // @desc    Get admin dashboard stats
 // @route   GET /api/admin/dashboard
@@ -256,7 +256,6 @@ exports.deleteUser = async (req, res, next) => {
     // Cascade delete all related data
     await Result.deleteMany({ userId: user._id });
     await Payment.deleteMany({ userId: user._id });
-    await AdmitCard.deleteMany({ userId: user._id });
 
     // Delete the user
     await user.deleteOne();
@@ -443,99 +442,3 @@ exports.getAnalytics = async (req, res, next) => {
   }
 };
 
-// @desc    Generate admit cards
-// @route   POST /api/admin/admitcards
-// @access  Private/Admin
-exports.generateAdmitCards = async (req, res, next) => {
-  try {
-    const { examId, userIds, examDetails, instructions, itemsToBring } = req.body;
-
-    // Verify exam exists
-    const exam = await Exam.findById(examId);
-    if (!exam) {
-      return res.status(404).json({
-        success: false,
-        message: 'Exam not found'
-      });
-    }
-
-    const generatedAdmitCards = [];
-
-    for (const userId of userIds) {
-      const user = await User.findById(userId);
-      if (!user) continue;
-
-      // Generate roll number for this exam
-      const rollNumber = `SS${exam._id.toString().slice(-6)}${user._id.toString().slice(-6)}`;
-      const registrationNumber = `REG${Date.now()}${user._id.toString().slice(-4)}`;
-
-      // Check if admit card already exists
-      const existingAdmitCard = await AdmitCard.findOne({ userId, examId });
-      if (existingAdmitCard) {
-        continue;
-      }
-
-      const admitCard = await AdmitCard.create({
-        userId,
-        examId,
-        rollNumber,
-        registrationNumber,
-        candidateName: user.name,
-        dateOfBirth: req.body.dateOfBirth || new Date(),
-        gender: req.body.gender || 'Male',
-        category: req.body.category || 'General',
-        examDetails,
-        instructions: instructions || [],
-        itemsToBring: itemsToBring || [],
-        isGenerated: true,
-        generatedAt: new Date(),
-        generatedBy: req.user.id
-      });
-
-      generatedAdmitCards.push(admitCard);
-    }
-
-    res.status(201).json({
-      success: true,
-      count: generatedAdmitCards.length,
-      message: `${generatedAdmitCards.length} admit cards generated successfully`,
-      admitCards: generatedAdmitCards
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-// @desc    Get all admit cards
-// @route   GET /api/admin/admitcards
-// @access  Private/Admin
-exports.getAllAdmitCards = async (req, res, next) => {
-  try {
-    const { page = 1, limit = 20, examId, status } = req.query;
-    const skip = (parseInt(page) - 1) * parseInt(limit);
-
-    const query = {};
-    if (examId) query.examId = examId;
-    if (status) query.status = status;
-
-    const admitCards = await AdmitCard.find(query)
-      .populate('userId', 'name email')
-      .populate('examId', 'title')
-      .sort({ createdAt: -1 })
-      .skip(skip)
-      .limit(parseInt(limit));
-
-    const total = await AdmitCard.countDocuments(query);
-
-    res.status(200).json({
-      success: true,
-      count: admitCards.length,
-      total,
-      page: parseInt(page),
-      pages: Math.ceil(total / parseInt(limit)),
-      admitCards
-    });
-  } catch (error) {
-    next(error);
-  }
-};

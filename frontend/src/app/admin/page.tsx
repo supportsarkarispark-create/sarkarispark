@@ -431,17 +431,6 @@ export default function AdminDashboard() {
       accent: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300",
     },
     {
-      id: "admitcards",
-      title: "Admit Cards",
-      subtitle: "Hall tickets, city slips & call letters",
-      href: "/admin/admitcards",
-      category: "recruitment",
-      categoryName: "Sarkari Recruitment Hub",
-      icon: Award,
-      color: "from-emerald-600 to-green-700",
-      accent: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300",
-    },
-    {
       id: "gov-results",
       title: "Govt Results",
       subtitle: "Official exam cutoffs & final merit lists",

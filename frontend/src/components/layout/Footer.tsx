@@ -42,7 +42,6 @@ export default function Footer() {
       { label: "Computer Courses", href: "/courses" },
       { label: "Mock Tests", href: "/exams" },
       { label: "Latest Jobs", href: "/latest-jobs" },
-      { label: "Admit Card", href: "/admitcards" },
       { label: "Result", href: "/results" },
       { label: "Sarkari Kam", href: "/sarkari-kam" },
     ],

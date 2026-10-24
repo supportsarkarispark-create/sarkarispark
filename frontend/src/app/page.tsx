@@ -307,7 +307,7 @@ export default function HomePage() {
               </span>
               <span className="text-slate-600">•</span>
               <span className="inline-flex items-center gap-1.5 text-emerald-300 font-bold">
-                📢 Railway RRB NTPC & Group D Admit Cards Available
+                📢 Railway RRB NTPC & Group D Exam Alerts & Mock Tests Live
               </span>
               <span className="text-slate-600">•</span>
               <span className="inline-flex items-center gap-1.5 text-sky-300">
@@ -331,7 +331,7 @@ export default function HomePage() {
               </span>
               <span className="text-slate-600">•</span>
               <span className="inline-flex items-center gap-1.5 text-emerald-300 font-bold">
-                📢 Railway RRB NTPC & Group D Admit Cards Available
+                📢 Railway RRB NTPC & Group D Exam Alerts & Mock Tests Live
               </span>
               <span className="text-slate-600">•</span>
               <span className="inline-flex items-center gap-1.5 text-sky-300">

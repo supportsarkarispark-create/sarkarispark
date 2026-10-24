@@ -3,7 +3,6 @@ const Exam = require('./Exam');
 const Question = require('./Question');
 const Result = require('./Result');
 const Payment = require('./Payment');
-const AdmitCard = require('./AdmitCard');
 const Settings = require('./Settings');
 const GovernmentResult = require('./GovernmentResult');
 const Slider = require('./Slider');
@@ -15,7 +14,6 @@ const ComputerCourseResult = require('./ComputerCourseResult');
 const ExamCategory = require('./ExamCategory');
 const StudyMaterial = require('./StudyMaterial');
 const LatestJob = require('./LatestJob');
-const SarkariAdmitCard = require('./SarkariAdmitCard');
 const Coupon = require('./Coupon');
 const Media = require('./Media');
 const SarkariWork = require('./SarkariWork');
@@ -26,7 +24,6 @@ module.exports = {
   Question,
   Result,
   Payment,
-  AdmitCard,
   Settings,
   GovernmentResult,
   Slider,
@@ -38,7 +35,6 @@ module.exports = {
   ExamCategory,
   StudyMaterial,
   LatestJob,
-  SarkariAdmitCard,
   Coupon,
   Media,
   SarkariWork

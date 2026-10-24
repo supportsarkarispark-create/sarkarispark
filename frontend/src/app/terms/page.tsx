@@ -22,7 +22,7 @@ export default function TermsPage() {
       welcome: "Welcome to Sarkari Spark",
       welcomeText: "By accessing or using Sarkari Spark, you agree to comply with these Terms of Service. If you do not agree with any part of these terms, please do not use our website.",
       section1: "1. Website Purpose",
-      section1Text: "Sarkari Spark is an independent educational and informational platform created to provide updates related to government exams, jobs, results, admit cards, and study resources. We are not affiliated with any government authority, department, or agency.",
+      section1Text: "Sarkari Spark is an independent educational and informational platform created to provide updates related to government exams, jobs, results, and study resources. We are not affiliated with any government authority, department, or agency.",
       section2: "2. Use of Content",
       section2Text: "All content available on Sarkari Spark is provided for personal, educational, and non-commercial use only. You may not copy, reproduce, republish, modify, or distribute any website material without prior written permission.",
       section3: "3. Information Accuracy",

@@ -8,7 +8,6 @@ const uploadDirs = [
   'uploads/questions',
   'uploads/signatures',
   'uploads/exams',
-  'uploads/admitcards',
   'uploads/materials',
   'uploads/courses',
   'uploads/others'
@@ -35,8 +34,6 @@ const storage = multer.diskStorage({
       uploadPath += 'signatures/';
     } else if (file.fieldname === 'examImage') {
       uploadPath += 'exams/';
-    } else if (file.fieldname === 'admitCard') {
-      uploadPath += 'admitcards/';
     } else if (file.fieldname === 'file') {
       uploadPath += 'materials/';
     } else if (file.fieldname === 'courseImage') {

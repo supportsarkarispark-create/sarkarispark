@@ -28,7 +28,7 @@ export default function DisclaimerPage() {
       external: "External Links",
       externalText: "Through this website you are able to link to other websites which are not under the control of Sarkari Spark. We have no control over the nature, content and availability of those sites. The inclusion of any links does not necessarily imply a recommendation or endorse the views expressed within them.",
       exam: "Exam Information",
-      examText: "Sarkari Spark provides information about government jobs, exams, admit cards, and results. While we make every effort to ensure the accuracy of the information provided, we cannot guarantee that all information is 100% accurate, complete, or up-to-date. Users are advised to verify all information from official government sources before taking any action based on the information provided on this website.",
+      examText: "Sarkari Spark provides information about government jobs, exams, and results. While we make every effort to ensure the accuracy of the information provided, we cannot guarantee that all information is 100% accurate, complete, or up-to-date. Users are advised to verify all information from official government sources before taking any action based on the information provided on this website.",
       professional: "Professional Advice",
       professionalText: "The information contained on this website is not intended as professional advice. Users should seek appropriate professional advice before making any decisions based on the information provided on this website.",
       changes: "Changes to Disclaimer",

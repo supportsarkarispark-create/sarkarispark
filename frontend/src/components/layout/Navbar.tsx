@@ -67,7 +67,6 @@ export default function Navbar() {
     { href: "/exams", label: "Exams", icon: BookOpen },
     { href: "/courses", label: "Computer Courses", icon: Laptop },
     { href: "/latest-jobs", label: "Latest Jobs", icon: Briefcase },
-    { href: "/admitcards", label: "Admit Cards", icon: FileText },
     { href: "/results", label: "Results", icon: Award },
     { href: "/sarkari-kam", label: "Sarkari Kam", icon: Building2 },
   ]
@@ -450,32 +449,18 @@ export default function Navbar() {
                 <span className="text-[10px] leading-tight font-medium">Exams</span>
               </Link>
 
-              {/* 3. Center Highlight: Pro Pass if logged in, Admit Cards if logged out */}
-              {user ? (
-                <Link
-                  href="/payment"
-                  className="flex flex-col items-center justify-center py-0.5 -mt-3.5 group"
-                >
-                  <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/35 border-2 border-background group-hover:scale-105 transition-transform">
-                    <Crown className="h-5 w-5 fill-slate-950" />
-                  </div>
-                  <span className="text-[9px] font-black text-amber-600 dark:text-amber-400 mt-0.5 uppercase tracking-wide">
-                    Pro
-                  </span>
-                </Link>
-              ) : (
-                <Link
-                  href="/admitcards"
-                  className="flex flex-col items-center justify-center py-0.5 -mt-3.5 group"
-                >
-                  <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-indigo-600 via-purple-600 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/35 border-2 border-background group-hover:scale-105 transition-transform">
-                    <FileText className="h-5 w-5" />
-                  </div>
-                  <span className="text-[9px] font-bold text-indigo-600 dark:text-indigo-400 mt-0.5 uppercase tracking-wide">
-                    Admit Card
-                  </span>
-                </Link>
-              )}
+              {/* 3. Center Highlight: Pro Pass */}
+              <Link
+                href="/payment"
+                className="flex flex-col items-center justify-center py-0.5 -mt-3.5 group"
+              >
+                <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/35 border-2 border-background group-hover:scale-105 transition-transform">
+                  <Crown className="h-5 w-5 fill-slate-950" />
+                </div>
+                <span className="text-[9px] font-black text-amber-600 dark:text-amber-400 mt-0.5 uppercase tracking-wide">
+                  Pro
+                </span>
+              </Link>
 
               {/* 4. Jobs */}
               <Link

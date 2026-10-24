@@ -3,7 +3,7 @@
 import React, { useMemo } from "react"
 import Link from "next/link"
 import { useQuery } from "react-query"
-import { latestJobsAPI, sarkariAdmitCardAPI, govResultsAPI } from "@/lib/api"
+import { latestJobsAPI, sarkariWorksAPI, govResultsAPI } from "@/lib/api"
 
 interface NotificationItem {
   text: string
@@ -45,7 +45,7 @@ export default function LatestNotificationsSection({
   className = "",
   containerClassName = "",
   title = "LATEST SARKARI NOTIFICATIONS & ALERTS",
-  subtitle = "(LATEST JOBS • ADMIT CARDS • RESULTS)",
+  subtitle = "(LATEST JOBS • SARKARI SERVICES • RESULTS)",
   showTitle = true,
   maxItems = 10,
 }: LatestNotificationsSectionProps) {
@@ -56,10 +56,10 @@ export default function LatestNotificationsSection({
     { refetchOnWindowFocus: true, staleTime: 30 * 1000 }
   )
 
-  // Query 2: Admit Cards (Only real data from database)
-  const { data: admitCardsResponse, isLoading: isLoadingAdmitCards } = useQuery(
-    ["notifications-admit-cards"],
-    () => sarkariAdmitCardAPI.getSarkariAdmitCards({ limit: maxItems }),
+  // Query 2: Sarkari Works & Services (Only real data from database)
+  const { data: worksResponse, isLoading: isLoadingWorks } = useQuery(
+    ["notifications-sarkari-works"],
+    () => sarkariWorksAPI.getSarkariWorks({ limit: maxItems }),
     { refetchOnWindowFocus: true, staleTime: 30 * 1000 }
   )
 
@@ -82,19 +82,19 @@ export default function LatestNotificationsSection({
     })
   }, [jobsResponse, maxItems])
 
-  // Build column 2: Latest Admit Cards (No dummy data)
-  const admitCardsList = useMemo<NotificationItem[]>(() => {
-    const rawAdmitCards = admitCardsResponse?.data?.admitCards || []
-    return rawAdmitCards.slice(0, maxItems).map((c: any) => {
-      const title = c.title || c.postName || "Admit Card"
-      const datePart = c.admitCardReleaseDate || c.examDate || c.date
+  // Build column 2: Sarkari Services & Kam (No dummy data)
+  const worksList = useMemo<NotificationItem[]>(() => {
+    const rawWorks = worksResponse?.data?.works || worksResponse?.data?.sarkariWorks || []
+    return rawWorks.slice(0, maxItems).map((w: any) => {
+      const title = w.title || w.serviceName || "Sarkari Service"
+      const datePart = w.lastDate || w.updatedAt
       const formatted = datePart ? ` - (${formatNotificationDate(datePart)})` : ""
       return {
         text: `${title}${formatted}`,
-        link: c.link || c.downloadLink || "/admitcards"
+        link: w.link || "/sarkari-kam"
       }
     })
-  }, [admitCardsResponse, maxItems])
+  }, [worksResponse, maxItems])
 
   // Build column 3: Latest Results (No dummy data)
   const resultsList = useMemo<NotificationItem[]>(() => {
@@ -118,10 +118,10 @@ export default function LatestNotificationsSection({
       viewAllLink: "/latest-jobs"
     },
     {
-      title: "Latest Admit Cards",
-      items: admitCardsList,
-      isLoading: isLoadingAdmitCards,
-      viewAllLink: "/admitcards"
+      title: "Sarkari Kam & Services",
+      items: worksList,
+      isLoading: isLoadingWorks,
+      viewAllLink: "/sarkari-kam"
     },
     {
       title: "Latest Results",
@@ -134,7 +134,7 @@ export default function LatestNotificationsSection({
   return (
     <section className={`w-full py-8 sm:py-12 ${className}`}>
       <div className={`container mx-auto px-4 ${containerClassName}`}>
-        {/* Header Title matching user image */}
+        {/* Header Title */}
         {showTitle && (
           <div className="mb-6 flex flex-wrap items-baseline gap-2">
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white uppercase">
@@ -148,83 +148,58 @@ export default function LatestNotificationsSection({
           </div>
         )}
 
-        {/* 3-Column Card Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 items-stretch">
-          {columns.map((column, colIdx) => (
-            <div
-              key={colIdx}
-              className="bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-800 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between hover:border-slate-400 dark:hover:border-zinc-700 transition-colors min-h-[300px]"
-            >
-              {/* Solid Black Header Bar */}
-              <div className="bg-black text-white px-5 py-3.5 font-bold text-base sm:text-lg tracking-tight select-none">
-                {column.title}
-              </div>
+        {/* 3-Column Red-Bordered Notification Box */}
+        <div className="overflow-hidden rounded-xl border border-rose-300 dark:border-rose-900/60 bg-white dark:bg-slate-900 shadow-sm">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-rose-300 dark:divide-rose-900/60">
+            {columns.map((col, idx) => (
+              <div key={idx} className="flex flex-col h-full min-h-[380px]">
+                {/* Column Header */}
+                <div className="bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 text-white px-4 py-3 text-center font-extrabold text-base tracking-wide uppercase border-b border-rose-700/50 shadow-inner">
+                  {col.title}
+                </div>
 
-              {/* Card Body & Items */}
-              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                {column.isLoading ? (
-                  <div className="py-12 text-center flex flex-col items-center justify-center text-slate-400">
-                    <div className="w-5 h-5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin mb-2" />
-                    <p className="text-xs">Loading notifications...</p>
-                  </div>
-                ) : column.items.length === 0 ? (
-                  <div className="py-12 text-center flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
-                    <p className="text-xs italic">No new notifications added yet</p>
-                  </div>
-                ) : (
-                  <ul className="space-y-0">
-                    {column.items.map((item, itemIdx) => {
-                      const isExternal = item.link.startsWith("http://") || item.link.startsWith("https://")
-                      return (
-                        <li
-                          key={itemIdx}
-                          className="border-b border-dotted border-slate-300 dark:border-zinc-800 pb-2.5 mb-2.5 last:border-b-0 last:pb-0 last:mb-0"
-                        >
-                          {isExternal ? (
-                            <a
-                              href={item.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="group flex items-start gap-2 text-xs sm:text-[13px] leading-snug font-medium text-[#1a56db] dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
-                            >
-                              <span className="text-slate-900 dark:text-slate-300 font-bold select-none text-sm leading-none shrink-0 mt-0.5">
-                                &raquo;
-                              </span>
-                              <span className="group-hover:underline line-clamp-2">
-                                {item.text}
-                              </span>
-                            </a>
-                          ) : (
-                            <Link
-                              href={item.link}
-                              className="group flex items-start gap-2 text-xs sm:text-[13px] leading-snug font-medium text-[#1a56db] dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 transition-colors"
-                            >
-                              <span className="text-slate-900 dark:text-slate-300 font-bold select-none text-sm leading-none shrink-0 mt-0.5">
-                                &raquo;
-                              </span>
-                              <span className="group-hover:underline line-clamp-2">
-                                {item.text}
-                              </span>
-                            </Link>
-                          )}
+                {/* Column Body with Bullet Points */}
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                  {col.isLoading ? (
+                    <div className="py-12 flex flex-col items-center justify-center text-slate-400 space-y-2">
+                      <div className="w-5 h-5 border-2 border-rose-500 border-t-transparent rounded-full animate-spin" />
+                      <span className="text-xs font-medium">Loading notifications...</span>
+                    </div>
+                  ) : col.items.length === 0 ? (
+                    <div className="py-12 text-center text-slate-400 text-xs font-medium">
+                      No active updates right now
+                    </div>
+                  ) : (
+                    <ul className="space-y-2.5 sm:space-y-3 text-sm">
+                      {col.items.map((item, itemIdx) => (
+                        <li key={itemIdx} className="flex items-start gap-2.5 group">
+                          {/* Bullet marker */}
+                          <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-slate-900 dark:bg-slate-200 shrink-0 group-hover:bg-blue-600 group-hover:scale-125 transition-all" />
+                          <Link
+                            href={item.link}
+                            className="text-blue-700 dark:text-blue-400 hover:text-blue-900 dark:hover:text-blue-300 font-semibold leading-snug underline decoration-transparent hover:decoration-blue-700 transition-all text-left text-xs sm:text-[13px]"
+                          >
+                            {item.text}
+                          </Link>
                         </li>
-                      )
-                    })}
-                  </ul>
-                )}
+                      ))}
+                    </ul>
+                  )}
 
-                {/* Solid Divider Line & View All Button */}
-                <div className="border-t border-slate-300 dark:border-zinc-800 pt-3.5 mt-4 flex justify-end items-center">
-                  <Link
-                    href={column.viewAllLink}
-                    className="inline-flex items-center gap-1 px-3.5 py-1.5 bg-[#0070e0] hover:bg-blue-600 active:bg-blue-700 text-white font-semibold text-xs rounded-lg shadow-sm transition-colors"
-                  >
-                    View All &rarr;
-                  </Link>
+                  {/* View More Link at Bottom of Column */}
+                  <div className="mt-6 pt-3 border-t border-slate-100 dark:border-slate-800 text-right">
+                    <Link
+                      href={col.viewAllLink}
+                      className="inline-flex items-center text-xs font-bold text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-300 uppercase tracking-wider group"
+                    >
+                      View More...
+                      <span className="ml-0.5 group-hover:translate-x-1 transition-transform">»</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
