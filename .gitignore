@@ -28,8 +28,16 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# System Files
+# System & IDE Files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+
+# TypeScript & Cache
+*.tsbuildinfo
+.vercel/
+
+# Media Uploads
+backend/uploads/
+!backend/uploads/**/.gitkeep
