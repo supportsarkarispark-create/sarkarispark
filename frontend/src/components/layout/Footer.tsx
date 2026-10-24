@@ -44,6 +44,7 @@ export default function Footer() {
       { label: "Latest Jobs", href: "/latest-jobs" },
       { label: "Result", href: "/results" },
       { label: "Sarkari Kam", href: "/sarkari-kam" },
+      { label: "Online Tools", href: "/tools" },
     ],
     company: [
       { label: "About Us", href: "/about" },

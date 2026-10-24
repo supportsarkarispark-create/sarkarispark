@@ -28,6 +28,7 @@ import {
   Crown,
   ArrowRight,
   Sparkles,
+  Wrench,
 } from "lucide-react"
 import { getImageUrl } from "@/lib/api"
 
@@ -69,6 +70,7 @@ export default function Navbar() {
     { href: "/latest-jobs", label: "Latest Jobs", icon: Briefcase },
     { href: "/results", label: "Results", icon: Award },
     { href: "/sarkari-kam", label: "Sarkari Kam", icon: Building2 },
+    { href: "/tools", label: "Tools", icon: Wrench },
   ]
 
   return (
