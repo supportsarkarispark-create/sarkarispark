@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import Navbar from "@/components/layout/Navbar"
 import Footer from "@/components/layout/Footer"
@@ -20,6 +20,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   HelpCircle,
+  Loader2,
 } from "lucide-react"
 
 type ToolTab = "photo-resizer" | "pdf-compressor" | "image-to-pdf" | "pdf-to-word" | "age-calculator"
@@ -82,18 +83,27 @@ const TOOLS_LIST: ToolMeta[] = [
   },
 ]
 
-export default function ToolsHubPage() {
+function ToolsContent() {
   const searchParams = useSearchParams()
-  const initialTab = (searchParams.get("tab") as ToolTab) || "photo-resizer"
+  const initialTab = (searchParams?.get("tab") as ToolTab) || "photo-resizer"
   const [activeTab, setActiveTab] = useState<ToolTab>(initialTab)
 
   // Update tab if URL param changes
   useEffect(() => {
-    const tabFromUrl = searchParams.get("tab") as ToolTab
+    const tabFromUrl = searchParams?.get("tab") as ToolTab
     if (tabFromUrl && TOOLS_LIST.some((t) => t.id === tabFromUrl)) {
       setActiveTab(tabFromUrl)
     }
   }, [searchParams])
+
+  const handleTabSelect = (toolId: ToolTab) => {
+    setActiveTab(toolId)
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href)
+      url.searchParams.set("tab", toolId)
+      window.history.pushState({}, "", url.toString())
+    }
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
@@ -125,7 +135,7 @@ export default function ToolsHubPage() {
                 <button
                   key={tool.id}
                   type="button"
-                  onClick={() => setActiveTab(tool.id)}
+                  onClick={() => handleTabSelect(tool.id)}
                   className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between group ${
                     isActive
                       ? "border-indigo-600 dark:border-indigo-500 bg-white dark:bg-slate-900 shadow-lg shadow-indigo-600/10 ring-2 ring-indigo-500/30"
@@ -213,5 +223,21 @@ export default function ToolsHubPage() {
 
       <Footer />
     </div>
+  )
+}
+
+export default function ToolsHubPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center p-6 text-center">
+          <Loader2 className="w-10 h-10 text-indigo-600 animate-spin mb-4" />
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Loading Sarkari Spark Tools...</h2>
+          <p className="text-sm text-slate-500 mt-1">Please wait while the utility workspace prepares.</p>
+        </div>
+      }
+    >
+      <ToolsContent />
+    </Suspense>
   )
 }
