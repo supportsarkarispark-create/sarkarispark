@@ -112,6 +112,9 @@ export default function SarkariKamPage() {
               <div className="relative w-full md:flex-1">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                 <Input
+                  id="sarkari-kam-search"
+                  name="search"
+                  aria-label="Search government works and services"
                   type="text"
                   placeholder="Search government works, links, services..."
                   value={searchQuery}
@@ -171,11 +174,15 @@ export default function SarkariKamPage() {
               </div>
               <h3 className="text-xl font-bold text-foreground">No Government Works Found</h3>
               <p className="text-muted-foreground max-w-sm mx-auto">
-                No portals matched your current search parameters. Try clearing the search or category filters.
+                {searchQuery || selectedCategory !== "All"
+                  ? "No portals matched your current filters. Try clearing the search or category filters."
+                  : "Government services and portals will appear here once added by admin."}
               </p>
-              <Button onClick={() => { setSearchQuery(""); setSelectedCategory("All"); }} variant="outline">
-                Clear Filters
-              </Button>
+              {(searchQuery || selectedCategory !== "All") && (
+                <Button onClick={() => { setSearchQuery(""); setSelectedCategory("All"); }} variant="outline">
+                  Clear Filters
+                </Button>
+              )}
             </CardContent>
           </Card>
         ) : (

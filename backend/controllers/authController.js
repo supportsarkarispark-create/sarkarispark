@@ -363,24 +363,9 @@ exports.updatePassword = async (req, res, next) => {
 // @access  Public
 exports.forgotPassword = async (req, res, next) => {
   try {
-    const { email } = req.body;
-
-    const user = await User.findOne({ email });
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: 'No user found with this email'
-      });
-    }
-
-    // In a real application, you would:
-    // 1. Generate a reset token
-    // 2. Send email with reset link
-    // For now, just return success
-
-    res.status(200).json({
-      success: true,
-      message: 'Password reset instructions sent to your email'
+    return res.status(501).json({
+      success: false,
+      message: 'Automated password reset is not configured yet. Please contact support to reset your password.'
     });
   } catch (error) {
     next(error);

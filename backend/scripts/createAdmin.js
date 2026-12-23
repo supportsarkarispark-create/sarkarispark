@@ -7,8 +7,13 @@ const createAdmin = async () => {
     await mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/sarkari-spark');
     console.log('Connected to MongoDB');
 
-    const adminEmail = 'admin@sarkarispark.com';
-    const adminPassword = 'adminpassword123';
+    const adminEmail = process.env.ADMIN_EMAIL || 'admin@sarkarispark.com';
+    const adminPassword = process.env.ADMIN_PASSWORD;
+
+    if (!adminPassword || adminPassword.length < 8) {
+      console.error('Error: Please set ADMIN_PASSWORD (minimum 8 characters) in your environment or .env file.');
+      process.exit(1);
+    }
 
     let admin = await User.findOne({ email: adminEmail });
 
@@ -30,7 +35,6 @@ const createAdmin = async () => {
 
     console.log('---------------------------------');
     console.log('Email:   ', adminEmail);
-    console.log('Password:', adminPassword);
     console.log('Role:    ', admin.role);
     console.log('---------------------------------');
 

@@ -3,30 +3,22 @@ const crypto = require('crypto');
 const { Payment, User, Exam, Coupon, Settings } = require('../models');
 const { generateToken } = require('../middleware/auth');
 
-// Debug: Check if environment variables are loaded
-console.log('[DEBUG] Razorpay Environment Variables:');
-console.log('[DEBUG] RAZORPAY_KEY_ID:', process.env.RAZORPAY_KEY_ID ? 'Set' : 'NOT SET');
-console.log('[DEBUG] RAZORPAY_KEY_SECRET:', process.env.RAZORPAY_KEY_SECRET ? 'Set' : 'NOT SET');
-
-// Initialize Razorpay with safe fallbacks and force LIVE mode
+// Initialize Razorpay strictly from environment variables
 const getRazorpay = () => {
-  let key_id = process.env.RAZORPAY_KEY_ID;
-  let key_secret = process.env.RAZORPAY_KEY_SECRET;
+  const key_id = process.env.RAZORPAY_KEY_ID;
+  const key_secret = process.env.RAZORPAY_KEY_SECRET;
 
-  // If key is missing or is set to old test key in dashboard environment variables, override with LIVE keys
-  if (!key_id || key_id.startsWith('rzp_test_') || key_id.includes('test')) {
-    key_id = 'rzp_live_TeEhKi4wCZxUnV';
-    key_secret = '0TKafOi6GFkC2rMLg75BCY1R';
+  if (!key_id || !key_secret) {
+    return null;
   }
   return new Razorpay({ key_id, key_secret });
 };
 
-let razorpay;
-try {
-  razorpay = getRazorpay();
-  console.log('[DEBUG] Razorpay initialized successfully');
-} catch (e) {
-  console.warn('[WARN] Razorpay initialization warning:', e.message);
+let razorpay = getRazorpay();
+if (razorpay) {
+  console.log('[DEBUG] Razorpay initialized from environment variables');
+} else {
+  console.warn('[WARN] Razorpay keys not configured (RAZORPAY_KEY_ID / RAZORPAY_KEY_SECRET)');
 }
 
 // @desc    Create order for subscription
@@ -305,6 +297,16 @@ exports.createOrder = async (req, res, next) => {
       });
     }
 
+    // Ensure Razorpay is configured before creating a paid order
+    const razorpayClient = razorpay || getRazorpay();
+    if (!razorpayClient) {
+      return res.status(503).json({
+        success: false,
+        message: 'Payment gateway is not configured. Please contact support.'
+      });
+    }
+    razorpay = razorpayClient;
+
     // Create Razorpay order
     const options = {
       amount,
@@ -319,7 +321,7 @@ exports.createOrder = async (req, res, next) => {
       }
     };
 
-    const order = await razorpay.orders.create(options);
+    const order = await razorpayClient.orders.create(options);
 
     console.log('[DEBUG] Razorpay order created:', order.id);
 
@@ -352,9 +354,7 @@ exports.createOrder = async (req, res, next) => {
         id: order.id,
         amount: order.amount,
         currency: order.currency,
-        key: (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_ID.startsWith('rzp_live_'))
-          ? process.env.RAZORPAY_KEY_ID
-          : 'rzp_live_TeEhKi4wCZxUnV'
+        key: process.env.RAZORPAY_KEY_ID
       },
       payment: {
         id: payment._id,
@@ -384,12 +384,15 @@ exports.verifyPayment = async (req, res, next) => {
       razorpay_signature 
     } = req.body;
 
-    // Verify signature
-    const body = razorpay_order_id + '|' + razorpay_payment_id;
-    let secret = process.env.RAZORPAY_KEY_SECRET;
-    if (!secret || secret === '0cq2mzTFguSP77G18wl6Qhfs' || process.env.RAZORPAY_KEY_ID?.startsWith('rzp_test_')) {
-      secret = '0TKafOi6GFkC2rMLg75BCY1R';
+    // Verify signature strictly with configured secret
+    const secret = process.env.RAZORPAY_KEY_SECRET;
+    if (!secret) {
+      return res.status(503).json({
+        success: false,
+        message: 'Payment gateway verification is not configured.'
+      });
     }
+    const body = razorpay_order_id + '|' + razorpay_payment_id;
     const expectedSignature = crypto
       .createHmac('sha256', secret)
       .update(body.toString())
@@ -747,6 +750,9 @@ exports.getSubscriptionStatus = async (req, res, next) => {
 exports.webhook = async (req, res) => {
   try {
     const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
+    if (!secret) {
+      return res.status(503).json({ status: 'webhook secret not configured' });
+    }
     const signature = req.headers['x-razorpay-signature'];
 
     const shasum = crypto.createHmac('sha256', secret);
@@ -788,11 +794,15 @@ exports.checkExamAccess = async (req, res, next) => {
     const { examId } = req.params;
     const userId = req.user.id;
 
-    // Check if user has a valid payment for this exam
+    // Check if user has a valid completed payment granting access to this exam
     const payment = await Payment.findOne({
       userId,
-      'examAccess.examId': examId,
-      status: 'completed'
+      status: 'completed',
+      'examAccess.accessEndDate': { $gt: new Date() },
+      $or: [
+        { planType: { $in: ['allExams', 'monthly', 'yearly'] } },
+        { 'examAccess.examIds': examId }
+      ]
     });
 
     if (!payment) {
@@ -820,7 +830,7 @@ exports.checkExamAccess = async (req, res, next) => {
       success: true,
       hasAccess: true,
       accessDetails: {
-        examId: payment.examAccess.examId,
+        examId,
         accessStartDate: payment.examAccess.accessStartDate,
         accessEndDate: payment.examAccess.accessEndDate,
         durationMonths: payment.examAccess.durationMonths,

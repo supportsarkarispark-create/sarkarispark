@@ -194,7 +194,7 @@ function ToolsContent() {
                   2. Photo par Name aur Date:
                 </span>
                 <p>
-                  SSC aur Police exams me photo par candidate ka naam aur date of photo (DOP) hona mandatory hota hai. Hamare tool me "Name & Date on Photo" checkbox tick karke ek click me ise generate kar sakte hain.
+                  SSC aur Police exams me photo par candidate ka naam aur date of photo (DOP) hona mandatory hota hai. Hamare tool me &quot;Name &amp; Date on Photo&quot; checkbox tick karke ek click me ise generate kar sakte hain.
                 </p>
               </div>
 

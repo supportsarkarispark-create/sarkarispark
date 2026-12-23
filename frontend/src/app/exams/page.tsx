@@ -274,6 +274,9 @@ export default function ExamsPage() {
               <div className="relative max-w-md">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input
+                  id="exams-category-search"
+                  name="search"
+                  aria-label="Search exam categories"
                   placeholder="Search categories..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}

@@ -363,12 +363,11 @@ export default function PaymentPage() {
   }
 
   const initiateRazorpay = (order: any, payment: any, currentUser: any) => {
-    // Strictly force Live Razorpay Key
-    let razorpayKey = "rzp_live_TeEhKi4wCZxUnV";
-    if (order?.key && order.key.startsWith("rzp_live_")) {
-      razorpayKey = order.key;
-    } else if (process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID && process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID.startsWith("rzp_live_")) {
-      razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+    const razorpayKey = order?.key || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID
+    if (!razorpayKey) {
+      toast.error("Payment gateway key is not configured. Please contact support.")
+      setLoading(false)
+      return
     }
 
     const options = {

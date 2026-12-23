@@ -2,9 +2,8 @@ const express = require('express');
 const { body } = require('express-validator');
 const router = express.Router();
 const { authController } = require('../controllers');
-const { protect, adminOnly } = require('../middleware/auth');
-const { upload, uploadAvatar } = require('../middleware/upload');
-const { User } = require('../models');
+const { protect } = require('../middleware/auth');
+const { uploadAvatar } = require('../middleware/upload');
 
 // Validation rules
 const registerValidation = [
@@ -40,41 +39,5 @@ router.put('/password', protect, authController.updatePassword);
 router.post('/forgot-password', authController.forgotPassword);
 router.post('/logout', protect, authController.logout);
 router.delete('/account', protect, authController.deleteAccount);
-
-// @route   POST /api/auth/make-admin
-// @desc    Make a user an admin (for development only)
-// @access  Public (for easy setup)
-router.post('/make-admin', async (req, res) => {
-  try {
-    const { email } = req.body;
-    const user = await User.findOne({ email });
-    
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: 'User not found'
-      });
-    }
-    
-    user.role = 'admin';
-    await user.save();
-    
-    res.json({
-      success: true,
-      message: `User ${email} is now an admin`,
-      user: {
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        role: user.role
-      }
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: error.message
-    });
-  }
-});
 
 module.exports = router;

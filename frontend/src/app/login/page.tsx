@@ -7,7 +7,7 @@ import { useAuth } from "@/context/AuthContext"
 import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/Card"
-import { GraduationCap, Eye, EyeOff, Lock, AlertCircle, ArrowRight, ShieldAlert } from "lucide-react"
+import { GraduationCap, Eye, EyeOff, Lock, AlertCircle, ArrowRight } from "lucide-react"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -69,11 +69,12 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-6 sm:mb-8">
           <Link href="/" className="inline-flex items-center space-x-2">
-            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-800 to-teal-800">
+            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-[#065F46] shadow-sm">
               <GraduationCap className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
             </div>
-            <span className="text-xl sm:text-2xl font-bold">
-              <span className="text-primary">Sarkari</span> Spark
+            <span className="text-xl sm:text-2xl font-black tracking-tight">
+              <span className="text-[#1C1917] dark:text-stone-50">Sarkari</span>{" "}
+              <span className="text-[#B45309] dark:text-amber-400">Spark</span>
             </span>
           </Link>
         </div>
@@ -140,7 +141,9 @@ export default function LoginPage() {
                 </label>
                 <Input
                   id="email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   placeholder="Enter your email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -156,7 +159,9 @@ export default function LoginPage() {
                 <div className="relative">
                   <Input
                     id="password"
+                    name="password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
                     placeholder="Enter your password"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
@@ -176,11 +181,11 @@ export default function LoginPage() {
 
               <div className="flex items-center justify-between">
                 <label className="flex items-center space-x-2 text-xs sm:text-sm">
-                  <input type="checkbox" className="rounded border-gray-300" />
+                  <input id="remember-me" name="remember" type="checkbox" className="rounded border-gray-300" />
                   <span>Remember me</span>
                 </label>
-                <Link href="/forgot-password" className="text-xs sm:text-sm text-primary hover:underline">
-                  Forgot password?
+                <Link href="/contact" className="text-xs sm:text-sm text-primary hover:underline">
+                  Need help signing in?
                 </Link>
               </div>
 

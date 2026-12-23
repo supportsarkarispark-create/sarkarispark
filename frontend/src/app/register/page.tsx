@@ -48,11 +48,12 @@ export default function RegisterPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-6 sm:mb-8">
           <Link href="/" className="inline-flex items-center space-x-2">
-            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-800 to-teal-800">
+            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-[#065F46] shadow-sm">
               <GraduationCap className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
             </div>
-            <span className="text-xl sm:text-2xl font-bold">
-              <span className="text-primary">Sarkari</span> Spark
+            <span className="text-xl sm:text-2xl font-black tracking-tight">
+              <span className="text-[#1C1917] dark:text-stone-50">Sarkari</span>{" "}
+              <span className="text-[#B45309] dark:text-amber-400">Spark</span>
             </span>
           </Link>
         </div>
@@ -61,7 +62,7 @@ export default function RegisterPage() {
           <CardHeader className="space-y-1 p-4 sm:p-6">
             <CardTitle className="text-xl sm:text-2xl text-center">Create an account</CardTitle>
             <CardDescription className="text-center text-sm sm:text-base">
-              Start your journey towards your dream government job
+              Begin your government exam preparation
             </CardDescription>
           </CardHeader>
           <CardContent className="p-4 sm:p-6 pt-0">
@@ -78,7 +79,9 @@ export default function RegisterPage() {
                 </label>
                 <Input
                   id="name"
+                  name="name"
                   type="text"
+                  autoComplete="name"
                   placeholder="Enter your full name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -93,7 +96,9 @@ export default function RegisterPage() {
                 </label>
                 <Input
                   id="email"
+                  name="email"
                   type="email"
+                  autoComplete="email"
                   placeholder="Enter your email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -108,7 +113,9 @@ export default function RegisterPage() {
                 </label>
                 <Input
                   id="phone"
+                  name="phone"
                   type="tel"
+                  autoComplete="tel"
                   placeholder="Enter phone number"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
@@ -126,7 +133,9 @@ export default function RegisterPage() {
                 <div className="relative">
                   <Input
                     id="password"
+                    name="password"
                     type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
                     placeholder="Create password"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}

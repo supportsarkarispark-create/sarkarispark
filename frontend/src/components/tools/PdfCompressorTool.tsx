@@ -326,7 +326,7 @@ export default function PdfCompressorTool() {
             ) : (
               <div className="py-12 text-center text-stone-400">
                 <Minimize2 className="w-12 h-12 mx-auto mb-2 opacity-40" />
-                <p className="text-xs font-medium">PDF file upload karein aur "Compress PDF Now" dabayein</p>
+                <p className="text-xs font-medium">PDF file upload karein aur &quot;Compress PDF Now&quot; dabayein</p>
               </div>
             )}
           </div>
