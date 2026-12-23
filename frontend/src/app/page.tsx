@@ -237,9 +237,9 @@ export default function HomePage() {
     {
       num: "04",
       href: "/tools?tab=age-calculator",
-      title: "Govt Job Age Calculator",
-      spec: "OBC / SC / ST Relaxation",
-      desc: "Official cutoff date ke hisaab se exact age (Saal, Mahine, Din) aur eligibility dekhein.",
+      title: "Age Calculator",
+      spec: "Years • Months • Days",
+      desc: "Date of Birth se kisi bhi date tak apni exact age (Saal, Mahine, Din) calculate karein.",
       icon: Calculator,
     },
   ]

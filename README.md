@@ -20,7 +20,7 @@ Sarkari Spark combines bilingual mock tests, real-time notifications (Latest Job
   1. **Photo & Sign Resizer** — 20–50 KB compression with Name & Date overlay
   2. **PDF Size Compressor** — shrink scanned PDFs under 100–200 KB
   3. **PDF to Word (`.doc`) Converter** — extract editable text from PDFs
-  4. **Govt Job Age Calculator** — exact cutoff-date age & category relaxation check
+  4. **Age Calculator** — simple exact age calculation (years, months, days & birthday countdown)
   - *All 4 tools process locally in the browser with no server upload.*
 
 ### Subscriptions, Coupons & Auth

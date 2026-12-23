@@ -63,12 +63,12 @@ const TOOLS_LIST: ToolMeta[] = [
   },
   {
     id: "age-calculator",
-    name: "Govt Job Age Calculator",
+    name: "Age Calculator",
     shortTitle: "Age Calculator",
     icon: Calculator,
-    badge: "🎯 Cutoff Date",
+    badge: "Exact Age",
     color: "from-amber-500 to-orange-600",
-    description: "Cutoff date tak exact age (Saal, Mahine, Din) aur category-wise relaxation eligibility check karein.",
+    description: "Date of Birth se kisi bhi date tak exact age (Saal, Mahine, Din) calculate karein.",
   },
 ]
 

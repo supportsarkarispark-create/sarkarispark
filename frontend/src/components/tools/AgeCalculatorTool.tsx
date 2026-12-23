@@ -1,80 +1,110 @@
 "use client"
 
 import React, { useState } from "react"
-import {
-  Calculator,
-  Calendar,
-  CheckCircle2,
-  XCircle,
-  Clock,
-  Sparkles,
-  Award,
-  Zap,
-} from "lucide-react"
+import { Calculator, Calendar, Clock, AlertCircle } from "lucide-react"
 
-interface ExamLimit {
-  name: string
-  minAge: number
-  maxAgeGeneral: number
+function parseLocalDate(value: string): Date | null {
+  if (!value) return null
+  const parts = value.split("-").map(Number)
+  if (parts.length !== 3 || parts.some((n) => isNaN(n))) return null
+  const [y, m, d] = parts
+  const date = new Date(y, m - 1, d)
+  if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) {
+    return null
+  }
+  return date
 }
 
-const EXAM_LIMITS: ExamLimit[] = [
-  { name: "UP Police Constable", minAge: 18, maxAgeGeneral: 25 },
-  { name: "SSC CGL / CHSL", minAge: 18, maxAgeGeneral: 32 },
-  { name: "SSC GD Constable", minAge: 18, maxAgeGeneral: 23 },
-  { name: "Railway RRB NTPC", minAge: 18, maxAgeGeneral: 33 },
-  { name: "Railway Group D", minAge: 18, maxAgeGeneral: 33 },
-  { name: "Banking IBPS / SBI PO", minAge: 20, maxAgeGeneral: 30 },
-  { name: "Banking Clerk", minAge: 20, maxAgeGeneral: 28 },
-  { name: "UPSC Civil Services (IAS)", minAge: 21, maxAgeGeneral: 32 },
-]
+function getLocalTodayString(): string {
+  const now = new Date()
+  const y = now.getFullYear()
+  const m = String(now.getMonth() + 1).padStart(2, "0")
+  const d = String(now.getDate()).padStart(2, "0")
+  return `${y}-${m}-${d}`
+}
+
+function getDaysInMonth(year: number, monthIndex: number): number {
+  return new Date(year, monthIndex + 1, 0).getDate()
+}
+
+function getNextBirthday(birth: Date, target: Date): Date {
+  const buildCandidate = (year: number) => {
+    const month = birth.getMonth()
+    const maxDay = getDaysInMonth(year, month)
+    return new Date(year, month, Math.min(birth.getDate(), maxDay))
+  }
+
+  let next = buildCandidate(target.getFullYear())
+  if (next < target) {
+    next = buildCandidate(target.getFullYear() + 1)
+  }
+  return next
+}
 
 export default function AgeCalculatorTool() {
   const [dob, setDob] = useState<string>("2002-05-15")
-  const [targetDate, setTargetDate] = useState<string>("2026-07-01")
-  const [category, setCategory] = useState<"General" | "OBC" | "SC_ST" | "EWS">("General")
+  const [targetDate, setTargetDate] = useState<string>(() => getLocalTodayString())
 
-  // Quick preset target date
-  const setQuickDate = (d: string) => {
-    setTargetDate(d)
+  const birth = parseLocalDate(dob)
+  const target = parseLocalDate(targetDate)
+
+  let errorMessage = ""
+  if (!birth || !target) {
+    errorMessage = "Kripya valid Date of Birth aur Age As On date select karein."
+  } else if (birth > target) {
+    errorMessage = "Date of Birth, Age As On date se pehle ki honi chahiye."
   }
 
-  // Calculate age breakdown
   const calculateAge = () => {
-    if (!dob || !targetDate) return null
-
-    const birth = new Date(dob)
-    const target = new Date(targetDate)
-
-    if (isNaN(birth.getTime()) || isNaN(target.getTime())) return null
-    if (birth > target) return null
+    if (!birth || !target || birth > target) return null
 
     let years = target.getFullYear() - birth.getFullYear()
     let months = target.getMonth() - birth.getMonth()
-    let days = target.getDate() - birth.getDate()
-
-    if (days < 0) {
-      months -= 1
-      const prevMonth = new Date(target.getFullYear(), target.getMonth(), 0)
-      days += prevMonth.getDate()
-    }
 
     if (months < 0) {
       years -= 1
       months += 12
     }
 
-    const diffTime = Math.abs(target.getTime() - birth.getTime())
-    const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24))
+    const buildAnchor = (yOffset: number, mOffset: number) => {
+      const totalM = birth.getMonth() + mOffset
+      const ay = birth.getFullYear() + yOffset + Math.floor(totalM / 12)
+      const am = ((totalM % 12) + 12) % 12
+      const ad = Math.min(birth.getDate(), getDaysInMonth(ay, am))
+      return new Date(ay, am, ad)
+    }
+
+    let anchor = buildAnchor(years, months)
+    if (anchor > target) {
+      months -= 1
+      if (months < 0) {
+        years -= 1
+        months += 12
+      }
+      anchor = buildAnchor(years, months)
+    }
+
+    const msPerDay = 1000 * 60 * 60 * 24
+    const days = Math.round(
+      (Date.UTC(target.getFullYear(), target.getMonth(), target.getDate()) -
+        Date.UTC(anchor.getFullYear(), anchor.getMonth(), anchor.getDate())) /
+        msPerDay
+    )
+
+    const totalDays = Math.round(
+      (Date.UTC(target.getFullYear(), target.getMonth(), target.getDate()) -
+        Date.UTC(birth.getFullYear(), birth.getMonth(), birth.getDate())) /
+        msPerDay
+    )
     const totalWeeks = Math.floor(totalDays / 7)
     const totalMonths = years * 12 + months
 
-    // Next birthday countdown from target
-    const nextBday = new Date(target.getFullYear(), birth.getMonth(), birth.getDate())
-    if (nextBday < target) {
-      nextBday.setFullYear(target.getFullYear() + 1)
-    }
-    const daysToNextBday = Math.ceil((nextBday.getTime() - target.getTime()) / (1000 * 60 * 60 * 24))
+    const nextBday = getNextBirthday(birth, target)
+    const daysToNextBday = Math.round(
+      (Date.UTC(nextBday.getFullYear(), nextBday.getMonth(), nextBday.getDate()) -
+        Date.UTC(target.getFullYear(), target.getMonth(), target.getDate())) /
+        msPerDay
+    )
 
     return {
       years,
@@ -84,186 +114,153 @@ export default function AgeCalculatorTool() {
       totalWeeks,
       totalDays,
       daysToNextBday,
+      isBirthdayToday: daysToNextBday === 0,
     }
   }
 
   const result = calculateAge()
 
-  // Category relaxation: OBC +3 yrs, SC/ST +5 yrs
-  const getRelaxationYears = () => {
-    if (category === "OBC") return 3
-    if (category === "SC_ST") return 5
-    return 0
-  }
-
   return (
     <div className="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xl overflow-hidden p-6 md:p-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-stone-100 dark:border-stone-800 gap-4">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-400 text-xs font-bold mb-2">
-            <Calculator className="w-3.5 h-3.5" />
-            Accurate Cutoff Date Calculator
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
-            Sarkari Exam Age Calculator & Eligibility Checker
-          </h2>
-          <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
-            Date of Birth daal kar vacancy ki cutoff date tak exact age (Saal, Mahine, Din) aur category relaxation check karein.
-          </p>
+      <div className="pb-6 mb-6 border-b border-stone-100 dark:border-stone-800">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-400 text-xs font-bold mb-2">
+          <Calculator className="w-3.5 h-3.5" />
+          Simple Age Calculator
         </div>
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
+          Age Calculator
+        </h2>
+        <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
+          Date of Birth daal kar kisi bhi date tak apni exact age (Saal, Mahine, Din) calculate karein.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Inputs */}
-        <div className="lg:col-span-6 space-y-6">
-          <div className="p-5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1.5 flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-amber-600" />
-                Date of Birth (Janam Tithi):
-              </label>
-              <input
-                type="date"
-                value={dob}
-                onChange={(e) => setDob(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-sm font-bold text-stone-900 dark:text-white outline-none focus:ring-2 focus:ring-amber-500"
-              />
-            </div>
+        <div className="lg:col-span-5 p-5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-5">
+          <div>
+            <label
+              htmlFor="age-dob-input"
+              className="text-xs font-bold text-stone-700 dark:text-stone-300 mb-1.5 flex items-center gap-1.5"
+            >
+              <Calendar className="w-4 h-4 text-amber-600" />
+              Date of Birth (Janam Tithi)
+            </label>
+            <input
+              id="age-dob-input"
+              name="dob"
+              type="date"
+              value={dob}
+              onChange={(e) => setDob(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-sm font-bold text-stone-900 dark:text-white outline-none focus:ring-2 focus:ring-emerald-600"
+            />
+          </div>
 
-            <div>
-              <label className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1.5 flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-amber-600" />
-                Age As On (Vacancy Cutoff Date):
-              </label>
-              <input
-                type="date"
-                value={targetDate}
-                onChange={(e) => setTargetDate(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-sm font-bold text-stone-900 dark:text-white outline-none focus:ring-2 focus:ring-amber-500"
-              />
+          <div>
+            <label
+              htmlFor="age-target-date-input"
+              className="text-xs font-bold text-stone-700 dark:text-stone-300 mb-1.5 flex items-center gap-1.5"
+            >
+              <Clock className="w-4 h-4 text-amber-600" />
+              Age As On (Target Date)
+            </label>
+            <input
+              id="age-target-date-input"
+              name="targetDate"
+              type="date"
+              value={targetDate}
+              onChange={(e) => setTargetDate(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-sm font-bold text-stone-900 dark:text-white outline-none focus:ring-2 focus:ring-emerald-600"
+            />
 
-              {/* Quick Cutoff Date Presets */}
-              <div className="flex flex-wrap gap-2 mt-2">
-                <span className="text-[11px] font-semibold text-stone-400 self-center">Quick:</span>
-                <button
-                  type="button"
-                  onClick={() => setQuickDate("2026-07-01")}
-                  className="px-2.5 py-0.5 rounded-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-[11px] font-bold text-stone-700 dark:text-stone-300 hover:border-amber-500"
-                >
-                  01 July 2026
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setQuickDate("2026-01-01")}
-                  className="px-2.5 py-0.5 rounded-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-[11px] font-bold text-stone-700 dark:text-stone-300 hover:border-amber-500"
-                >
-                  01 Jan 2026
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setQuickDate(new Date().toISOString().split("T")[0])}
-                  className="px-2.5 py-0.5 rounded-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-[11px] font-bold text-stone-700 dark:text-stone-300 hover:border-amber-500"
-                >
-                  Today (Aaj)
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1.5">
-                Category (Age Relaxation):
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {[
-                  { id: "General", label: "General" },
-                  { id: "EWS", label: "EWS" },
-                  { id: "OBC", label: "OBC (+3 Yrs)" },
-                  { id: "SC_ST", label: "SC/ST (+5 Yrs)" },
-                ].map((c) => (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => setCategory(c.id as any)}
-                    className={`py-2 px-2 text-xs font-bold rounded-xl border text-center transition-all ${
-                      category === c.id
-                        ? "bg-amber-500 text-stone-950 border-amber-600 shadow-sm"
-                        : "bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300"
-                    }`}
-                  >
-                    {c.label}
-                  </button>
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-2 mt-2.5">
+              <span className="text-[11px] font-semibold text-stone-400 self-center">Quick:</span>
+              <button
+                type="button"
+                onClick={() => setTargetDate(getLocalTodayString())}
+                className="px-2.5 py-1 rounded-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-[11px] font-bold text-stone-700 dark:text-stone-300 hover:border-emerald-600 transition-colors"
+              >
+                Today (Aaj)
+              </button>
+              <button
+                type="button"
+                onClick={() => setTargetDate("2026-01-01")}
+                className="px-2.5 py-1 rounded-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-[11px] font-bold text-stone-700 dark:text-stone-300 hover:border-emerald-600 transition-colors"
+              >
+                01 Jan 2026
+              </button>
+              <button
+                type="button"
+                onClick={() => setTargetDate("2026-07-01")}
+                className="px-2.5 py-1 rounded-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-[11px] font-bold text-stone-700 dark:text-stone-300 hover:border-emerald-600 transition-colors"
+              >
+                01 July 2026
+              </button>
             </div>
           </div>
         </div>
 
         {/* Right: Results Card */}
-        <div className="lg:col-span-6 space-y-5">
+        <div className="lg:col-span-7 space-y-4">
           {result ? (
             <>
-              {/* Big Age Highlight */}
-              <div className="p-6 rounded-3xl bg-gradient-to-br from-amber-500/15 via-orange-500/10 to-transparent border border-amber-300 dark:border-amber-800 text-center">
-                <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 block mb-1">
-                  Cutoff Date Tak Aapki Exact Age
+              <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-50 via-amber-50/40 to-white dark:from-emerald-950/35 dark:via-stone-900 dark:to-stone-900 border border-emerald-200 dark:border-emerald-900/60 text-center">
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 block mb-2">
+                  Aapki Exact Age
                 </span>
-                <div className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mt-1">
-                  {result.years} <span className="text-base font-semibold text-stone-500">Saal</span>{" "}
-                  {result.months} <span className="text-base font-semibold text-stone-500">Mahine</span>{" "}
-                  {result.days} <span className="text-base font-semibold text-stone-500">Din</span>
+                <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-2 text-stone-900 dark:text-white">
+                  <div className="tabular-nums">
+                    <span className="text-4xl sm:text-5xl font-black">{result.years}</span>{" "}
+                    <span className="text-sm sm:text-base font-bold text-stone-500">Saal</span>
+                  </div>
+                  <div className="tabular-nums">
+                    <span className="text-4xl sm:text-5xl font-black">{result.months}</span>{" "}
+                    <span className="text-sm sm:text-base font-bold text-stone-500">Mahine</span>
+                  </div>
+                  <div className="tabular-nums">
+                    <span className="text-4xl sm:text-5xl font-black">{result.days}</span>{" "}
+                    <span className="text-sm sm:text-base font-bold text-stone-500">Din</span>
+                  </div>
                 </div>
-                <p className="text-xs text-stone-500 dark:text-stone-400 mt-2">
-                  Total {result.totalDays.toLocaleString()} din • Agle janamdin me {result.daysToNextBday} din bache hain
+                <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-3 font-medium">
+                  {result.isBirthdayToday
+                    ? "Selected date par aapka birthday hai!"
+                    : `Agle birthday me ${result.daysToNextBday} din bache hain.`}
                 </p>
               </div>
 
-              {/* Sarkari Exam Eligibility Matrix */}
-              <div className="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
-                <h4 className="text-xs font-extrabold text-stone-900 dark:text-white uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-emerald-800" />
-                  Popular Exams Me Eligibility Status ({category} Category):
-                </h4>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  {EXAM_LIMITS.map((exam, idx) => {
-                    const effectiveMax = exam.maxAgeGeneral + getRelaxationYears()
-                    const isEligible = result.years >= exam.minAge && result.years <= effectiveMax
-
-                    return (
-                      <div
-                        key={idx}
-                        className={`p-2.5 rounded-xl border flex items-center justify-between ${
-                          isEligible
-                            ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/50"
-                            : "bg-rose-50/40 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900/40 opacity-70"
-                        }`}
-                      >
-                        <div>
-                          <p className="font-bold text-stone-800 dark:text-stone-200">{exam.name}</p>
-                          <span className="text-[10px] text-stone-400">
-                            Age: {exam.minAge} - {effectiveMax} Yrs
-                          </span>
-                        </div>
-                        {isEligible ? (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-black text-emerald-600 dark:text-emerald-400">
-                            <CheckCircle2 className="w-3.5 h-3.5" /> Eligible
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-500">
-                            <XCircle className="w-3.5 h-3.5" /> Overage
-                          </span>
-                        )}
-                      </div>
-                    )
-                  })}
+              <div className="grid grid-cols-3 gap-3 text-center">
+                <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/50 border border-stone-200 dark:border-stone-800">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Total Months
+                  </p>
+                  <p className="text-lg sm:text-xl font-black text-stone-900 dark:text-white mt-1 tabular-nums">
+                    {result.totalMonths.toLocaleString("en-IN")}
+                  </p>
+                </div>
+                <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/50 border border-stone-200 dark:border-stone-800">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Total Weeks
+                  </p>
+                  <p className="text-lg sm:text-xl font-black text-stone-900 dark:text-white mt-1 tabular-nums">
+                    {result.totalWeeks.toLocaleString("en-IN")}
+                  </p>
+                </div>
+                <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/50 border border-stone-200 dark:border-stone-800">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    Total Days
+                  </p>
+                  <p className="text-lg sm:text-xl font-black text-stone-900 dark:text-white mt-1 tabular-nums">
+                    {result.totalDays.toLocaleString("en-IN")}
+                  </p>
                 </div>
               </div>
             </>
           ) : (
-            <div className="p-12 text-center rounded-3xl bg-stone-50 dark:bg-stone-950/60 border border-stone-200 dark:border-stone-800 text-stone-400">
-              <Calculator className="w-12 h-12 mx-auto mb-2 opacity-40" />
-              <p className="text-xs font-semibold">Valid Date of Birth aur Cutoff Date enter karein</p>
+            <div className="p-10 text-center rounded-3xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 text-amber-800 dark:text-amber-300 flex flex-col items-center gap-2">
+              <AlertCircle className="w-8 h-8" />
+              <p className="text-xs sm:text-sm font-bold">{errorMessage}</p>
             </div>
           )}
         </div>
