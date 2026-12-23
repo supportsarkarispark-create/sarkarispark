@@ -86,15 +86,15 @@ export default function ContactPage() {
   const socialLinks = [
     { icon: Instagram, href: instagramUrl, label: "Instagram", color: "bg-pink-600 hover:bg-pink-700" },
     { icon: Youtube, href: youtubeUrl, label: "YouTube", color: "bg-red-600 hover:bg-red-700" },
-    ...(facebookUrl ? [{ icon: Facebook, href: facebookUrl, label: "Facebook", color: "bg-blue-600 hover:bg-blue-700" }] : []),
+    ...(facebookUrl ? [{ icon: Facebook, href: facebookUrl, label: "Facebook", color: "bg-emerald-800 hover:bg-emerald-900" }] : []),
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div className="min-h-screen bg-[#FAF8F4] dark:bg-[#0E1412]">
       <Navbar />
       
       {/* Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white">
+      <div className="relative overflow-hidden bg-gradient-to-r from-emerald-800 via-emerald-800 to-teal-800 text-white">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yIDItNCAyLTRzLTItMi00LTJjMCAyIDIgMiA0IDJzNCAyIDQgMnptMCAwYzAtMiAyLTQgMi00cy0yLTItNC0yYzAgMiAyIDIgNCAyczQgMiA0IDJ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30"></div>
         <div className="container mx-auto px-4 py-8 md:py-12 relative">
           <div className="max-w-3xl mx-auto text-center">
@@ -105,7 +105,7 @@ export default function ContactPage() {
             <h1 className="text-3xl md:text-4xl font-bold mb-3">
               Contact Us
             </h1>
-            <p className="text-base md:text-lg text-blue-100">
+            <p className="text-base md:text-lg text-teal-100">
               Have questions? We&apos;re here to help you crack your dream government job
             </p>
           </div>
@@ -116,20 +116,20 @@ export default function ContactPage() {
       <div className="container mx-auto px-4 py-8 md:py-12">
         <div className="max-w-3xl mx-auto">
           {/* Contact Information Card */}
-          <Card className="border-2 border-indigo-100 shadow-lg">
-            <CardHeader className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
+          <Card className="border-2 border-emerald-100 shadow-lg">
+            <CardHeader className="bg-gradient-to-r from-emerald-800 to-emerald-800 text-white">
               <CardTitle className="flex items-center gap-2">
                 <Mail className="h-5 w-5" />
                 Contact Information
               </CardTitle>
-              <CardDescription className="text-blue-100">
+              <CardDescription className="text-teal-100">
                 Reach out to us through any of these channels
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-6 space-y-4">
               {/* Email */}
-              <div className="flex items-start gap-4 p-4 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
-                <div className="flex-shrink-0 w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center">
+              <div className="flex items-start gap-4 p-4 bg-teal-50 rounded-lg hover:bg-teal-100 transition-colors">
+                <div className="flex-shrink-0 w-12 h-12 bg-emerald-800 rounded-full flex items-center justify-center">
                   <Mail className="h-6 w-6 text-white" />
                 </div>
                 <div>
@@ -150,8 +150,8 @@ export default function ContactPage() {
               </div>
 
               {/* Address */}
-              <div className="flex items-start gap-4 p-4 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors">
-                <div className="flex-shrink-0 w-12 h-12 bg-purple-600 rounded-full flex items-center justify-center">
+              <div className="flex items-start gap-4 p-4 bg-emerald-50 rounded-lg hover:bg-emerald-100 transition-colors">
+                <div className="flex-shrink-0 w-12 h-12 bg-emerald-800 rounded-full flex items-center justify-center">
                   <MapPin className="h-6 w-6 text-white" />
                 </div>
                 <div>
@@ -163,7 +163,7 @@ export default function ContactPage() {
               {/* Social Media */}
               <div className="pt-4 border-t">
                 <h3 className="font-semibold mb-4 flex items-center gap-2">
-                  <Send className="h-4 w-4 text-indigo-600" />
+                  <Send className="h-4 w-4 text-emerald-800" />
                   Follow Us
                 </h3>
                 <div className="grid grid-cols-3 gap-3">
@@ -187,12 +187,12 @@ export default function ContactPage() {
 
           {/* FAQ Section */}
           <div className="mt-6">
-            <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl p-6 mb-4 shadow-lg text-center">
+            <div className="bg-gradient-to-r from-emerald-800 to-teal-800 text-white rounded-2xl p-6 mb-4 shadow-lg text-center">
               <h2 className="text-2xl font-bold flex items-center justify-center gap-2 mb-2">
                 <HelpCircle className="h-6 w-6" />
                 Frequently Asked Questions
               </h2>
-              <p className="text-indigo-100">Find answers to common questions</p>
+              <p className="text-emerald-100">Find answers to common questions</p>
             </div>
             {faqsLoading ? (
               <div className="flex justify-center items-center py-8">
@@ -205,23 +205,23 @@ export default function ContactPage() {
                 {faqs.map((faq: any, index: number) => (
                   <div
                     key={faq._id}
-                    className="border-2 border-indigo-100 rounded-xl overflow-hidden transition-all duration-300 hover:border-indigo-300 hover:shadow-md"
+                    className="border-2 border-emerald-100 rounded-xl overflow-hidden transition-all duration-300 hover:border-emerald-300 hover:shadow-md"
                     onMouseEnter={() => handleMouseEnter(faq._id)}
                     onMouseLeave={handleMouseLeave}
                   >
                     <div
-                      className="w-full text-left p-4 flex items-center justify-between bg-gradient-to-r from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100 transition-colors cursor-pointer"
+                      className="w-full text-left p-4 flex items-center justify-between bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 transition-colors cursor-pointer"
                     >
                       <span className="font-semibold text-foreground flex items-center gap-2">
-                        <span className="flex-shrink-0 w-6 h-6 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                        <span className="flex-shrink-0 w-6 h-6 bg-gradient-to-br from-emerald-800 to-teal-800 rounded-full flex items-center justify-center text-white text-xs font-bold">
                           {index + 1}
                         </span>
                         {faq.question}
                       </span>
                       {openItems.has(faq._id) ? (
-                        <ChevronUp className="h-5 w-5 text-indigo-600 flex-shrink-0" />
+                        <ChevronUp className="h-5 w-5 text-emerald-800 flex-shrink-0" />
                       ) : (
-                        <ChevronDown className="h-5 w-5 text-indigo-600 flex-shrink-0" />
+                        <ChevronDown className="h-5 w-5 text-emerald-800 flex-shrink-0" />
                       )}
                     </div>
                     {openItems.has(faq._id) && (

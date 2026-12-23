@@ -48,7 +48,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-6 sm:mb-8">
           <Link href="/" className="inline-flex items-center space-x-2">
-            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600">
+            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-800 to-teal-800">
               <GraduationCap className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
             </div>
             <span className="text-xl sm:text-2xl font-bold">
@@ -73,7 +73,7 @@ export default function RegisterPage() {
                 </div>
               )}
               <div className="space-y-2">
-                <label htmlFor="name" className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="name" className="text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-300">
                   Full Name
                 </label>
                 <Input
@@ -83,12 +83,12 @@ export default function RegisterPage() {
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   required
-                  className="h-12 px-3.5 rounded-xl border-slate-200 dark:border-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                  className="h-12 px-3.5 rounded-xl border-stone-200 dark:border-stone-800 text-sm sm:text-base placeholder:text-stone-400 focus:border-emerald-800 focus:ring-2 focus:ring-emerald-600/20"
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="email" className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="email" className="text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-300">
                   Email
                 </label>
                 <Input
@@ -98,12 +98,12 @@ export default function RegisterPage() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
-                  className="h-12 px-3.5 rounded-xl border-slate-200 dark:border-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                  className="h-12 px-3.5 rounded-xl border-stone-200 dark:border-stone-800 text-sm sm:text-base placeholder:text-stone-400 focus:border-emerald-800 focus:ring-2 focus:ring-emerald-600/20"
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="phone" className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="phone" className="text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-300">
                   Phone Number
                 </label>
                 <Input
@@ -112,13 +112,13 @@ export default function RegisterPage() {
                   placeholder="Enter phone number"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="h-12 px-3.5 rounded-xl border-slate-200 dark:border-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                  className="h-12 px-3.5 rounded-xl border-stone-200 dark:border-stone-800 text-sm sm:text-base placeholder:text-stone-400 focus:border-emerald-800 focus:ring-2 focus:ring-emerald-600/20"
                 />
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="password" className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+                  <label htmlFor="password" className="text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-300">
                     Password
                   </label>
                   <span className="text-xs text-muted-foreground font-normal">Min 6 characters</span>
@@ -132,13 +132,13 @@ export default function RegisterPage() {
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     required
                     minLength={6}
-                    className="h-12 px-3.5 pr-12 rounded-xl border-slate-200 dark:border-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                    className="h-12 px-3.5 pr-12 rounded-xl border-stone-200 dark:border-stone-800 text-sm sm:text-base placeholder:text-stone-400 focus:border-emerald-800 focus:ring-2 focus:ring-emerald-600/20"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 h-8 w-8 flex items-center justify-center text-slate-400 hover:text-indigo-600 dark:text-slate-500 dark:hover:text-indigo-400 transition-colors cursor-pointer focus:outline-none"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 h-8 w-8 flex items-center justify-center text-stone-400 hover:text-emerald-800 dark:text-stone-500 dark:hover:text-emerald-400 transition-colors cursor-pointer focus:outline-none"
                   >
                     {showPassword ? (
                       <EyeOff className="h-5 w-5" />
@@ -153,16 +153,16 @@ export default function RegisterPage() {
                 <input
                   type="checkbox"
                   id="terms"
-                  className="h-4 w-4 rounded border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-indigo-500 mt-0.5 shrink-0 cursor-pointer accent-indigo-600"
+                  className="h-4 w-4 rounded border-stone-300 dark:border-stone-700 text-emerald-800 focus:ring-emerald-600 mt-0.5 shrink-0 cursor-pointer accent-emerald-800"
                   required
                 />
                 <label htmlFor="terms" className="text-xs sm:text-sm text-muted-foreground leading-snug cursor-pointer select-none">
                   I agree to the{" "}
-                  <Link href="/terms" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                  <Link href="/terms" className="text-emerald-800 dark:text-emerald-400 font-semibold hover:underline">
                     Terms of Service
                   </Link>{" "}
                   and{" "}
-                  <Link href="/privacy-policy" className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
+                  <Link href="/privacy-policy" className="text-emerald-800 dark:text-emerald-400 font-semibold hover:underline">
                     Privacy Policy
                   </Link>
                 </label>
@@ -170,7 +170,7 @@ export default function RegisterPage() {
 
               <Button
                 type="submit"
-                className="w-full h-12 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-sm shadow-md shadow-indigo-500/20 transition-all cursor-pointer"
+                className="w-full h-12 rounded-xl bg-gradient-to-r from-emerald-800 to-teal-800 hover:from-emerald-900 hover:to-teal-900 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
                 disabled={isLoading}
               >
                 {isLoading ? "Creating account..." : "Create Account"}

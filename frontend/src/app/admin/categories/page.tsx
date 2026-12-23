@@ -430,7 +430,7 @@ export default function CategoriesPage() {
 
         {/* Create/Edit Course Form */}
         {isCreatingCourse && selectedCategoryForCourse && (
-          <Card className="mb-8 border-blue-200">
+          <Card className="mb-8 border-teal-200">
             <CardHeader>
               <CardTitle>
                 {editingCourse ? "Edit Course" : `Create Course for ${selectedCategoryForCourse.name}`}
@@ -787,16 +787,16 @@ export default function CategoriesPage() {
             {categories.map((category: any) => {
               const color = category.color || 'blue'
               const colorMap: Record<string, string> = {
-                blue: '#3b82f6',
+                blue: '#059669',
                 green: '#22c55e',
                 red: '#ef4444',
-                purple: '#a855f7',
+                purple: '#0f766e',
                 orange: '#f97316',
                 pink: '#ec4899',
                 teal: '#14b8a6',
                 cyan: '#06b6d4',
                 yellow: '#eab308',
-                indigo: '#6366f1'
+                indigo: '#065f46'
               }
               const mainColor = colorMap[color] || colorMap.blue
               
@@ -874,9 +874,9 @@ export default function CategoriesPage() {
                   
                   {/* Stats Row */}
                   <div className="grid grid-cols-3 gap-3 mt-4">
-                    <div className="text-center p-3 bg-blue-50 rounded-xl border border-blue-100">
-                      <p className="text-2xl font-bold text-blue-600">{category.examCount || 0}</p>
-                      <p className="text-xs text-blue-500 font-medium">Exams</p>
+                    <div className="text-center p-3 bg-teal-50 rounded-xl border border-teal-100">
+                      <p className="text-2xl font-bold text-emerald-800">{category.examCount || 0}</p>
+                      <p className="text-xs text-emerald-600 font-medium">Exams</p>
                     </div>
                     <div className="text-center p-3 bg-amber-50 rounded-xl border border-amber-100">
                       <p className="text-2xl font-bold text-amber-600">{category.pyqCount || 0}</p>
@@ -965,8 +965,8 @@ export default function CategoriesPage() {
                             >
                               {/* Top Color Bar */}
                               <div className={`h-1 bg-gradient-to-r ${[
-                                'from-blue-500 to-cyan-400',
-                                'from-purple-500 to-pink-400',
+                                'from-emerald-600 to-cyan-400',
+                                'from-emerald-600 to-amber-400',
                                 'from-green-500 to-emerald-400',
                                 'from-orange-500 to-yellow-400'
                               ][index % 4]}`} />

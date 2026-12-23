@@ -89,7 +89,7 @@ export default function PdfToWordTool() {
         <title>${file ? file.name.replace(".pdf", "") : "Converted Document"}</title>
         <style>
           body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; margin: 1in; }
-          h1 { color: #1e3a8a; font-size: 18pt; border-bottom: 2px solid #3b82f6; padding-bottom: 6px; }
+          h1 { color: #1e3a8a; font-size: 18pt; border-bottom: 2px solid #059669; padding-bottom: 6px; }
           p { margin-bottom: 12pt; text-align: justify; }
           .footer { font-size: 9pt; color: #64748b; margin-top: 24pt; border-top: 1px solid #cbd5e1; padding-top: 6pt; }
         </style>
@@ -123,18 +123,18 @@ export default function PdfToWordTool() {
   }
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden p-6 md:p-8">
+    <div className="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xl overflow-hidden p-6 md:p-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-slate-100 dark:border-slate-800 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-stone-100 dark:border-stone-800 gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-400 text-xs font-bold mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-400 text-xs font-bold mb-2">
             <FileType className="w-3.5 h-3.5" />
             PDF to Word Converter
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
             PDF to Word (.DOC / DOCX) Converter
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
             PDF document ko editable Word format (.doc / .docx) me convert karke easily edit karein.
           </p>
         </div>
@@ -151,7 +151,7 @@ export default function PdfToWordTool() {
         <div className="lg:col-span-5 space-y-6">
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-indigo-200 dark:border-indigo-900/60 hover:border-indigo-500 dark:hover:border-indigo-500 bg-indigo-50/20 dark:bg-indigo-950/20 rounded-2xl p-8 text-center cursor-pointer transition-all group"
+            className="border-2 border-dashed border-emerald-200 dark:border-emerald-900/60 hover:border-emerald-600 dark:hover:border-emerald-500 bg-emerald-50/20 dark:bg-emerald-950/20 rounded-2xl p-8 text-center cursor-pointer transition-all group"
           >
             <input
               ref={fileInputRef}
@@ -164,20 +164,20 @@ export default function PdfToWordTool() {
                 }
               }}
             />
-            <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-110 transition-transform">
+            <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-800 text-white flex items-center justify-center shadow-lg shadow-emerald-800/30 group-hover:scale-110 transition-transform">
               <Upload className="w-7 h-7" />
             </div>
-            <p className="text-base font-extrabold text-slate-900 dark:text-white">
+            <p className="text-base font-extrabold text-stone-900 dark:text-white">
               {file ? file.name : "PDF Document Yahan Choose Karein"}
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
               Click ya drag & drop to convert into Word format
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-2 text-xs text-slate-600 dark:text-slate-400">
-            <p className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-indigo-500" />
+          <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-2 text-xs text-stone-600 dark:text-stone-400">
+            <p className="font-bold text-stone-900 dark:text-white flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-emerald-600" />
               Features & Benefits:
             </p>
             <ul className="list-disc pl-4 space-y-1">
@@ -189,17 +189,17 @@ export default function PdfToWordTool() {
         </div>
 
         {/* Right Column: Extracted Content & Download */}
-        <div className="lg:col-span-7 flex flex-col justify-between p-6 rounded-3xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+        <div className="lg:col-span-7 flex flex-col justify-between p-6 rounded-3xl bg-stone-50 dark:bg-stone-950/60 border border-stone-200 dark:border-stone-800">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
                 Word Document Content Preview
               </span>
               {extractedContent && (
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 dark:text-emerald-400 hover:underline"
                 >
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                   {copied ? "Copied!" : "Copy Text"}
@@ -208,8 +208,8 @@ export default function PdfToWordTool() {
             </div>
 
             {isConverting ? (
-              <div className="py-16 text-center text-slate-400 space-y-3">
-                <RefreshCw className="w-8 h-8 mx-auto animate-spin text-indigo-600" />
+              <div className="py-16 text-center text-stone-400 space-y-3">
+                <RefreshCw className="w-8 h-8 mx-auto animate-spin text-emerald-800" />
                 <p className="text-xs font-bold">PDF convert ho raha hai... Kripya thoda intezar karein...</p>
               </div>
             ) : extractedContent ? (
@@ -217,10 +217,10 @@ export default function PdfToWordTool() {
                 value={extractedContent}
                 onChange={(e) => setExtractedContent(e.target.value)}
                 rows={10}
-                className="w-full p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-medium text-slate-800 dark:text-slate-200 leading-relaxed outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-4 rounded-2xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 text-xs font-medium text-stone-800 dark:text-stone-200 leading-relaxed outline-none focus:ring-2 focus:ring-emerald-600"
               />
             ) : (
-              <div className="py-16 text-center text-slate-400">
+              <div className="py-16 text-center text-stone-400">
                 <FileText className="w-12 h-12 mx-auto mb-2 opacity-40" />
                 <p className="text-xs font-medium">PDF file upload karein Word document preview aur export ke liye</p>
               </div>
@@ -232,7 +232,7 @@ export default function PdfToWordTool() {
               type="button"
               onClick={handleDownloadWord}
               disabled={!extractedContent}
-              className="flex-1 py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+              className="flex-1 py-3.5 px-6 rounded-2xl bg-emerald-800 hover:bg-emerald-900 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
               <Download className="w-4 h-4" />
               Download as Word (.DOC)

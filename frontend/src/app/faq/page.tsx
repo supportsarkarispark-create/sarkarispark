@@ -46,11 +46,11 @@ export default function FaqPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-white to-teal-50">
       <Navbar />
       
       {/* Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white">
+      <div className="relative overflow-hidden bg-gradient-to-r from-emerald-800 via-emerald-800 to-teal-800 text-white">
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yIDItNCAyLTRzLTItMi00LTJjMCAyIDIgMiA0IDJzNCAyIDQgMnptMCAwYzAtMiAyLTQgMi00cy0yLTItNC0yYzAgMiAyIDIgNCAzczQgMiA0IDJ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30"></div>
         <div className="container mx-auto px-4 py-8 md:py-12 relative">
           <div className="max-w-3xl mx-auto text-center">
@@ -61,7 +61,7 @@ export default function FaqPage() {
             <h1 className="text-3xl md:text-4xl font-bold mb-3">
               Frequently Asked Questions
             </h1>
-            <p className="text-base md:text-lg text-blue-100">
+            <p className="text-base md:text-lg text-teal-100">
               Find answers to common questions about our platform and services
             </p>
           </div>

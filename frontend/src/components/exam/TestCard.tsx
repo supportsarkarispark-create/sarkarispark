@@ -46,17 +46,17 @@ export function TestCard({ test, parentTitle, variant = "default" }: TestCardPro
       case "Hard":
         return "bg-red-100 text-red-700 border-red-200"
       default:
-        return "bg-blue-100 text-blue-700 border-blue-200"
+        return "bg-teal-100 text-emerald-900 border-teal-200"
     }
   }
 
   const getGradientColor = (index?: number) => {
     const gradients = [
-      "from-blue-500 to-cyan-400",
-      "from-purple-500 to-pink-400",
+      "from-emerald-600 to-cyan-400",
+      "from-emerald-600 to-amber-400",
       "from-green-500 to-emerald-400",
       "from-orange-500 to-yellow-400",
-      "from-indigo-500 to-violet-400",
+      "from-emerald-600 to-teal-400",
       "from-red-500 to-rose-400",
     ]
     return gradients[(test.testNumber || 1) % gradients.length]
@@ -145,9 +145,9 @@ export function TestCard({ test, parentTitle, variant = "default" }: TestCardPro
       <CardContent className="px-4 pb-5 pt-0">
         {/* Stats Grid */}
         <div className="grid grid-cols-3 gap-2 mb-4">
-          <div className="text-center p-2.5 bg-blue-50 rounded-xl">
-            <Clock className="h-4 w-4 mx-auto mb-1 text-blue-600" />
-            <p className="text-sm font-bold text-blue-700">{test.duration}</p>
+          <div className="text-center p-2.5 bg-teal-50 rounded-xl">
+            <Clock className="h-4 w-4 mx-auto mb-1 text-emerald-800" />
+            <p className="text-sm font-bold text-emerald-900">{test.duration}</p>
             <p className="text-[10px] text-gray-500">Minutes</p>
           </div>
           <div className="text-center p-2.5 bg-green-50 rounded-xl">
@@ -155,9 +155,9 @@ export function TestCard({ test, parentTitle, variant = "default" }: TestCardPro
             <p className="text-sm font-bold text-green-700">{test.totalQuestions}</p>
             <p className="text-[10px] text-gray-500">Questions</p>
           </div>
-          <div className="text-center p-2.5 bg-purple-50 rounded-xl">
-            <Target className="h-4 w-4 mx-auto mb-1 text-purple-600" />
-            <p className="text-sm font-bold text-purple-700">{test.totalMarks}</p>
+          <div className="text-center p-2.5 bg-emerald-50 rounded-xl">
+            <Target className="h-4 w-4 mx-auto mb-1 text-emerald-800" />
+            <p className="text-sm font-bold text-emerald-900">{test.totalMarks}</p>
             <p className="text-[10px] text-gray-500">Marks</p>
           </div>
         </div>
@@ -180,7 +180,7 @@ export function TestCard({ test, parentTitle, variant = "default" }: TestCardPro
               className={`w-full gap-1 text-sm h-10 ${
                 test.isAttempted
                   ? "bg-green-600 hover:bg-green-700"
-                  : "bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600"
+                  : "bg-gradient-to-r from-emerald-800 to-teal-600 hover:from-emerald-900 hover:to-teal-800"
               }`}
             >
               <Play className="h-4 w-4" />

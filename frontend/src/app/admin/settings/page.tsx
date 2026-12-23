@@ -264,9 +264,9 @@ export default function AdminSettingsPage() {
             </Card>
 
             {/* Contact Information Section */}
-            <Card className="border-indigo-200">
+            <Card className="border-emerald-200">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-indigo-700">
+                <CardTitle className="flex items-center gap-2 text-emerald-900">
                   <Mail className="h-5 w-5" />
                   Contact Information
                 </CardTitle>
@@ -332,7 +332,7 @@ export default function AdminSettingsPage() {
                   <div className="grid md:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <label className="text-sm font-medium flex items-center gap-2">
-                        <Facebook className="h-4 w-4 text-blue-600" />
+                        <Facebook className="h-4 w-4 text-emerald-800" />
                         Facebook
                       </label>
                       <Input

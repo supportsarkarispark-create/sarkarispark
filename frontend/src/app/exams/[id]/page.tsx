@@ -60,7 +60,7 @@ export default function ExamDetailPage() {
 
       {/* Hero Section */}
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-purple-500/5 to-blue-500/5" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-teal-600/5 to-teal-600/5" />
         <div className="container mx-auto px-4 py-12 relative">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-2 mb-4">

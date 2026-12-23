@@ -223,15 +223,15 @@ export default function AdminExamsPage() {
 
         {/* Active Filter Display */}
         {categoryFilter && (
-          <div className="flex items-center gap-2 mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-            <span className="text-sm text-blue-800">
+          <div className="flex items-center gap-2 mb-4 p-3 bg-teal-50 border border-teal-200 rounded-lg">
+            <span className="text-sm text-emerald-900">
               Showing exams in category: <strong>{categoryFilter}</strong>
             </span>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setCategoryFilter('')}
-              className="h-7 text-blue-600 hover:text-blue-800"
+              className="h-7 text-emerald-800 hover:text-emerald-900"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -316,7 +316,7 @@ export default function AdminExamsPage() {
                                   PYQ
                                 </Badge>
                               ) : (
-                                <Badge className="bg-blue-100 text-blue-800 gap-1">
+                                <Badge className="bg-teal-100 text-emerald-900 gap-1">
                                   <Layers className="h-3 w-3" />
                                   Exam
                                 </Badge>

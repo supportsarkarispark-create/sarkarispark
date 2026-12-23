@@ -8,9 +8,6 @@ const { protect, adminOnly } = require('../middleware/auth');
 router.get('/', examController.getExams);
 router.get('/categories', examController.getCategories);
 
-// Admin only routes - MUST be before /:id route
-router.get('/computer', protect, adminOnly, examController.getComputerExams);
-
 // Public single exam route (must be last among specific routes)
 router.get('/:id', examController.getExam);
 router.get('/:id/tests', examController.getExamTests);

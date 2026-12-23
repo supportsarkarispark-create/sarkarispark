@@ -98,7 +98,7 @@ export default function MediaLibraryPage() {
       <Navbar />
 
       {/* Header */}
-      <div className="bg-gradient-to-r from-indigo-600 via-blue-600 to-cyan-600 text-white relative overflow-hidden">
+      <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-cyan-600 text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px'}}></div>
         </div>

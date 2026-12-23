@@ -265,10 +265,10 @@ export default function ExamAttemptPage() {
 
               {/* Loading state */}
               {isLoading && (
-                <div className="p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                <div className="p-4 bg-teal-50 border border-teal-200 rounded-xl">
                   <div className="flex items-center gap-3">
-                    <Loader2 className="h-5 w-5 text-blue-600 animate-spin" />
-                    <p className="text-blue-800">Loading exam questions...</p>
+                    <Loader2 className="h-5 w-5 text-emerald-800 animate-spin" />
+                    <p className="text-emerald-900">Loading exam questions...</p>
                   </div>
                 </div>
               )}

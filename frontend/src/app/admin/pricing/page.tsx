@@ -81,26 +81,26 @@ function SmartDurationPricingCard({
     <div
       className={`border-2 rounded-xl p-4 transition-all ${
         currentData.isActive
-          ? "border-indigo-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
-          : "border-slate-200 dark:border-slate-800/60 bg-slate-50/70 dark:bg-slate-950/40 opacity-75"
+          ? "border-emerald-100 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-sm"
+          : "border-stone-200 dark:border-stone-800/60 bg-stone-50/70 dark:bg-stone-950/40 opacity-75"
       }`}
     >
       {/* Header with Switch */}
-      <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
+      <div className="flex items-center justify-between pb-3 border-b border-stone-100 dark:border-stone-800 mb-4">
         <div className="flex items-center gap-2.5">
-          <span className="font-bold text-sm text-slate-800 dark:text-slate-100">{title}</span>
+          <span className="font-bold text-sm text-stone-800 dark:text-stone-100">{title}</span>
           <span
             className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
               currentData.isActive
                 ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300"
-                : "bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                : "bg-stone-200 text-stone-600 dark:bg-stone-800 dark:text-stone-400"
             }`}
           >
             {currentData.isActive ? "● Active (Website par dikhega)" : "○ Inactive (Website par hidden)"}
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-slate-500 font-medium">Show Plan:</span>
+          <span className="text-xs text-stone-500 font-medium">Show Plan:</span>
           <Switch
             checked={currentData.isActive}
             onCheckedChange={(checked) => onChange({ ...currentData, isActive: checked })}
@@ -109,7 +109,7 @@ function SmartDurationPricingCard({
       </div>
 
       {!currentData.isActive ? (
-        <p className="text-xs text-slate-400 italic">
+        <p className="text-xs text-stone-400 italic">
           Yeh duration option student payment page par nahi dikhega kyunki toggle OFF hai. Enable karne ke liye switch on karein.
         </p>
       ) : (
@@ -117,9 +117,9 @@ function SmartDurationPricingCard({
           <div className="grid sm:grid-cols-2 gap-4">
             {/* MRP Input */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+              <label className="text-xs font-bold text-stone-700 dark:text-stone-300 flex items-center justify-between">
                 <span>{isPerExam ? "Regular MRP per Exam (₹)" : "Original MRP (₹)"}</span>
-                <span className="text-[10px] font-normal text-slate-400">Asli keemat (Strikethrough)</span>
+                <span className="text-[10px] font-normal text-stone-400">Asli keemat (Strikethrough)</span>
               </label>
               <Input
                 type="number"
@@ -140,11 +140,11 @@ function SmartDurationPricingCard({
 
             {/* Offer / Selling Price Input */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
-                <span className="text-indigo-600 dark:text-indigo-400">
+              <label className="text-xs font-bold text-stone-700 dark:text-stone-300 flex items-center justify-between">
+                <span className="text-emerald-800 dark:text-emerald-400">
                   {isPerExam ? "Offer Price per Exam (₹)" : "Offer / Final Selling Price (₹)"}
                 </span>
-                <span className="text-[10px] font-normal text-slate-400">Student ye pay karega</span>
+                <span className="text-[10px] font-normal text-stone-400">Student ye pay karega</span>
               </label>
               <Input
                 type="number"
@@ -155,16 +155,16 @@ function SmartDurationPricingCard({
                   onChange({ ...currentData, discountPrice: raw === "" ? null : parseInt(raw) || 0 })
                 }}
                 placeholder="Optional (Khali chhodne par MRP charge hogi)"
-                className="h-10 font-semibold border-indigo-200 dark:border-indigo-800/80 focus:border-indigo-600"
+                className="h-10 font-semibold border-emerald-200 dark:border-emerald-800/80 focus:border-emerald-800"
               />
             </div>
           </div>
 
           {/* If perExam, min/max exams */}
           {isPerExam && (
-            <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="grid grid-cols-2 gap-4 pt-2 border-t border-stone-100 dark:border-stone-800">
               <div className="space-y-1">
-                <label className="text-xs font-medium text-slate-600 dark:text-slate-400">Minimum Selected Exams</label>
+                <label className="text-xs font-medium text-stone-600 dark:text-stone-400">Minimum Selected Exams</label>
                 <Input
                   type="number"
                   min={1}
@@ -174,7 +174,7 @@ function SmartDurationPricingCard({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-medium text-slate-600 dark:text-slate-400">Maximum Selected Exams</label>
+                <label className="text-xs font-medium text-stone-600 dark:text-stone-400">Maximum Selected Exams</label>
                 <Input
                   type="number"
                   min={1}
@@ -189,35 +189,35 @@ function SmartDurationPricingCard({
           {/* Quick Preset Buttons */}
           {mrp > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 pt-1">
-              <span className="text-[11px] font-medium text-slate-500 mr-1 flex items-center gap-1">
+              <span className="text-[11px] font-medium text-stone-500 mr-1 flex items-center gap-1">
                 <Sparkles className="w-3 h-3 text-amber-500" />
                 Quick Discount:
               </span>
               <button
                 type="button"
                 onClick={() => handleApplyPercent(10)}
-                className="text-[11px] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 font-medium transition-colors"
+                className="text-[11px] px-2 py-0.5 rounded-md border border-stone-200 dark:border-stone-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-stone-700 dark:text-stone-300 font-medium transition-colors"
               >
                 10% OFF
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyPercent(20)}
-                className="text-[11px] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 font-medium transition-colors"
+                className="text-[11px] px-2 py-0.5 rounded-md border border-stone-200 dark:border-stone-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-stone-700 dark:text-stone-300 font-medium transition-colors"
               >
                 20% OFF
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyPercent(30)}
-                className="text-[11px] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 font-medium transition-colors"
+                className="text-[11px] px-2 py-0.5 rounded-md border border-stone-200 dark:border-stone-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-stone-700 dark:text-stone-300 font-medium transition-colors"
               >
                 30% OFF
               </button>
               <button
                 type="button"
                 onClick={() => handleApplyPercent(50)}
-                className="text-[11px] px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 font-medium transition-colors"
+                className="text-[11px] px-2 py-0.5 rounded-md border border-stone-200 dark:border-stone-700 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-stone-700 dark:text-stone-300 font-medium transition-colors"
               >
                 50% OFF
               </button>
@@ -246,12 +246,12 @@ function SmartDurationPricingCard({
                     {discountPercent}% OFF
                   </span>
                 </div>
-                <div className="flex flex-wrap items-baseline gap-2 text-slate-800 dark:text-slate-100">
+                <div className="flex flex-wrap items-baseline gap-2 text-stone-800 dark:text-stone-100">
                   <span className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">
                     ₹{offerPrice}
                     {isPerExam && <span className="text-xs font-normal">/exam</span>}
                   </span>
-                  <span className="text-xs text-slate-400 line-through">
+                  <span className="text-xs text-stone-400 line-through">
                     ₹{mrp}
                     {isPerExam && <span className="text-[10px]">/exam</span>}
                   </span>
@@ -284,10 +284,10 @@ function SmartDurationPricingCard({
                 </span>
               </div>
             ) : (
-              <div className="bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between">
+              <div className="bg-stone-50 dark:bg-stone-900/80 border border-stone-200 dark:border-stone-800 rounded-xl p-2.5 text-xs text-stone-600 dark:text-stone-400 flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <Eye className="w-3.5 h-3.5 text-slate-400" />
-                  Student View Preview: <strong className="text-slate-800 dark:text-slate-200">₹{mrp}{isPerExam ? "/exam" : ""}</strong> (Koi discount nahi • Regular MRP charge hogi)
+                  <Eye className="w-3.5 h-3.5 text-stone-400" />
+                  Student View Preview: <strong className="text-stone-800 dark:text-stone-200">₹{mrp}{isPerExam ? "/exam" : ""}</strong> (Koi discount nahi • Regular MRP charge hogi)
                 </span>
               </div>
             )}
@@ -854,7 +854,7 @@ export default function PricingManagementPage() {
                             <div className="space-y-2">
                               <div className="grid grid-cols-2 gap-2">
                                 <div>
-                                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Original MRP (₹)</label>
+                                  <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">Original MRP (₹)</label>
                                   <Input
                                     type="number"
                                     min={0}
@@ -866,7 +866,7 @@ export default function PricingManagementPage() {
                                   />
                                 </div>
                                 <div>
-                                  <label className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Offer Price (₹)</label>
+                                  <label className="text-xs font-semibold text-emerald-800 dark:text-emerald-400">Offer Price (₹)</label>
                                   <Input
                                     type="number"
                                     min={0}
@@ -905,7 +905,7 @@ export default function PricingManagementPage() {
                             <div className="space-y-2">
                               <div className="grid grid-cols-2 gap-2">
                                 <div>
-                                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Original MRP (₹)</label>
+                                  <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">Original MRP (₹)</label>
                                   <Input
                                     type="number"
                                     min={0}
@@ -917,7 +917,7 @@ export default function PricingManagementPage() {
                                   />
                                 </div>
                                 <div>
-                                  <label className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Offer Price (₹)</label>
+                                  <label className="text-xs font-semibold text-emerald-800 dark:text-emerald-400">Offer Price (₹)</label>
                                   <Input
                                     type="number"
                                     min={0}
@@ -956,7 +956,7 @@ export default function PricingManagementPage() {
                             <div className="space-y-2">
                               <div className="grid grid-cols-2 gap-2">
                                 <div>
-                                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Original MRP (₹)</label>
+                                  <label className="text-xs font-semibold text-stone-700 dark:text-stone-300">Original MRP (₹)</label>
                                   <Input
                                     type="number"
                                     min={0}
@@ -968,7 +968,7 @@ export default function PricingManagementPage() {
                                   />
                                 </div>
                                 <div>
-                                  <label className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Offer Price (₹)</label>
+                                  <label className="text-xs font-semibold text-emerald-800 dark:text-emerald-400">Offer Price (₹)</label>
                                   <Input
                                     type="number"
                                     min={0}
@@ -1045,7 +1045,7 @@ export default function PricingManagementPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <DollarSign className="h-5 w-5 text-indigo-600" />
+                    <DollarSign className="h-5 w-5 text-emerald-800" />
                     Plan 1: Single Exam (Per Exam Pass)
                   </CardTitle>
                   <CardDescription>Student 1 target exam select karega aur uske liye pay karega</CardDescription>
@@ -1078,7 +1078,7 @@ export default function PricingManagementPage() {
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
-                    <DollarSign className="h-5 w-5 text-indigo-600" />
+                    <DollarSign className="h-5 w-5 text-emerald-800" />
                     Plan 2: Custom Combo Selection (Pay per selected exam)
                   </CardTitle>
                   <CardDescription>Student 2 se 10 exams select karega aur per exam ke hisaab se pay karega</CardDescription>
@@ -1169,7 +1169,7 @@ export default function PricingManagementPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
                 <h2 className="text-2xl font-bold flex items-center gap-2">
-                  <Tag className="h-6 w-6 text-indigo-600" />
+                  <Tag className="h-6 w-6 text-emerald-800" />
                   Coupon Codes Management
                 </h2>
                 <p className="text-sm text-muted-foreground">
@@ -1184,70 +1184,70 @@ export default function PricingManagementPage() {
 
             {/* Metrics Row */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-              <div className="bg-white dark:bg-slate-900 border rounded-xl p-3.5 shadow-xs">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Coupons</span>
-                <p className="text-2xl font-black text-slate-900 dark:text-white mt-1">{coupons.length}</p>
+              <div className="bg-white dark:bg-stone-900 border rounded-xl p-3.5 shadow-xs">
+                <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Total Coupons</span>
+                <p className="text-2xl font-black text-stone-900 dark:text-white mt-1">{coupons.length}</p>
               </div>
-              <div className="bg-white dark:bg-slate-900 border rounded-xl p-3.5 shadow-xs">
+              <div className="bg-white dark:bg-stone-900 border rounded-xl p-3.5 shadow-xs">
                 <span className="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Active Codes</span>
                 <p className="text-2xl font-black text-emerald-600 mt-1">
                   {coupons.filter((c: any) => c.isActive).length}
                 </p>
               </div>
-              <div className="bg-white dark:bg-slate-900 border rounded-xl p-3.5 shadow-xs">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Inactive</span>
-                <p className="text-2xl font-black text-slate-500 mt-1">
+              <div className="bg-white dark:bg-stone-900 border rounded-xl p-3.5 shadow-xs">
+                <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Inactive</span>
+                <p className="text-2xl font-black text-stone-500 mt-1">
                   {coupons.filter((c: any) => !c.isActive).length}
                 </p>
               </div>
-              <div className="bg-white dark:bg-slate-900 border rounded-xl p-3.5 shadow-xs">
-                <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider">Times Redeemed</span>
-                <p className="text-2xl font-black text-indigo-600 mt-1">
+              <div className="bg-white dark:bg-stone-900 border rounded-xl p-3.5 shadow-xs">
+                <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Times Redeemed</span>
+                <p className="text-2xl font-black text-emerald-800 mt-1">
                   {coupons.reduce((acc: number, c: any) => acc + (c.usedCount || 0), 0)}
                 </p>
               </div>
             </div>
 
             {showCouponForm && (
-              <Card className="mb-6 border-2 border-indigo-100 dark:border-indigo-900/60 shadow-md">
+              <Card className="mb-6 border-2 border-emerald-100 dark:border-emerald-900/60 shadow-md">
                 <CardHeader>
                   <CardTitle className="text-lg flex items-center justify-between">
                     <span>{editingCoupon ? "Edit Coupon" : "Create New Coupon"}</span>
-                    <span className="text-xs font-normal text-slate-500">Create smart discount codes for students</span>
+                    <span className="text-xs font-normal text-stone-500">Create smart discount codes for students</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
                   {/* Quick Preset Templates */}
-                  <div className="flex flex-wrap items-center gap-2 mb-5 p-3 bg-indigo-50/60 dark:bg-indigo-950/40 rounded-xl border border-indigo-100 dark:border-indigo-900/60">
-                    <span className="text-xs font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-2 mb-5 p-3 bg-emerald-50/60 dark:bg-emerald-950/40 rounded-xl border border-emerald-100 dark:border-emerald-900/60">
+                    <span className="text-xs font-bold text-emerald-950 dark:text-emerald-200 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                       Quick Templates:
                     </span>
                     <button
                       type="button"
                       onClick={() => handleApplyCouponTemplate('flat50')}
-                      className="text-xs font-semibold px-2.5 py-1 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-slate-800 dark:text-slate-200 transition-colors"
+                      className="text-xs font-semibold px-2.5 py-1 bg-white dark:bg-stone-900 border border-emerald-200 dark:border-emerald-800 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-stone-800 dark:text-stone-200 transition-colors"
                     >
                       FLAT ₹50 OFF
                     </button>
                     <button
                       type="button"
                       onClick={() => handleApplyCouponTemplate('welcome10')}
-                      className="text-xs font-semibold px-2.5 py-1 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-slate-800 dark:text-slate-200 transition-colors"
+                      className="text-xs font-semibold px-2.5 py-1 bg-white dark:bg-stone-900 border border-emerald-200 dark:border-emerald-800 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-stone-800 dark:text-stone-200 transition-colors"
                     >
                       10% WELCOME
                     </button>
                     <button
                       type="button"
                       onClick={() => handleApplyCouponTemplate('pro20')}
-                      className="text-xs font-semibold px-2.5 py-1 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-slate-800 dark:text-slate-200 transition-colors"
+                      className="text-xs font-semibold px-2.5 py-1 bg-white dark:bg-stone-900 border border-emerald-200 dark:border-emerald-800 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-stone-800 dark:text-stone-200 transition-colors"
                     >
                       20% PRO PASS
                     </button>
                     <button
                       type="button"
                       onClick={() => handleApplyCouponTemplate('mega50')}
-                      className="text-xs font-semibold px-2.5 py-1 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-slate-800 dark:text-slate-200 transition-colors"
+                      className="text-xs font-semibold px-2.5 py-1 bg-white dark:bg-stone-900 border border-emerald-200 dark:border-emerald-800 rounded-lg hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-stone-800 dark:text-stone-200 transition-colors"
                     >
                       50% MEGA
                     </button>
@@ -1256,7 +1256,7 @@ export default function PricingManagementPage() {
                   <form onSubmit={handleCouponSubmit} className="space-y-4">
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Coupon Code (Uppercase)</label>
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Coupon Code (Uppercase)</label>
                         <Input
                           value={couponFormData.code}
                           onChange={(e) => setCouponFormData({ ...couponFormData, code: e.target.value.toUpperCase() })}
@@ -1266,7 +1266,7 @@ export default function PricingManagementPage() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Description (Optional)</label>
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Description (Optional)</label>
                         <Input
                           value={couponFormData.description}
                           onChange={(e) => setCouponFormData({ ...couponFormData, description: e.target.value })}
@@ -1277,7 +1277,7 @@ export default function PricingManagementPage() {
 
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Discount Type</label>
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Discount Type</label>
                         <select
                           value={couponFormData.discountType}
                           onChange={(e) => setCouponFormData({ ...couponFormData, discountType: e.target.value })}
@@ -1288,7 +1288,7 @@ export default function PricingManagementPage() {
                         </select>
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">
                           {couponFormData.discountType === 'percentage' ? 'Discount Percentage (%)' : 'Discount Amount (₹)'}
                         </label>
                         <Input
@@ -1305,9 +1305,9 @@ export default function PricingManagementPage() {
 
                     {couponFormData.discountType === 'percentage' && (
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300 flex items-center justify-between">
                           <span>Maximum Discount Cap (₹)</span>
-                          <span className="text-[10px] font-normal text-slate-400">0 ya empty chhodne par koi limit nahi</span>
+                          <span className="text-[10px] font-normal text-stone-400">0 ya empty chhodne par koi limit nahi</span>
                         </label>
                         <Input
                           type="number"
@@ -1321,7 +1321,7 @@ export default function PricingManagementPage() {
 
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Minimum Purchase Amount (₹)</label>
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Minimum Purchase Amount (₹)</label>
                         <Input
                           type="number"
                           min={0}
@@ -1331,7 +1331,7 @@ export default function PricingManagementPage() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Applicable Plan</label>
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Applicable Plan</label>
                         <select
                           value={couponFormData.applicableOn}
                           onChange={(e) => setCouponFormData({ ...couponFormData, applicableOn: e.target.value })}
@@ -1347,7 +1347,7 @@ export default function PricingManagementPage() {
 
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Overall Usage Limit (Optional)</label>
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Overall Usage Limit (Optional)</label>
                         <Input
                           type="number"
                           min={1}
@@ -1363,7 +1363,7 @@ export default function PricingManagementPage() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Uses Per Student Account</label>
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Uses Per Student Account</label>
                         <Input
                           type="number"
                           min={1}
@@ -1375,7 +1375,7 @@ export default function PricingManagementPage() {
 
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Valid From</label>
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Valid From</label>
                         <Input
                           type="date"
                           value={couponFormData.validFrom}
@@ -1384,7 +1384,7 @@ export default function PricingManagementPage() {
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Valid Until (Optional)</label>
+                        <label className="text-xs font-bold text-stone-700 dark:text-stone-300">Valid Until (Optional)</label>
                         <Input
                           type="date"
                           value={couponFormData.validUntil}
@@ -1394,10 +1394,10 @@ export default function PricingManagementPage() {
                     </div>
 
                     {/* Coupon Visibility: Public vs Secret/Hidden */}
-                    <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="p-3.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-stone-50/80 dark:bg-stone-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
-                          <label className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                          <label className="text-xs font-bold text-stone-800 dark:text-stone-200">
                             Coupon Visibility
                           </label>
                           {couponFormData.isPublic ? (
@@ -1405,12 +1405,12 @@ export default function PricingManagementPage() {
                               👁️ Public (Checkout par sabko dikhega)
                             </Badge>
                           ) : (
-                            <Badge className="bg-amber-500 text-slate-950 text-[10px] font-bold flex items-center gap-1">
+                            <Badge className="bg-amber-500 text-stone-950 text-[10px] font-bold flex items-center gap-1">
                               <Lock className="w-2.5 h-2.5" /> 🔒 Secret / Hidden (Sirf code enter karne par chalega)
                             </Badge>
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                        <p className="text-[11px] text-stone-500 dark:text-stone-400">
                           {couponFormData.isPublic
                             ? "Yeh coupon checkout page par 'Available Offers & Coupons' list me sabhi students ko dikhega."
                             : "Yeh coupon website par kahin nahi dikhega. Sirf wahi student use kar payega jise aap khud code doge."}
@@ -1432,7 +1432,7 @@ export default function PricingManagementPage() {
                           size="sm"
                           variant={!couponFormData.isPublic ? "default" : "outline"}
                           onClick={() => setCouponFormData({ ...couponFormData, isPublic: false })}
-                          className={`text-xs h-8 ${!couponFormData.isPublic ? "bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold" : ""}`}
+                          className={`text-xs h-8 ${!couponFormData.isPublic ? "bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold" : ""}`}
                         >
                           Secret (Hide)
                         </Button>
@@ -1450,7 +1450,7 @@ export default function PricingManagementPage() {
                           {couponFormData.code || "ENTERCODE"}
                         </Badge>
                       </div>
-                      <p className="text-slate-700 dark:text-slate-300">
+                      <p className="text-stone-700 dark:text-stone-300">
                         Student jab code <strong>{couponFormData.code || "..."}</strong> apply karega, toh{" "}
                         <strong className="text-emerald-700 dark:text-emerald-300">
                           {couponFormData.discountType === "percentage"
@@ -1472,7 +1472,7 @@ export default function PricingManagementPage() {
                       </p>
                     </div>
 
-                    <div className="flex gap-2 justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
+                    <div className="flex gap-2 justify-end pt-2 border-t border-stone-100 dark:border-stone-800">
                       <Button type="button" variant="outline" onClick={handleCancelCouponForm}>
                         Cancel
                       </Button>
@@ -1506,14 +1506,14 @@ export default function PricingManagementPage() {
                       key={coupon._id}
                       className={`border-2 rounded-xl p-4 transition-all ${
                         coupon.isActive
-                          ? "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900"
-                          : "border-slate-200 dark:border-slate-800/60 bg-slate-50/70 dark:bg-slate-950/40 opacity-75"
+                          ? "border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900"
+                          : "border-stone-200 dark:border-stone-800/60 bg-stone-50/70 dark:bg-stone-950/40 opacity-75"
                       }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="space-y-1.5 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="font-extrabold text-base tracking-wider text-indigo-600 dark:text-indigo-400">
+                            <h3 className="font-extrabold text-base tracking-wider text-emerald-800 dark:text-emerald-400">
                               {coupon.code}
                             </h3>
                             <Badge variant={coupon.isActive ? "default" : "secondary"}>
@@ -1528,7 +1528,7 @@ export default function PricingManagementPage() {
                                 <Lock className="w-2.5 h-2.5" /> 🔒 Secret
                               </Badge>
                             )}
-                            <Badge variant="outline" className="text-[11px] font-semibold bg-slate-50 dark:bg-slate-800">
+                            <Badge variant="outline" className="text-[11px] font-semibold bg-stone-50 dark:bg-stone-800">
                               {coupon.applicableOn === "singleExam"
                                 ? "Single Exam Only"
                                 : coupon.applicableOn === "customSelection"
@@ -1540,7 +1540,7 @@ export default function PricingManagementPage() {
                           </div>
 
                           {coupon.description && (
-                            <p className="text-xs text-slate-500 dark:text-slate-400">{coupon.description}</p>
+                            <p className="text-xs text-stone-500 dark:text-stone-400">{coupon.description}</p>
                           )}
 
                           <div className="flex flex-wrap items-center gap-3 text-xs pt-1">
@@ -1551,16 +1551,16 @@ export default function PricingManagementPage() {
                                 : `₹${coupon.discountValue} FLAT OFF`}
                             </span>
                             {coupon.maxDiscount > 0 && coupon.discountType === 'percentage' && (
-                              <span className="text-slate-500">Max: ₹{coupon.maxDiscount}</span>
+                              <span className="text-stone-500">Max: ₹{coupon.maxDiscount}</span>
                             )}
                             {coupon.minPurchaseAmount > 0 && (
-                              <span className="text-slate-500">Min Order: ₹{coupon.minPurchaseAmount}</span>
+                              <span className="text-stone-500">Min Order: ₹{coupon.minPurchaseAmount}</span>
                             )}
-                            <span className="text-slate-400">
+                            <span className="text-stone-400">
                               Used: {coupon.usedCount || 0}/{coupon.usageLimit || '∞'}
                             </span>
                             {coupon.validUntil && (
-                              <span className="text-slate-400">
+                              <span className="text-stone-400">
                                 Exp: {new Date(coupon.validUntil).toLocaleDateString()}
                               </span>
                             )}
@@ -1568,9 +1568,9 @@ export default function PricingManagementPage() {
                         </div>
 
                         {/* Actions */}
-                        <div className="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 flex-wrap">
+                        <div className="flex items-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-100 dark:border-stone-800 flex-wrap">
                           <div className="flex items-center gap-1 mr-1" title="Toggle Public visibility on checkout">
-                            <span className="text-[11px] text-slate-400">Public:</span>
+                            <span className="text-[11px] text-stone-400">Public:</span>
                             <Switch
                               checked={coupon.isPublic !== false}
                               onCheckedChange={(checked) =>
@@ -1582,7 +1582,7 @@ export default function PricingManagementPage() {
                             />
                           </div>
                           <div className="flex items-center gap-1 mr-2" title="Toggle Active/Inactive">
-                            <span className="text-[11px] text-slate-400">Active:</span>
+                            <span className="text-[11px] text-stone-400">Active:</span>
                             <Switch
                               checked={coupon.isActive}
                               onCheckedChange={(checked) =>
@@ -1629,9 +1629,9 @@ export default function PricingManagementPage() {
 
                   {coupons.length === 0 && (
                     <div className="text-center py-10 text-muted-foreground space-y-2">
-                      <Tag className="w-8 h-8 mx-auto text-slate-300" />
+                      <Tag className="w-8 h-8 mx-auto text-stone-300" />
                       <p className="font-semibold text-sm">Koi coupon code nahi mila</p>
-                      <p className="text-xs text-slate-400">Naya coupon banane ke liye &quot;Create Coupon&quot; par click karein.</p>
+                      <p className="text-xs text-stone-400">Naya coupon banane ke liye &quot;Create Coupon&quot; par click karein.</p>
                     </div>
                   )}
                 </div>

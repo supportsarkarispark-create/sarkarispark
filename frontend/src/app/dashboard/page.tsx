@@ -3,7 +3,7 @@
 import { useQuery } from "react-query"
 import Link from "next/link"
 import { useAuth } from "@/context/AuthContext"
-import { resultsAPI, computerCourseResultsAPI } from "@/lib/api"
+import { resultsAPI } from "@/lib/api"
 import api from "@/lib/api"
 import { Button } from "@/components/ui/Button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/Card"
@@ -24,9 +24,6 @@ import {
   BarChart3,
   Zap,
   Crown,
-  Monitor,
-  CheckCircle,
-  XCircle,
 } from "lucide-react"
 
 export default function DashboardPage() {
@@ -35,12 +32,10 @@ export default function DashboardPage() {
   const { data: analyticsData } = useQuery("analytics", resultsAPI.getAnalytics)
   const { data: resultsData } = useQuery("myResults", () => resultsAPI.getMyResults({ limit: 5 }))
   const { data: examsData } = useQuery("exams", () => api.get("/exams", { params: { limit: 6 } }))
-  const { data: computerResultsData } = useQuery("computerResults", () => computerCourseResultsAPI.getMyResults())
 
   const analytics = analyticsData?.data?.analytics
   const recentResults = resultsData?.data?.results || []
   const exams = examsData?.data?.exams || []
-  const computerResults = computerResultsData?.data?.results || []
 
   const statsCards = [
     {
@@ -48,7 +43,7 @@ export default function DashboardPage() {
       value: analytics?.totalExams || 0,
       icon: BookOpen,
       trend: "+12%",
-      color: "from-blue-500 to-blue-600",
+      color: "from-emerald-600 to-teal-800",
     },
     {
       title: "Avg Score",
@@ -62,7 +57,7 @@ export default function DashboardPage() {
       value: `${Math.round(analytics?.highestScore || 0)}%`,
       icon: Award,
       trend: "All time",
-      color: "from-purple-500 to-purple-600",
+      color: "from-emerald-600 to-teal-800",
     },
   ]
 
@@ -202,65 +197,6 @@ export default function DashboardPage() {
               </CardContent>
             </Card>
 
-            {/* Computer Course Results */}
-            <Card>
-              <CardHeader className="p-4 lg:p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="text-base lg:text-lg">Computer Course Results</CardTitle>
-                    <CardDescription className="text-xs sm:text-sm">Your computer course exam results</CardDescription>
-                  </div>
-                  <Link href="/dashboard/computer-results">
-                    <Button variant="ghost" className="gap-2 text-xs sm:text-sm">
-                      View All
-                      <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4" />
-                    </Button>
-                  </Link>
-                </div>
-              </CardHeader>
-              <CardContent className="p-4 lg:p-6 pt-0">
-                <div className="space-y-3 sm:space-y-4">
-                  {computerResults.length === 0 ? (
-                    <div className="text-center py-6 sm:py-8">
-                      <Monitor className="h-10 w-10 lg:h-12 lg:w-12 text-muted-foreground mx-auto mb-4" />
-                      <p className="text-xs sm:text-sm text-muted-foreground">No computer course exams attempted yet</p>
-                      <Link href="/courses">
-                        <Button className="mt-4 text-xs sm:text-sm py-6">Browse Computer Courses</Button>
-                      </Link>
-                    </div>
-                  ) : (
-                    computerResults.slice(0, 5).map((result: any) => (
-                      <Link key={result.id} href={`/dashboard/computer-results/${result.id}`}>
-                        <div className="flex items-center justify-between p-3 sm:p-4 bg-muted/50 rounded-xl hover:bg-muted transition-colors cursor-pointer">
-                          <div className="flex items-center gap-2 sm:gap-4">
-                            <div className={`h-10 w-10 sm:h-12 sm:w-12 rounded-xl flex items-center justify-center ${
-                              result.passed
-                                ? "bg-green-100 text-green-600"
-                                : "bg-red-100 text-red-600"
-                            }`}>
-                              {result.passed ? <CheckCircle className="h-5 w-5 sm:h-6 sm:w-6" /> : <XCircle className="h-5 w-5 sm:h-6 sm:w-6" />}
-                            </div>
-                            <div>
-                              <p className="font-semibold text-xs sm:text-sm line-clamp-1">{result.exam?.title || "Computer Exam"}</p>
-                              <p className="text-[10px] sm:text-xs text-muted-foreground">
-                                {result.course?.title || "Computer Course"} • {new Date(result.completedAt).toLocaleDateString()}
-                              </p>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <p className="text-lg sm:text-xl font-bold">{result.percentage}%</p>
-                            <Badge variant={result.passed ? "success" : "destructive"} className="text-[10px] sm:text-xs">
-                              {result.passed ? "Passed" : "Failed"}
-                            </Badge>
-                          </div>
-                        </div>
-                      </Link>
-                    ))
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-
             {/* Available Exams */}
             <Card>
               <CardHeader className="p-4 lg:p-6">
@@ -315,7 +251,7 @@ export default function DashboardPage() {
           {/* Sidebar */}
           <div className="space-y-8">
             {/* Subscription Card */}
-            <Card className="bg-gradient-to-br from-primary to-purple-600 text-white">
+            <Card className="bg-gradient-to-br from-primary to-teal-800 text-white">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="h-10 w-10 rounded-full bg-white/20 flex items-center justify-center">
@@ -346,7 +282,7 @@ export default function DashboardPage() {
                   </>
                 ) : (
                   <Link href="/payment">
-                    <Button className="w-full bg-white text-indigo-700 hover:bg-white/90 font-bold shadow-md flex items-center justify-center gap-2">
+                    <Button className="w-full bg-white text-emerald-900 hover:bg-white/90 font-bold shadow-md flex items-center justify-center gap-2">
                       <Crown className="h-4 w-4 text-amber-500" />
                       View Plan & Days Left
                     </Button>

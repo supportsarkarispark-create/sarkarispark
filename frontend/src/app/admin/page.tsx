@@ -44,7 +44,6 @@ import {
   Trophy,
   Building2,
   BookOpen,
-  Laptop,
   FolderOpen,
   Edit,
   Trash2,
@@ -60,7 +59,6 @@ import {
   ExternalLink,
   Sparkles,
   CheckCircle2,
-  Sliders,
   Eye,
   RefreshCw,
 } from "lucide-react"
@@ -225,14 +223,14 @@ export default function AdminDashboard() {
   // Redirect if not admin
   if (!authLoading && (!user || !isAdmin)) {
     return (
-      <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950">
+      <div className="min-h-screen flex flex-col bg-stone-50 dark:bg-stone-950">
         <Navbar />
         <div className="flex-1 flex items-center justify-center p-4">
           <Card className="max-w-md w-full text-center p-8 border-red-200 dark:border-red-900/50 shadow-2xl">
             <div className="h-16 w-16 rounded-full bg-red-100 dark:bg-red-950/50 text-red-600 flex items-center justify-center mx-auto mb-4">
               <Shield className="h-8 w-8" />
             </div>
-            <h1 className="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Admin Access Required</h1>
+            <h1 className="text-2xl font-bold mb-2 text-stone-900 dark:text-white">Admin Access Required</h1>
             <p className="text-muted-foreground text-sm mb-6">
               You must be logged in with an administrator account to access the Sarkari Spark Command Center.
             </p>
@@ -241,7 +239,7 @@ export default function AdminDashboard() {
                 <Button variant="outline">Go Home</Button>
               </Link>
               <Link href="/login?redirect=/admin">
-                <Button className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold">
+                <Button className="bg-emerald-800 hover:bg-emerald-900 text-white font-semibold">
                   Login as Admin
                 </Button>
               </Link>
@@ -265,16 +263,16 @@ export default function AdminDashboard() {
       value: stats.users?.total !== undefined ? Number(stats.users.total).toLocaleString() : "0",
       change: stats.users?.newToday > 0 ? `+${stats.users.newToday} joined today` : "Live Real-Time",
       icon: Users,
-      color: "from-blue-600 to-indigo-600",
-      accent: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-900/40",
+      color: "from-emerald-800 to-emerald-800",
+      accent: "bg-emerald-600/10 text-emerald-800 dark:text-emerald-400 border-teal-200 dark:border-teal-900/40",
     },
     {
       title: "Active Subscriptions",
       value: stats.users?.premium !== undefined ? Number(stats.users.premium).toLocaleString() : "0",
       change: "Active Pro Students",
       icon: CreditCard,
-      color: "from-purple-600 to-violet-600",
-      accent: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-200 dark:border-purple-900/40",
+      color: "from-emerald-800 to-teal-800",
+      accent: "bg-emerald-600/10 text-emerald-800 dark:text-emerald-400 border-emerald-200 dark:border-emerald-900/40",
     },
     {
       title: "Total Revenue",
@@ -297,7 +295,7 @@ export default function AdminDashboard() {
       value: stats.questions?.total !== undefined ? Number(stats.questions.total).toLocaleString() : "0",
       change: "Bilingual Question Bank",
       icon: FileText,
-      color: "from-rose-600 to-pink-600",
+      color: "from-rose-600 to-amber-600",
       accent: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-900/40",
     },
   ]
@@ -346,7 +344,7 @@ export default function AdminDashboard() {
 
   // ALL 18 ADMIN TOOLS CATEGORIZED LOGICALLY (ZERO FEATURES REMOVED)
   const allModules = [
-    // 1. Examination & Question Bank (6 tools)
+    // 1. Examination & Question Bank (5 tools)
     {
       id: "exams",
       title: "Exams Management",
@@ -356,8 +354,8 @@ export default function AdminDashboard() {
       categoryName: "Examination & Tests",
       icon: GraduationCap,
       badge: "Core",
-      color: "from-blue-600 to-indigo-700",
-      accent: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300",
+      color: "from-emerald-800 to-emerald-900",
+      accent: "bg-teal-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-teal-300",
     },
     {
       id: "questions",
@@ -368,8 +366,8 @@ export default function AdminDashboard() {
       categoryName: "Examination & Tests",
       icon: FileText,
       badge: "Bilingual",
-      color: "from-purple-600 to-indigo-600",
-      accent: "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300",
+      color: "from-emerald-800 to-emerald-800",
+      accent: "bg-emerald-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300",
     },
     {
       id: "categories",
@@ -381,17 +379,6 @@ export default function AdminDashboard() {
       icon: FolderOpen,
       color: "from-amber-600 to-orange-600",
       accent: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300",
-    },
-    {
-      id: "courses",
-      title: "Computer Courses",
-      subtitle: "IT courses, curriculum & test series",
-      href: "/admin/courses",
-      category: "exams",
-      categoryName: "Examination & Tests",
-      icon: Laptop,
-      color: "from-cyan-600 to-blue-700",
-      accent: "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-300",
     },
     {
       id: "study-materials",
@@ -427,8 +414,8 @@ export default function AdminDashboard() {
       categoryName: "Sarkari Recruitment Hub",
       icon: Briefcase,
       badge: "Live Updates",
-      color: "from-blue-600 to-sky-700",
-      accent: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300",
+      color: "from-emerald-800 to-sky-700",
+      accent: "bg-teal-50 text-emerald-900 dark:bg-emerald-950/40 dark:text-teal-300",
     },
     {
       id: "gov-results",
@@ -453,19 +440,7 @@ export default function AdminDashboard() {
       accent: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300",
     },
 
-    // 3. Appearance & Homepage Content (5 tools)
-    {
-      id: "slider",
-      title: "Hero Banner Slider",
-      subtitle: "Homepage dynamic banner images & links",
-      href: "/admin/slider",
-      category: "appearance",
-      categoryName: "Appearance & Content",
-      icon: Sliders,
-      badge: "Homepage Banner",
-      color: "from-purple-600 to-pink-600",
-      accent: "bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300",
-    },
+    // 3. Appearance & Homepage Content (4 tools)
     {
       id: "popular-exams",
       title: "Popular Exams",
@@ -497,8 +472,8 @@ export default function AdminDashboard() {
       categoryName: "Appearance & Content",
       icon: SettingsIcon,
       badge: "Config",
-      color: "from-slate-700 to-slate-900",
-      accent: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+      color: "from-stone-700 to-stone-900",
+      accent: "bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300",
     },
     {
       id: "about",
@@ -508,7 +483,7 @@ export default function AdminDashboard() {
       category: "appearance",
       categoryName: "Appearance & Content",
       icon: Building2,
-      color: "from-pink-600 to-rose-700",
+      color: "from-amber-600 to-rose-700",
       accent: "bg-pink-50 text-pink-700 dark:bg-pink-950/40 dark:text-pink-300",
     },
 
@@ -551,9 +526,9 @@ export default function AdminDashboard() {
     {
       id: "exams",
       title: "Examination & Question Bank",
-      description: "Manage tests, bilingual questions, categories, IT courses, and result analytics",
+      description: "Manage tests, bilingual questions, categories, and result analytics",
       icon: GraduationCap,
-      color: "text-indigo-600 dark:text-indigo-400",
+      color: "text-emerald-800 dark:text-emerald-400",
       modules: filteredModules.filter((m) => m.category === "exams"),
     },
     {
@@ -561,15 +536,15 @@ export default function AdminDashboard() {
       title: "Sarkari Recruitment Hub",
       description: "Manage latest vacancies, hall tickets, govt results, and citizen works",
       icon: Briefcase,
-      color: "text-blue-600 dark:text-blue-400",
+      color: "text-emerald-800 dark:text-emerald-400",
       modules: filteredModules.filter((m) => m.category === "recruitment"),
     },
     {
       id: "appearance",
       title: "Appearance & Homepage Content",
-      description: "Hero banner sliders, popular exams carousel, media library, and site settings",
+      description: "Popular exams carousel, media library, and site settings",
       icon: Sparkles,
-      color: "text-purple-600 dark:text-purple-400",
+      color: "text-emerald-800 dark:text-emerald-400",
       modules: filteredModules.filter((m) => m.category === "appearance"),
     },
     {
@@ -583,12 +558,12 @@ export default function AdminDashboard() {
   ]
 
   return (
-    <div className="min-h-screen bg-slate-50/60 dark:bg-slate-950 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-stone-50/60 dark:bg-stone-950 font-sans selection:bg-emerald-600 selection:text-white">
       <Navbar />
 
       {/* 1. Executive Command Center Header */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white border-b border-indigo-900/40 shadow-xl">
-        <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:24px_24px]" />
+      <div className="relative overflow-hidden bg-gradient-to-r from-stone-950 via-emerald-950 to-stone-900 text-white border-b border-emerald-950/40 shadow-xl">
+        <div className="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#065f46_1px,transparent_1px)] [background-size:24px_24px]" />
         
         <div className="container mx-auto px-4 py-8 relative z-10">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
@@ -596,7 +571,7 @@ export default function AdminDashboard() {
             {/* Title & Status */}
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold backdrop-blur-md flex items-center gap-1.5">
+                <span className="px-3 py-1 rounded-full bg-emerald-600/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold backdrop-blur-md flex items-center gap-1.5">
                   <Shield className="h-3.5 w-3.5" />
                   Sarkari Spark Command Center
                 </span>
@@ -609,7 +584,7 @@ export default function AdminDashboard() {
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white flex items-center gap-3">
                 Executive Dashboard
               </h1>
-              <p className="text-slate-300 text-sm sm:text-base max-w-2xl font-normal">
+              <p className="text-stone-300 text-sm sm:text-base max-w-2xl font-normal">
                 Manage all 18 platform modules, student accounts, mock tests, questions, and homepage banners with zero clutter.
               </p>
             </div>
@@ -630,7 +605,7 @@ export default function AdminDashboard() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="bg-white/10 text-white border-white/20 hover:bg-white hover:text-slate-900 gap-2 backdrop-blur-md transition-colors"
+                  className="bg-white/10 text-white border-white/20 hover:bg-white hover:text-stone-900 gap-2 backdrop-blur-md transition-colors"
                 >
                   <Eye className="h-4 w-4" />
                   View Live Website
@@ -641,7 +616,7 @@ export default function AdminDashboard() {
               <Link href="/admin/settings">
                 <Button
                   size="sm"
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold gap-2 shadow-lg shadow-indigo-600/30"
+                  className="bg-emerald-800 hover:bg-emerald-900 text-white font-semibold gap-2 shadow-lg shadow-emerald-800/30"
                 >
                   <SettingsIcon className="h-4 w-4" />
                   Site Settings
@@ -660,11 +635,11 @@ export default function AdminDashboard() {
           {statCards.map((stat, index) => (
             <Card
               key={index}
-              className="relative overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+              className="relative overflow-hidden border border-stone-200/80 dark:border-stone-800 bg-white/80 dark:bg-stone-900/80 backdrop-blur-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
             >
               <CardContent className="p-4 sm:p-5 flex flex-col justify-between h-full">
                 <div className="flex items-center justify-between mb-3">
-                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  <p className="text-xs font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
                     {stat.title}
                   </p>
                   <div className={`h-9 w-9 rounded-xl bg-gradient-to-tr ${stat.color} flex items-center justify-center text-white shadow-sm flex-shrink-0`}>
@@ -672,7 +647,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
                 <div>
-                  <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                  <p className="text-xl sm:text-2xl font-black text-stone-900 dark:text-white">
                     {statsLoading ? <span className="animate-pulse">...</span> : stat.value}
                   </p>
                   <p className="text-[11px] sm:text-xs font-medium text-emerald-600 dark:text-emerald-400 mt-1 truncate">
@@ -687,8 +662,8 @@ export default function AdminDashboard() {
         {/* 3. Main Navigation Tabs: Un-Cluttered & Smart */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full space-y-6">
           
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-2">
-            <TabsList className="bg-slate-200/70 dark:bg-slate-900/90 p-1 rounded-2xl h-auto flex flex-wrap gap-1">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-stone-200 dark:border-stone-800 pb-2">
+            <TabsList className="bg-stone-200/70 dark:bg-stone-900/90 p-1 rounded-2xl h-auto flex flex-wrap gap-1">
               <TabsTrigger value="dashboard" className="gap-2 rounded-xl text-xs sm:text-sm font-semibold py-2 px-4">
                 <LayoutDashboard className="h-4 w-4" />
                 All 18 Modules
@@ -713,40 +688,20 @@ export default function AdminDashboard() {
 
             {activeTab === "dashboard" && (
               <div className="relative w-full sm:w-72">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
                 <Input
-                  placeholder="Quick find module (e.g. slider, exam)..."
+                  placeholder="Quick find module (e.g. exam, jobs)..."
                   value={moduleSearch}
                   onChange={(e) => setModuleSearch(e.target.value)}
-                  className="pl-10 h-10 rounded-xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-xs sm:text-sm shadow-sm"
+                  className="pl-10 h-10 rounded-xl bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-800 text-xs sm:text-sm shadow-sm"
                 />
               </div>
             )}
           </div>
 
-          {/* TAB 1: ALL 18 MODULES (ORGANIZED INTO 4 CATEGORIZED HUBS) */}
+          {/* TAB 1: ALL MODULES (ORGANIZED INTO 4 CATEGORIZED HUBS) */}
           <TabsContent value="dashboard" className="space-y-10 focus:outline-none">
             
-            {/* Quick Hero Banner Slider Spotlight Card */}
-            <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-indigo-900 via-purple-900 to-slate-950 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-indigo-500/20">
-              <div className="space-y-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs">
-                  <Sparkles className="h-3.5 w-3.5 fill-slate-950" /> Homepage Hero Slider Connected
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold">Manage Homepage Banner Sliders</h3>
-                <p className="text-indigo-200 text-sm max-w-xl">
-                  Upload promotional banners, notification posters, or video slides. Changes reflect instantly on the public home screen.
-                </p>
-              </div>
-              <Link href="/admin/slider" className="flex-shrink-0">
-                <Button className="bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold gap-2 rounded-xl px-6 py-5 shadow-lg shadow-amber-400/20">
-                  <Sliders className="h-4 w-4" />
-                  Open Slider Manager
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-            </div>
-
             {/* Categorized Hubs */}
             {hubs.map((hub) => (
               hub.modules.length > 0 && (
@@ -754,10 +709,10 @@ export default function AdminDashboard() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <hub.icon className={`h-5 w-5 ${hub.color}`} />
-                      <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                      <h2 className="text-lg sm:text-xl font-bold text-stone-900 dark:text-white">
                         {hub.title}
                       </h2>
-                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-semibold">
+                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-400 font-semibold">
                         {hub.modules.length} Tools
                       </span>
                     </div>
@@ -766,26 +721,26 @@ export default function AdminDashboard() {
                   <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {hub.modules.map((module) => (
                       <Link key={module.id} href={module.href}>
-                        <Card className="group h-full border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-400 dark:hover:border-indigo-600 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer rounded-2xl">
+                        <Card className="group h-full border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 hover:border-emerald-400 dark:hover:border-emerald-700 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer rounded-2xl">
                           <CardContent className="p-5 flex items-start gap-4">
                             <div className={`h-12 w-12 rounded-xl ${module.accent} flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110`}>
                               <module.icon className="h-6 w-6" />
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between gap-2">
-                                <p className="font-bold text-slate-900 dark:text-white text-base truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                <p className="font-bold text-stone-900 dark:text-white text-base truncate group-hover:text-emerald-800 dark:group-hover:text-emerald-400 transition-colors">
                                   {module.title}
                                 </p>
                                 {module.badge && (
-                                  <Badge variant="outline" className="text-[10px] px-2 py-0 border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 font-semibold flex-shrink-0">
+                                  <Badge variant="outline" className="text-[10px] px-2 py-0 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-400 font-semibold flex-shrink-0">
                                     {module.badge}
                                   </Badge>
                                 )}
                               </div>
-                              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
+                              <p className="text-xs text-stone-500 dark:text-stone-400 mt-1 line-clamp-2">
                                 {module.subtitle}
                               </p>
-                              <div className="mt-3 flex items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400 opacity-0 group-hover:opacity-100 transition-opacity gap-1">
+                              <div className="mt-3 flex items-center text-xs font-semibold text-emerald-800 dark:text-emerald-400 opacity-0 group-hover:opacity-100 transition-opacity gap-1">
                                 <span>Open tool</span>
                                 <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
                               </div>
@@ -800,10 +755,10 @@ export default function AdminDashboard() {
             ))}
 
             {filteredModules.length === 0 && (
-              <div className="text-center py-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800">
-                <Search className="h-10 w-10 text-slate-400 mx-auto mb-3" />
-                <p className="text-lg font-bold text-slate-900 dark:text-white">No administrative tool matched &quot;{moduleSearch}&quot;</p>
-                <p className="text-sm text-slate-500 mt-1">Try searching for &quot;exams&quot;, &quot;slider&quot;, &quot;questions&quot;, or &quot;jobs&quot;</p>
+              <div className="text-center py-12 bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800">
+                <Search className="h-10 w-10 text-stone-400 mx-auto mb-3" />
+                <p className="text-lg font-bold text-stone-900 dark:text-white">No administrative tool matched &quot;{moduleSearch}&quot;</p>
+                <p className="text-sm text-stone-500 mt-1">Try searching for &quot;exams&quot;, &quot;questions&quot;, &quot;pricing&quot;, or &quot;jobs&quot;</p>
                 <Button variant="outline" size="sm" onClick={() => setModuleSearch("")} className="mt-4">
                   Clear Search
                 </Button>
@@ -814,7 +769,7 @@ export default function AdminDashboard() {
             <div className="grid lg:grid-cols-2 gap-6 pt-4">
               
               {/* Activity Mini Feed */}
-              <Card className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-2xl shadow-sm">
+              <Card className="border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-2xl shadow-sm">
                 <CardHeader className="pb-3 flex flex-row items-center justify-between">
                   <div>
                     <CardTitle className="text-base font-bold flex items-center gap-2">
@@ -823,31 +778,31 @@ export default function AdminDashboard() {
                     </CardTitle>
                     <CardDescription className="text-xs">Real-time attempts, registrations & payments</CardDescription>
                   </div>
-                  <Button variant="ghost" size="sm" onClick={() => setActiveTab("activity")} className="text-xs text-indigo-600 dark:text-indigo-400">
+                  <Button variant="ghost" size="sm" onClick={() => setActiveTab("activity")} className="text-xs text-emerald-800 dark:text-emerald-400">
                     View Full Feed →
                   </Button>
                 </CardHeader>
                 <CardContent>
                   {statsLoading ? (
-                    <div className="py-8 text-center text-xs text-slate-400">Loading live stream...</div>
+                    <div className="py-8 text-center text-xs text-stone-400">Loading live stream...</div>
                   ) : activityFeed.length === 0 ? (
-                    <div className="py-8 text-center text-xs text-slate-400">No activity recorded yet</div>
+                    <div className="py-8 text-center text-xs text-stone-400">No activity recorded yet</div>
                   ) : (
                     <div className="space-y-3">
                       {activityFeed.slice(0, 5).map((act: any, idx: number) => (
-                        <div key={idx} className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs">
+                        <div key={idx} className="flex items-center gap-3 p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/50 text-xs">
                           <div className={`h-8 w-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
                             act.type === "payment" ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-950/50" :
-                            act.type === "exam" ? "bg-blue-100 text-blue-600 dark:bg-blue-950/50" :
-                            "bg-purple-100 text-purple-600 dark:bg-purple-950/50"
+                            act.type === "exam" ? "bg-teal-100 text-emerald-800 dark:bg-emerald-950/50" :
+                            "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50"
                           }`}>
                             <act.icon className="h-4 w-4" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-semibold truncate text-slate-900 dark:text-slate-200">{act.action}</p>
-                            <p className="text-[11px] text-slate-400 truncate">{act.user}</p>
+                            <p className="font-semibold truncate text-stone-900 dark:text-stone-200">{act.action}</p>
+                            <p className="text-[11px] text-stone-400 truncate">{act.user}</p>
                           </div>
-                          <span className="text-[10px] text-slate-400 whitespace-nowrap">{act.time.split(",")[1] || act.time}</span>
+                          <span className="text-[10px] text-stone-400 whitespace-nowrap">{act.time.split(",")[1] || act.time}</span>
                         </div>
                       ))}
                     </div>
@@ -856,7 +811,7 @@ export default function AdminDashboard() {
               </Card>
 
               {/* Quick Popular Exams List */}
-              <Card className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-2xl shadow-sm">
+              <Card className="border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-2xl shadow-sm">
                 <CardHeader className="pb-3 flex flex-row items-center justify-between">
                   <div>
                     <CardTitle className="text-base font-bold flex items-center gap-2">
@@ -865,24 +820,24 @@ export default function AdminDashboard() {
                     </CardTitle>
                     <CardDescription className="text-xs">Highest student engagement</CardDescription>
                   </div>
-                  <Button variant="ghost" size="sm" onClick={() => setActiveTab("analytics")} className="text-xs text-indigo-600 dark:text-indigo-400">
+                  <Button variant="ghost" size="sm" onClick={() => setActiveTab("analytics")} className="text-xs text-emerald-800 dark:text-emerald-400">
                     Full Analytics →
                   </Button>
                 </CardHeader>
                 <CardContent>
                   {analyticsLoading ? (
-                    <div className="py-8 text-center text-xs text-slate-400">Loading popular exams...</div>
+                    <div className="py-8 text-center text-xs text-stone-400">Loading popular exams...</div>
                   ) : !analytics?.popularExams || analytics.popularExams.length === 0 ? (
-                    <div className="py-8 text-center text-xs text-slate-400">No exam attempts recorded yet</div>
+                    <div className="py-8 text-center text-xs text-stone-400">No exam attempts recorded yet</div>
                   ) : (
                     <div className="space-y-3">
                       {analytics.popularExams.slice(0, 5).map((exam: any, idx: number) => (
-                        <div key={idx} className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-xs">
+                        <div key={idx} className="flex items-center justify-between p-2.5 rounded-xl bg-stone-50 dark:bg-stone-800/50 text-xs">
                           <div className="flex items-center gap-2.5 min-w-0">
                             <span className="h-6 w-6 rounded-full bg-amber-500/10 text-amber-600 font-bold flex items-center justify-center text-[11px] flex-shrink-0">
                               #{idx + 1}
                             </span>
-                            <span className="font-semibold text-slate-900 dark:text-slate-200 truncate">{exam.title}</span>
+                            <span className="font-semibold text-stone-900 dark:text-stone-200 truncate">{exam.title}</span>
                           </div>
                           <Badge variant="outline" className="text-xs font-bold text-amber-600 dark:text-amber-400">
                             {exam.attempts} attempts
@@ -900,8 +855,8 @@ export default function AdminDashboard() {
 
           {/* TAB 2: USER MANAGEMENT (100% COMPLETE & PRESERVED) */}
           <TabsContent value="users" className="focus:outline-none">
-            <Card className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl shadow-sm overflow-hidden">
-              <CardHeader className="p-6 sm:p-8 border-b border-slate-200/80 dark:border-slate-800">
+            <Card className="border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-3xl shadow-sm overflow-hidden">
+              <CardHeader className="p-6 sm:p-8 border-b border-stone-200/80 dark:border-stone-800">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                   <div>
                     <CardTitle className="text-xl font-bold">User Management</CardTitle>
@@ -910,7 +865,7 @@ export default function AdminDashboard() {
                   <div className="flex flex-wrap items-center gap-2.5">
                     {/* Search Input */}
                     <div className="relative">
-                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-stone-400" />
                       <Input
                         placeholder="Search users..."
                         value={userSearch}
@@ -921,7 +876,7 @@ export default function AdminDashboard() {
                     {/* Role Filter */}
                     <Select value={roleFilter} onValueChange={setRoleFilter}>
                       <SelectTrigger className="w-full sm:w-32 h-9 text-xs rounded-xl">
-                        <Filter className="h-3.5 w-3.5 mr-1 text-slate-400" />
+                        <Filter className="h-3.5 w-3.5 mr-1 text-stone-400" />
                         <SelectValue placeholder="Role" />
                       </SelectTrigger>
                       <SelectContent>
@@ -934,7 +889,7 @@ export default function AdminDashboard() {
                     {/* Status Filter */}
                     <Select value={statusFilter} onValueChange={setStatusFilter}>
                       <SelectTrigger className="w-full sm:w-32 h-9 text-xs rounded-xl">
-                        <CheckCircle className="h-3.5 w-3.5 mr-1 text-slate-400" />
+                        <CheckCircle className="h-3.5 w-3.5 mr-1 text-stone-400" />
                         <SelectValue placeholder="Status" />
                       </SelectTrigger>
                       <SelectContent>
@@ -955,7 +910,7 @@ export default function AdminDashboard() {
               <CardContent className="p-0">
                 {usersLoading ? (
                   <div className="flex items-center justify-center py-16">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-800" />
                   </div>
                 ) : filteredUsers.length === 0 ? (
                   <div className="text-center py-16 text-muted-foreground">
@@ -967,7 +922,7 @@ export default function AdminDashboard() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs uppercase font-semibold">
+                        <tr className="border-b border-stone-200/80 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-900/50 text-stone-500 dark:text-stone-400 text-xs uppercase font-semibold">
                           <th className="text-left p-4 pl-6">Student Name</th>
                           <th className="text-left p-4">Email</th>
                           <th className="text-left p-4">Role</th>
@@ -976,20 +931,20 @@ export default function AdminDashboard() {
                           <th className="text-right p-4 pr-6">Action</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800">
+                      <tbody className="divide-y divide-stone-200/80 dark:divide-stone-800">
                         {filteredUsers.slice(0, 15).map((u: any) => (
-                          <tr key={u._id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                          <tr key={u._id} className="hover:bg-stone-50/80 dark:hover:bg-stone-800/40 transition-colors">
                             <td className="p-4 pl-6">
                               <div className="flex items-center gap-3">
                                 <Avatar className="h-8 w-8">
-                                  <AvatarFallback className="bg-indigo-600 text-white font-bold text-xs">
+                                  <AvatarFallback className="bg-emerald-800 text-white font-bold text-xs">
                                     {u.name?.charAt(0).toUpperCase() || "U"}
                                   </AvatarFallback>
                                 </Avatar>
-                                <span className="font-semibold text-slate-900 dark:text-white">{u.name}</span>
+                                <span className="font-semibold text-stone-900 dark:text-white">{u.name}</span>
                               </div>
                             </td>
-                            <td className="p-4 text-slate-600 dark:text-slate-400 font-normal">{u.email}</td>
+                            <td className="p-4 text-stone-600 dark:text-stone-400 font-normal">{u.email}</td>
                             <td className="p-4">
                               <Badge variant={u.role === "admin" || u.role === "superadmin" ? "default" : "secondary"} className="text-xs capitalize">
                                 {u.role}
@@ -1003,7 +958,7 @@ export default function AdminDashboard() {
                             <td className="p-4">
                               <div className="flex items-center gap-2">
                                 <span className={`h-2 w-2 rounded-full ${u.isActive ? "bg-emerald-500" : "bg-rose-500"}`} />
-                                <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                                <span className="text-xs font-medium text-stone-700 dark:text-stone-300">
                                   {u.isActive ? "Active" : "Inactive"}
                                 </span>
                               </div>
@@ -1082,8 +1037,8 @@ export default function AdminDashboard() {
 
           {/* TAB 3: PAYMENTS & TRANSACTIONS (100% COMPLETE & PRESERVED) */}
           <TabsContent value="payments" className="focus:outline-none">
-            <Card className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl shadow-sm overflow-hidden">
-              <CardHeader className="p-6 sm:p-8 border-b border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <Card className="border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-3xl shadow-sm overflow-hidden">
+              <CardHeader className="p-6 sm:p-8 border-b border-stone-200/80 dark:border-stone-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <CardTitle className="text-xl font-bold">Payment Transactions</CardTitle>
                   <CardDescription className="text-sm">Razorpay order history, student subscriptions, and revenue logs</CardDescription>
@@ -1096,7 +1051,7 @@ export default function AdminDashboard() {
               <CardContent className="p-0">
                 {paymentsLoading ? (
                   <div className="flex items-center justify-center py-16">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-800" />
                   </div>
                 ) : payments.length === 0 ? (
                   <div className="text-center py-16 text-muted-foreground">
@@ -1108,7 +1063,7 @@ export default function AdminDashboard() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
                       <thead>
-                        <tr className="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs uppercase font-semibold">
+                        <tr className="border-b border-stone-200/80 dark:border-stone-800 bg-stone-50/50 dark:bg-stone-900/50 text-stone-500 dark:text-stone-400 text-xs uppercase font-semibold">
                           <th className="text-left p-4 pl-6">Order ID</th>
                           <th className="text-left p-4">Student</th>
                           <th className="text-left p-4">Amount</th>
@@ -1117,13 +1072,13 @@ export default function AdminDashboard() {
                           <th className="text-right p-4 pr-6">Date</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-200/80 dark:divide-slate-800">
+                      <tbody className="divide-y divide-stone-200/80 dark:divide-stone-800">
                         {payments.slice(0, 15).map((payment: any) => (
-                          <tr key={payment._id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                            <td className="p-4 pl-6 font-mono text-xs text-slate-700 dark:text-slate-300">
+                          <tr key={payment._id} className="hover:bg-stone-50/80 dark:hover:bg-stone-800/40 transition-colors">
+                            <td className="p-4 pl-6 font-mono text-xs text-stone-700 dark:text-stone-300">
                               {payment.razorpayOrderId || payment._id}
                             </td>
-                            <td className="p-4 font-semibold text-slate-900 dark:text-white">
+                            <td className="p-4 font-semibold text-stone-900 dark:text-white">
                               {payment.user?.name || "Student"}
                             </td>
                             <td className="p-4 font-bold text-emerald-600 dark:text-emerald-400">
@@ -1148,7 +1103,7 @@ export default function AdminDashboard() {
                                 {payment.status}
                               </Badge>
                             </td>
-                            <td className="p-4 pr-6 text-right text-slate-500 dark:text-slate-400 text-xs">
+                            <td className="p-4 pr-6 text-right text-stone-500 dark:text-stone-400 text-xs">
                               {new Date(payment.createdAt).toLocaleDateString("en-IN")}
                             </td>
                           </tr>
@@ -1166,7 +1121,7 @@ export default function AdminDashboard() {
             <div className="grid md:grid-cols-2 gap-6">
               
               {/* Revenue Trends */}
-              <Card className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl shadow-sm">
+              <Card className="border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-3xl shadow-sm">
                 <CardHeader>
                   <CardTitle className="text-lg font-bold flex items-center gap-2">
                     <DollarSign className="h-5 w-5 text-emerald-600" />
@@ -1177,7 +1132,7 @@ export default function AdminDashboard() {
                 <CardContent className="h-64">
                   {analyticsLoading ? (
                     <div className="flex items-center justify-center h-full">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-800" />
                     </div>
                   ) : !analytics?.revenueData || analytics.revenueData.length === 0 ? (
                     <div className="text-center text-muted-foreground h-full flex flex-col items-center justify-center">
@@ -1187,8 +1142,8 @@ export default function AdminDashboard() {
                   ) : (
                     <div className="space-y-2 overflow-y-auto max-h-56 pr-2">
                       {analytics.revenueData.slice(-10).map((item: any, idx: number) => (
-                        <div key={idx} className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl text-xs">
-                          <span className="text-slate-500">{item._id}</span>
+                        <div key={idx} className="flex items-center justify-between p-2.5 bg-stone-50 dark:bg-stone-800/50 rounded-xl text-xs">
+                          <span className="text-stone-500">{item._id}</span>
                           <span className="font-bold text-emerald-600">₹{item.amount}</span>
                         </div>
                       ))}
@@ -1198,10 +1153,10 @@ export default function AdminDashboard() {
               </Card>
 
               {/* User Growth */}
-              <Card className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl shadow-sm">
+              <Card className="border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-3xl shadow-sm">
                 <CardHeader>
                   <CardTitle className="text-lg font-bold flex items-center gap-2">
-                    <TrendingUp className="h-5 w-5 text-blue-600" />
+                    <TrendingUp className="h-5 w-5 text-emerald-800" />
                     User Registrations (Last 30 Days)
                   </CardTitle>
                   <CardDescription>Daily new student signups</CardDescription>
@@ -1209,7 +1164,7 @@ export default function AdminDashboard() {
                 <CardContent className="h-64">
                   {analyticsLoading ? (
                     <div className="flex items-center justify-center h-full">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-800" />
                     </div>
                   ) : !analytics?.userGrowth || analytics.userGrowth.length === 0 ? (
                     <div className="text-center text-muted-foreground h-full flex flex-col items-center justify-center">
@@ -1219,9 +1174,9 @@ export default function AdminDashboard() {
                   ) : (
                     <div className="space-y-2 overflow-y-auto max-h-56 pr-2">
                       {analytics.userGrowth.slice(-10).map((item: any, idx: number) => (
-                        <div key={idx} className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl text-xs">
-                          <span className="text-slate-500">{item._id}</span>
-                          <span className="font-bold text-blue-600">+{item.count} students</span>
+                        <div key={idx} className="flex items-center justify-between p-2.5 bg-stone-50 dark:bg-stone-800/50 rounded-xl text-xs">
+                          <span className="text-stone-500">{item._id}</span>
+                          <span className="font-bold text-emerald-800">+{item.count} students</span>
                         </div>
                       ))}
                     </div>
@@ -1230,7 +1185,7 @@ export default function AdminDashboard() {
               </Card>
 
               {/* Popular Exams */}
-              <Card className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl shadow-sm">
+              <Card className="border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-3xl shadow-sm">
                 <CardHeader>
                   <CardTitle className="text-lg font-bold flex items-center gap-2">
                     <Trophy className="h-5 w-5 text-amber-500" />
@@ -1241,7 +1196,7 @@ export default function AdminDashboard() {
                 <CardContent className="h-64">
                   {analyticsLoading ? (
                     <div className="flex items-center justify-center h-full">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-800" />
                     </div>
                   ) : !analytics?.popularExams || analytics.popularExams.length === 0 ? (
                     <div className="text-center text-muted-foreground h-full flex flex-col items-center justify-center">
@@ -1251,8 +1206,8 @@ export default function AdminDashboard() {
                   ) : (
                     <div className="space-y-2 overflow-y-auto max-h-56 pr-2">
                       {analytics.popularExams.slice(0, 5).map((exam: any, idx: number) => (
-                        <div key={idx} className="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800/50 rounded-xl text-xs">
-                          <span className="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[200px]">{exam.title}</span>
+                        <div key={idx} className="flex items-center justify-between p-2.5 bg-stone-50 dark:bg-stone-800/50 rounded-xl text-xs">
+                          <span className="font-semibold text-stone-800 dark:text-stone-200 truncate max-w-[200px]">{exam.title}</span>
                           <Badge variant="outline" className="text-xs font-bold text-amber-600">{exam.attempts} attempts</Badge>
                         </div>
                       ))}
@@ -1262,10 +1217,10 @@ export default function AdminDashboard() {
               </Card>
 
               {/* Subscription Distribution */}
-              <Card className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl shadow-sm">
+              <Card className="border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-3xl shadow-sm">
                 <CardHeader>
                   <CardTitle className="text-lg font-bold flex items-center gap-2">
-                    <CreditCard className="h-5 w-5 text-purple-600" />
+                    <CreditCard className="h-5 w-5 text-emerald-800" />
                     Plan Distribution
                   </CardTitle>
                   <CardDescription>Free vs Pro tier student breakdown</CardDescription>
@@ -1273,7 +1228,7 @@ export default function AdminDashboard() {
                 <CardContent className="h-64">
                   {analyticsLoading ? (
                     <div className="flex items-center justify-center h-full">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-800" />
                     </div>
                   ) : !analytics?.subscriptionDistribution || analytics.subscriptionDistribution.length === 0 ? (
                     <div className="text-center text-muted-foreground h-full flex flex-col items-center justify-center">
@@ -1283,9 +1238,9 @@ export default function AdminDashboard() {
                   ) : (
                     <div className="space-y-2">
                       {analytics.subscriptionDistribution.map((item: any, idx: number) => (
-                        <div key={idx} className="flex items-center justify-between p-3 bg-slate-50 dark:bg-slate-800/50 rounded-xl text-xs">
+                        <div key={idx} className="flex items-center justify-between p-3 bg-stone-50 dark:bg-stone-800/50 rounded-xl text-xs">
                           <span className="font-bold uppercase tracking-wider">{item._id || "Free Tier"}</span>
-                          <span className="text-slate-600 dark:text-slate-400 font-semibold">{item.count} students</span>
+                          <span className="text-stone-600 dark:text-stone-400 font-semibold">{item.count} students</span>
                         </div>
                       ))}
                     </div>
@@ -1298,8 +1253,8 @@ export default function AdminDashboard() {
 
           {/* TAB 5: LIVE ACTIVITY STREAM (100% COMPLETE & PRESERVED) */}
           <TabsContent value="activity" className="focus:outline-none">
-            <Card className="border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-3xl shadow-sm overflow-hidden">
-              <CardHeader className="p-6 sm:p-8 border-b border-slate-200/80 dark:border-slate-800 flex flex-row items-center justify-between">
+            <Card className="border border-stone-200/80 dark:border-stone-800 bg-white dark:bg-stone-900 rounded-3xl shadow-sm overflow-hidden">
+              <CardHeader className="p-6 sm:p-8 border-b border-stone-200/80 dark:border-stone-800 flex flex-row items-center justify-between">
                 <div>
                   <CardTitle className="text-xl font-bold flex items-center gap-2">
                     <Activity className="h-5 w-5 text-emerald-500 animate-pulse" />
@@ -1315,7 +1270,7 @@ export default function AdminDashboard() {
               <CardContent className="p-6 sm:p-8">
                 {statsLoading ? (
                   <div className="flex items-center justify-center py-16">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-800" />
                   </div>
                 ) : activityFeed.length === 0 ? (
                   <div className="text-center py-16 text-muted-foreground">
@@ -1327,24 +1282,24 @@ export default function AdminDashboard() {
                     {activityFeed.map((activity: any, index: number) => (
                       <div
                         key={index}
-                        className="flex items-start gap-4 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors"
+                        className="flex items-start gap-4 p-4 rounded-2xl border border-stone-200/80 dark:border-stone-800 hover:bg-stone-50 dark:hover:bg-stone-800/40 transition-colors"
                       >
                         <div
                           className={`h-10 w-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
                             activity.type === "payment"
                               ? "bg-emerald-100 text-emerald-600 dark:bg-emerald-950/50"
                               : activity.type === "exam"
-                              ? "bg-blue-100 text-blue-600 dark:bg-blue-950/50"
-                              : "bg-purple-100 text-purple-600 dark:bg-purple-950/50"
+                              ? "bg-teal-100 text-emerald-800 dark:bg-emerald-950/50"
+                              : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50"
                           }`}
                         >
                           <activity.icon className="h-5 w-5" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="font-bold text-slate-900 dark:text-white text-sm">{activity.action}</p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">by {activity.user}</p>
+                          <p className="font-bold text-stone-900 dark:text-white text-sm">{activity.action}</p>
+                          <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">by {activity.user}</p>
                         </div>
-                        <span className="text-xs text-slate-400 whitespace-nowrap">{activity.time}</span>
+                        <span className="text-xs text-stone-400 whitespace-nowrap">{activity.time}</span>
                       </div>
                     ))}
                   </div>
@@ -1366,10 +1321,10 @@ export default function AdminDashboard() {
               <div className="space-y-6 py-4">
                 {/* Basic Info */}
                 <div className="space-y-3">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
                     <Users className="h-4 w-4" /> Basic Information
                   </h3>
-                  <div className="grid grid-cols-2 gap-4 text-sm bg-slate-50 dark:bg-slate-900 p-4 rounded-xl">
+                  <div className="grid grid-cols-2 gap-4 text-sm bg-stone-50 dark:bg-stone-900 p-4 rounded-xl">
                     <div>
                       <span className="text-xs text-muted-foreground block">Full Name</span>
                       <p className="font-semibold">{selectedUser.name}</p>
@@ -1393,31 +1348,31 @@ export default function AdminDashboard() {
 
                 {/* Performance Stats */}
                 <div className="space-y-3">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
                     <BarChart3 className="h-4 w-4" /> Performance Statistics
                   </h3>
                   <div className="grid grid-cols-3 gap-3">
-                    <div className="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl">
+                    <div className="bg-stone-50 dark:bg-stone-900 p-3 rounded-xl">
                       <span className="text-[11px] text-muted-foreground block">Exams Attempted</span>
                       <p className="text-xl font-bold">{selectedUser.stats?.totalExamsAttempted || 0}</p>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl">
+                    <div className="bg-stone-50 dark:bg-stone-900 p-3 rounded-xl">
                       <span className="text-[11px] text-muted-foreground block">Questions Solved</span>
                       <p className="text-xl font-bold">{selectedUser.stats?.totalQuestionsSolved || 0}</p>
                     </div>
-                    <div className="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl">
+                    <div className="bg-stone-50 dark:bg-stone-900 p-3 rounded-xl">
                       <span className="text-[11px] text-muted-foreground block">Average Score</span>
-                      <p className="text-xl font-bold text-indigo-600">{selectedUser.stats?.averageScore || 0}%</p>
+                      <p className="text-xl font-bold text-emerald-800">{selectedUser.stats?.averageScore || 0}%</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Subscription */}
                 <div className="space-y-3">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
                     <CreditCard className="h-4 w-4" /> Subscription Tier
                   </h3>
-                  <div className="grid grid-cols-2 gap-4 text-sm bg-slate-50 dark:bg-slate-900 p-4 rounded-xl">
+                  <div className="grid grid-cols-2 gap-4 text-sm bg-stone-50 dark:bg-stone-900 p-4 rounded-xl">
                     <div>
                       <span className="text-xs text-muted-foreground block">Plan Type</span>
                       <Badge variant={selectedUser.subscriptionType === "premium" ? "success" : "outline"} className="capitalize mt-1">
@@ -1437,10 +1392,10 @@ export default function AdminDashboard() {
 
                 {/* Account Status */}
                 <div className="space-y-3">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-stone-500 flex items-center gap-2">
                     <Shield className="h-4 w-4" /> Account Metadata
                   </h3>
-                  <div className="grid grid-cols-2 gap-4 text-sm bg-slate-50 dark:bg-slate-900 p-4 rounded-xl">
+                  <div className="grid grid-cols-2 gap-4 text-sm bg-stone-50 dark:bg-stone-900 p-4 rounded-xl">
                     <div>
                       <span className="text-xs text-muted-foreground block">Status</span>
                       <div className="flex items-center gap-2 mt-1">
@@ -1523,7 +1478,7 @@ export default function AdminDashboard() {
                   }
                 }}
                 disabled={updateUserMutation.isLoading}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white"
+                className="bg-emerald-800 hover:bg-emerald-900 text-white"
               >
                 {updateUserMutation.isLoading ? "Saving..." : "Save Changes"}
               </Button>

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useMemo } from "react"
 import { useQuery, useQueryClient } from "react-query"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
-import { examCategoryAPI, coursesAPI, studyMaterialAPI, examsAPI, getImageUrl } from "@/lib/api"
+import { examCategoryAPI, studyMaterialAPI, examsAPI, getImageUrl } from "@/lib/api"
 import api from "@/lib/api"
 import { Button } from "@/components/ui/Button"
 import { Input } from "@/components/ui/Input"
@@ -102,7 +102,7 @@ export default function ExamsPage() {
 
   // Fetch all categories
   const { data: categoriesData, isLoading: categoriesLoading } = useQuery(
-    "exam-categories",
+    ["exam-categories"],
     examCategoryAPI.getCategories
   )
 
@@ -331,7 +331,7 @@ export default function ExamsPage() {
                           </div>
                         ) : (
                           <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-lg bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
-                            <div className={`w-6 h-6 lg:w-7 lg:h-7 rounded-md bg-gradient-to-br ${category.color || 'from-blue-500 to-blue-600'} flex items-center justify-center`}>
+                            <div className={`w-6 h-6 lg:w-7 lg:h-7 rounded-md bg-gradient-to-br ${category.color || 'from-emerald-600 to-teal-800'} flex items-center justify-center`}>
                               <FolderOpen className="w-3 h-3 lg:w-4 lg:h-4 text-white" />
                             </div>
                           </div>
@@ -370,7 +370,7 @@ export default function ExamsPage() {
                       </div>
 
                       {/* Explore Button */}
-                      <button className="w-full py-1.5 lg:py-2 bg-gradient-to-r from-purple-500 to-purple-600 text-white text-xs lg:text-sm font-semibold rounded-lg hover:from-purple-600 hover:to-purple-700 transition-all duration-300 shadow-sm hover:shadow-md flex items-center justify-center gap-1 lg:gap-2">
+                      <button className="w-full py-1.5 lg:py-2 bg-gradient-to-r from-emerald-600 to-teal-800 text-white text-xs lg:text-sm font-semibold rounded-lg hover:from-emerald-800 hover:to-teal-900 transition-all duration-300 shadow-sm hover:shadow-md flex items-center justify-center gap-1 lg:gap-2">
                         Explore
                         <ChevronRight className="h-3 w-3 lg:h-4 lg:w-4" />
                       </button>
@@ -495,7 +495,7 @@ export default function ExamsPage() {
                         <ClipboardList className="h-5 w-5 text-primary" />
                         <span>Exams</span>
                       </div>
-                      <Badge className="bg-gradient-to-r from-blue-500 to-blue-600 text-white border-0 px-3 py-1 text-sm font-semibold shadow-md">
+                      <Badge className="bg-gradient-to-r from-emerald-600 to-teal-800 text-white border-0 px-3 py-1 text-sm font-semibold shadow-md">
                         {sortedRegularExams.length}
                       </Badge>
                     </h3>
@@ -518,19 +518,19 @@ export default function ExamsPage() {
 
                           {/* Gradient Header */}
                           <div className={`h-2 bg-gradient-to-r ${[
-                            exam.isPremium ? 'from-amber-500 to-yellow-400' : 'from-blue-500 to-cyan-400',
-                            exam.isPremium ? 'from-amber-500 to-yellow-400' : 'from-purple-500 to-pink-400',
+                            exam.isPremium ? 'from-amber-500 to-yellow-400' : 'from-emerald-600 to-cyan-400',
+                            exam.isPremium ? 'from-amber-500 to-yellow-400' : 'from-emerald-600 to-amber-400',
                             exam.isPremium ? 'from-amber-500 to-yellow-400' : 'from-green-500 to-emerald-400',
                             exam.isPremium ? 'from-amber-500 to-yellow-400' : 'from-orange-500 to-yellow-400',
-                            exam.isPremium ? 'from-amber-500 to-yellow-400' : 'from-indigo-500 to-violet-400',
+                            exam.isPremium ? 'from-amber-500 to-yellow-400' : 'from-emerald-600 to-teal-400',
                             exam.isPremium ? 'from-amber-500 to-yellow-400' : 'from-red-500 to-rose-400'
                           ][index % 6]}`} />
 
                           <CardHeader className="pb-3 pt-4 px-4">
                             <div className="flex items-center justify-between mb-2">
                               <div className="flex items-center gap-2">
-                                <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${exam.isPremium ? 'bg-gradient-to-br from-amber-100 to-yellow-50' : 'bg-gradient-to-br from-blue-100 to-blue-50'}`}>
-                                  <GraduationCap className={`h-5 w-5 ${exam.isPremium ? 'text-amber-600' : 'text-blue-600'}`} />
+                                <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${exam.isPremium ? 'bg-gradient-to-br from-amber-100 to-yellow-50' : 'bg-gradient-to-br from-teal-100 to-teal-50'}`}>
+                                  <GraduationCap className={`h-5 w-5 ${exam.isPremium ? 'text-amber-600' : 'text-emerald-800'}`} />
                                 </div>
                                 <Badge variant="outline" className="text-[11px] font-medium px-2 py-0.5">
                                   {exam.difficulty || 'Mixed'}
@@ -546,9 +546,9 @@ export default function ExamsPage() {
                           <CardContent className="px-4 pb-5 pt-0">
                             {/* Folder Stats - What this exam group contains */}
                             <div className="grid grid-cols-3 gap-2 mb-4">
-                              <div className="text-center p-2 bg-blue-50 rounded-lg">
-                                <Layers className="h-4 w-4 mx-auto mb-1 text-blue-600" />
-                                <p className="text-sm font-bold text-blue-600">{exam.testCount || 0}</p>
+                              <div className="text-center p-2 bg-teal-50 rounded-lg">
+                                <Layers className="h-4 w-4 mx-auto mb-1 text-emerald-800" />
+                                <p className="text-sm font-bold text-emerald-800">{exam.testCount || 0}</p>
                                 <p className="text-[10px] text-gray-500">Tests</p>
                               </div>
                               <div className="text-center p-2 bg-green-50 rounded-lg">
@@ -556,15 +556,15 @@ export default function ExamsPage() {
                                 <p className="text-sm font-bold text-green-600">{exam.attempts || 0}</p>
                                 <p className="text-[10px] text-gray-500">Attempts</p>
                               </div>
-                              <div className="text-center p-2 bg-purple-50 rounded-lg">
-                                <Star className="h-4 w-4 mx-auto mb-1 text-purple-600" />
-                                <p className="text-sm font-bold text-purple-600">{exam.rating?.average || 0}</p>
+                              <div className="text-center p-2 bg-emerald-50 rounded-lg">
+                                <Star className="h-4 w-4 mx-auto mb-1 text-emerald-800" />
+                                <p className="text-sm font-bold text-emerald-800">{exam.rating?.average || 0}</p>
                                 <p className="text-[10px] text-gray-500">Rating</p>
                               </div>
                             </div>
                             
                             {/* View Button */}
-                            <Button size="sm" className="w-full gap-1 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white border-0 shadow-sm hover:shadow-md transition-all text-sm h-9">
+                            <Button size="sm" className="w-full gap-1 bg-gradient-to-r from-emerald-800 to-teal-600 hover:from-emerald-900 hover:to-teal-800 text-white border-0 shadow-sm hover:shadow-md transition-all text-sm h-9">
                               <ChevronRight className="h-4 w-4" />
                               View Tests ({exam.testCount || 0})
                             </Button>
@@ -689,12 +689,12 @@ export default function ExamsPage() {
                         >
                           {/* Top Color Bar */}
                           <div className={`h-1.5 bg-gradient-to-r ${[
-                            'from-blue-500 to-cyan-400',
-                            'from-purple-500 to-pink-400',
+                            'from-emerald-600 to-cyan-400',
+                            'from-emerald-600 to-amber-400',
                             'from-orange-500 to-yellow-400',
                             'from-green-500 to-emerald-400',
                             'from-red-500 to-rose-400',
-                            'from-indigo-500 to-violet-400'
+                            'from-emerald-600 to-teal-400'
                           ][index % 6]}`} />
 
                           {/* Logo Container */}
@@ -732,8 +732,8 @@ export default function ExamsPage() {
                             {/* Stats Row */}
                             <div className="flex items-center justify-center gap-3 mt-2 pt-2 border-t border-gray-100">
                               <div className="flex items-center gap-1 text-xs text-gray-600">
-                                <div className="w-5 h-5 rounded-full bg-blue-100 flex items-center justify-center">
-                                  <FileQuestion className="h-3 w-3 text-blue-600" />
+                                <div className="w-5 h-5 rounded-full bg-teal-100 flex items-center justify-center">
+                                  <FileQuestion className="h-3 w-3 text-emerald-800" />
                                 </div>
                                 <span className="font-medium">{course.examCount || 0}</span>
                               </div>
@@ -917,12 +917,12 @@ export default function ExamsPage() {
       {/* FAQ Section */}
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl p-6 mb-4 shadow-lg text-center">
+          <div className="bg-gradient-to-r from-emerald-800 to-teal-800 text-white rounded-2xl p-6 mb-4 shadow-lg text-center">
             <h2 className="text-2xl font-bold flex items-center justify-center gap-2 mb-2">
               <HelpCircle className="h-6 w-6" />
               Frequently Asked Questions
             </h2>
-            <p className="text-indigo-100">Find answers to common questions</p>
+            <p className="text-emerald-100">Find answers to common questions</p>
           </div>
           {faqsLoading ? (
             <div className="flex justify-center items-center py-8">
@@ -935,23 +935,23 @@ export default function ExamsPage() {
               {faqs.map((faq: any, index: number) => (
                 <div
                   key={faq._id}
-                  className="border-2 border-indigo-100 rounded-xl overflow-hidden transition-all duration-300 hover:border-indigo-300 hover:shadow-md"
+                  className="border-2 border-emerald-100 rounded-xl overflow-hidden transition-all duration-300 hover:border-emerald-300 hover:shadow-md"
                   onMouseEnter={() => handleMouseEnter(faq._id)}
                   onMouseLeave={handleMouseLeave}
                 >
                   <div
-                    className="w-full text-left p-4 flex items-center justify-between bg-gradient-to-r from-indigo-50 to-purple-50 hover:from-indigo-100 hover:to-purple-100 transition-colors cursor-pointer"
+                    className="w-full text-left p-4 flex items-center justify-between bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 transition-colors cursor-pointer"
                   >
                     <span className="font-semibold text-foreground flex items-center gap-2">
-                      <span className="flex-shrink-0 w-6 h-6 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-full flex items-center justify-center text-white text-xs font-bold">
+                      <span className="flex-shrink-0 w-6 h-6 bg-gradient-to-br from-emerald-800 to-teal-800 rounded-full flex items-center justify-center text-white text-xs font-bold">
                         {index + 1}
                       </span>
                       {faq.question}
                     </span>
                     {openItems.has(faq._id) ? (
-                      <ChevronUp className="h-5 w-5 text-indigo-600 flex-shrink-0" />
+                      <ChevronUp className="h-5 w-5 text-emerald-800 flex-shrink-0" />
                     ) : (
-                      <ChevronDown className="h-5 w-5 text-indigo-600 flex-shrink-0" />
+                      <ChevronDown className="h-5 w-5 text-emerald-800 flex-shrink-0" />
                     )}
                   </div>
                   {openItems.has(faq._id) && (
@@ -969,7 +969,7 @@ export default function ExamsPage() {
       </div>
 
       {/* Latest Notifications Board */}
-      <LatestNotificationsSection className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-zinc-950 mt-12" />
+      <LatestNotificationsSection className="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-zinc-950 mt-12" />
 
       <Footer />
     </div>

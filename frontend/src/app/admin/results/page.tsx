@@ -130,7 +130,7 @@ export default function AdminResultsPage() {
           <Card>
             <CardContent className="p-6">
               <div className="flex items-center gap-4">
-                <div className="h-12 w-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                <div className="h-12 w-12 rounded-xl bg-teal-100 text-emerald-800 flex items-center justify-center">
                   <Trophy className="h-6 w-6" />
                 </div>
                 <div>

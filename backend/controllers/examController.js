@@ -281,47 +281,6 @@ exports.getCategories = async (req, res, next) => {
   }
 };
 
-// @desc    Get computer course exams only
-// @route   GET /api/exams/computer
-// @access  Private/Admin
-exports.getComputerExams = async (req, res, next) => {
-  try {
-    const exams = await Exam.find({ category: 'Computer Exams' })
-      .populate('createdBy', 'name')
-      .sort({ createdAt: -1 });
-
-    res.status(200).json({
-      success: true,
-      count: exams.length,
-      exams: exams.map(exam => ({
-        id: exam._id,
-        title: exam.title,
-        description: exam.description,
-        category: exam.category,
-        subCategory: exam.subCategory,
-        examType: exam.examType,
-        isPremium: exam.isPremium,
-        price: exam.price,
-        discountPrice: exam.discountPrice,
-        duration: exam.duration,
-        totalMarks: exam.totalMarks,
-        totalQuestions: exam.totalQuestions,
-        difficulty: exam.difficulty,
-        language: exam.language,
-        isFeatured: exam.isFeatured,
-        isActive: exam.isActive,
-        image: exam.image,
-        tags: exam.tags,
-        attempts: exam.attempts,
-        ratings: exam.ratings,
-        createdAt: exam.createdAt
-      }))
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
 // @desc    Create exam (Admin only)
 // @route   POST /api/exams
 // @access  Private/Admin

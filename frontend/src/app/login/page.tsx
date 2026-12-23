@@ -69,7 +69,7 @@ export default function LoginPage() {
       <div className="w-full max-w-md">
         <div className="text-center mb-6 sm:mb-8">
           <Link href="/" className="inline-flex items-center space-x-2">
-            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600">
+            <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-800 to-teal-800">
               <GraduationCap className="h-5 w-5 sm:h-7 sm:w-7 text-white" />
             </div>
             <span className="text-xl sm:text-2xl font-bold">
@@ -145,7 +145,7 @@ export default function LoginPage() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   required
-                  className="h-12 px-3.5 rounded-xl border-slate-200 dark:border-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                  className="h-12 px-3.5 rounded-xl border-stone-200 dark:border-stone-800 text-sm sm:text-base placeholder:text-stone-400 focus:border-emerald-800 focus:ring-2 focus:ring-emerald-600/20"
                 />
               </div>
 
@@ -161,13 +161,13 @@ export default function LoginPage() {
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     required
-                    className="h-12 px-3.5 pr-12 rounded-xl border-slate-200 dark:border-slate-800 text-sm sm:text-base placeholder:text-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-500/20"
+                    className="h-12 px-3.5 pr-12 rounded-xl border-stone-200 dark:border-stone-800 text-sm sm:text-base placeholder:text-stone-400 focus:border-emerald-800 focus:ring-2 focus:ring-emerald-600/20"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 h-8 w-8 flex items-center justify-center text-slate-400 hover:text-indigo-600 dark:text-slate-500 dark:hover:text-indigo-400 transition-colors cursor-pointer focus:outline-none"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 h-8 w-8 flex items-center justify-center text-stone-400 hover:text-emerald-800 dark:text-stone-500 dark:hover:text-emerald-400 transition-colors cursor-pointer focus:outline-none"
                   >
                     {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
                   </button>

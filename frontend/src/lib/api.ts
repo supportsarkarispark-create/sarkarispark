@@ -154,20 +154,6 @@ export const settingsAPI = {
   updateSettings: (data: any) => api.put("/settings", data),
 }
 
-// Slider API
-export const sliderAPI = {
-  getSliders: () => api.get("/sliders"),
-  getSlider: (id: string) => api.get(`/sliders/${id}`),
-  createSlider: (data: FormData) => api.post("/sliders", data, {
-    headers: { "Content-Type": undefined } // Let browser set multipart/form-data with boundary
-  }),
-  updateSlider: (id: string, data: FormData) => api.put(`/sliders/${id}`, data, {
-    headers: { "Content-Type": undefined } // Let browser set multipart/form-data with boundary
-  }),
-  deleteSlider: (id: string) => api.delete(`/sliders/${id}`),
-  getAllSlidersAdmin: () => api.get("/sliders/admin/all"),
-}
-
 // Exam Categories API
 export const examCategoryAPI = {
   getCategories: () => api.get("/exam-categories"),
@@ -188,38 +174,6 @@ export const examCategoryAPI = {
       headers: { 'Content-Type': 'multipart/form-data' }
     }),
   deleteCategoryCourse: (courseId: string) => api.delete(`/exam-categories/courses/${courseId}`),
-}
-
-// Courses API
-export const coursesAPI = {
-  getCourses: (params?: any) => api.get("/courses", { params }),
-  getCourse: (id: string) => api.get(`/courses/${id}`),
-}
-
-
-// Computer Course Exams API
-export const computerCourseExamsAPI = {
-  getCourseExams: (courseId: string) => api.get(`/computer-course-exams/course/${courseId}`),
-  getExam: (id: string) => api.get(`/computer-course-exams/${id}`),
-  getAllExamsAdmin: () => api.get("/computer-course-exams/admin/all"),
-  createExam: (data: any) => api.post("/computer-course-exams", data),
-  updateExam: (id: string, data: any) => api.put(`/computer-course-exams/${id}`, data),
-  deleteExam: (id: string) => api.delete(`/computer-course-exams/${id}`),
-  toggleExamStatus: (id: string) => api.patch(`/computer-course-exams/${id}/toggle`),
-}
-
-// Computer Course Questions API
-export const computerCourseQuestionsAPI = {
-  getExamQuestions: (examId: string) => api.get(`/computer-course-questions/exam/${examId}`),
-  getExamQuestionsAdmin: (examId: string) => api.get(`/computer-course-questions/exam/${examId}/admin`),
-  getQuestion: (id: string) => api.get(`/computer-course-questions/${id}`),
-  createQuestion: (data: any) => api.post("/computer-course-questions", data),
-  createBulkQuestions: (data: any) => api.post("/computer-course-questions/bulk", data),
-  importQuestions: (data: any) => api.post("/computer-course-questions/import", data),
-  updateQuestion: (id: string, data: any) => api.put(`/computer-course-questions/${id}`, data),
-  deleteQuestion: (id: string) => api.delete(`/computer-course-questions/${id}`),
-  deleteAllExamQuestions: (examId: string) => api.delete(`/computer-course-questions/exam/${examId}`),
-  toggleQuestionStatus: (id: string) => api.patch(`/computer-course-questions/${id}/toggle`),
 }
 
 // Study Materials API
@@ -254,15 +208,6 @@ export const latestJobsAPI = {
   updateLatestJob: (id: string, data: FormData) => api.put(`/latest-jobs/${id}`, data),
   deleteLatestJob: (id: string) => api.delete(`/latest-jobs/${id}`),
   toggleLatest: (id: string) => api.put(`/latest-jobs/${id}/toggle-latest`),
-}
-
-// Computer Course Results API
-export const computerCourseResultsAPI = {
-  getLeaderboard: (examId: string, limit?: number) => api.get(`/computer-course-results/leaderboard/${examId}`, { params: { limit } }),
-  submitResult: (data: any) => api.post("/computer-course-results", data),
-  getMyResults: () => api.get("/computer-course-results/my-results"),
-  checkCompletion: (examId: string) => api.get(`/computer-course-results/check/${examId}`),
-  getResult: (id: string) => api.get(`/computer-course-results/${id}`),
 }
 
 // Media API

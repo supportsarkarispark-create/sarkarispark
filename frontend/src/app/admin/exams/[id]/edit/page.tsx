@@ -180,7 +180,7 @@ export default function EditExamPage() {
                   <div className="flex items-center gap-3">
                     {isParentExam ? (
                       <>
-                        <Layers className="h-5 w-5 text-blue-500" />
+                        <Layers className="h-5 w-5 text-emerald-600" />
                         <div>
                           <p className="font-medium">Exam Group / PYQ</p>
                           <p className="text-xs text-muted-foreground">This is a parent exam that contains multiple tests</p>

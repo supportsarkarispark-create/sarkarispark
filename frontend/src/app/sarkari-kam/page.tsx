@@ -77,14 +77,14 @@ export default function SarkariKamPage() {
   }, [filteredWorks])
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50/40 via-background to-purple-50/40 dark:from-slate-950 dark:via-background dark:to-slate-900">
+    <div className="min-h-screen bg-gradient-to-br from-teal-50/40 via-background to-teal-50/40 dark:from-stone-950 dark:via-background dark:to-stone-900">
       <Navbar />
 
       {/* Hero Section */}
-      <div className="relative overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white dark:from-blue-950 dark:via-indigo-950 dark:to-purple-950">
+      <div className="relative overflow-hidden bg-gradient-to-r from-emerald-800 via-emerald-800 to-teal-800 text-white dark:from-emerald-950 dark:via-emerald-950 dark:to-teal-900">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-emerald-600/20 rounded-full blur-3xl animate-pulse"></div>
         
         <div className="container mx-auto px-4 py-16 relative z-10 text-center max-w-4xl">
           <Badge className="mb-4 bg-white/20 text-white border-white/30 dark:bg-white/10 px-3 py-1 text-sm tracking-wide flex-inline gap-1">
@@ -94,7 +94,7 @@ export default function SarkariKamPage() {
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 drop-shadow-sm">
             Sarkari Kam (सरकारी काम)
           </h1>
-          <p className="text-lg md:text-xl text-blue-100/90 max-w-2xl mx-auto font-medium">
+          <p className="text-lg md:text-xl text-teal-100/90 max-w-2xl mx-auto font-medium">
             सभी सरकारी योजनाओं और लोक कल्याणकारी कार्यों के सीधे लिंक, आधिकारिक वेबसाइट और आवेदन पत्र एक ही स्थान पर प्राप्त करें।
           </p>
         </div>
@@ -214,7 +214,7 @@ export default function SarkariKamPage() {
       </div>
 
       {/* Latest Notifications Board */}
-      <LatestNotificationsSection className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-zinc-950 mt-12" />
+      <LatestNotificationsSection className="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-zinc-950 mt-12" />
 
       <Footer />
     </div>
@@ -223,14 +223,14 @@ export default function SarkariKamPage() {
 
 function WorkCard({ work }: { work: SarkariWork }) {
   return (
-    <div className="p-[1px] bg-gradient-to-r from-muted-foreground/15 via-muted/20 to-muted-foreground/10 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-600 rounded-xl transition-all duration-500 group shadow-sm hover:shadow-lg hover:shadow-indigo-500/5 hover:-translate-y-0.5 flex w-full">
-      <Card className="w-full bg-card dark:bg-slate-950/95 border-0 rounded-[11px] overflow-hidden flex flex-col md:flex-row items-stretch gap-4 p-2.5">
+    <div className="p-[1px] bg-gradient-to-r from-muted-foreground/15 via-muted/20 to-muted-foreground/10 hover:from-emerald-600 hover:via-emerald-600 hover:to-teal-800 rounded-xl transition-all duration-500 group shadow-sm hover:shadow-lg hover:shadow-emerald-600/5 hover:-translate-y-0.5 flex w-full">
+      <Card className="w-full bg-card dark:bg-stone-950/95 border-0 rounded-[11px] overflow-hidden flex flex-col md:flex-row items-stretch gap-4 p-2.5">
         
         {/* Left Side: Smaller Compact Cover Image or Abstract Fallback Graphic */}
         <div className="w-full md:w-36 h-24 md:h-auto rounded-lg overflow-hidden relative shrink-0">
           {work.image ? (
             <div className="h-full w-full relative bg-muted">
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/20 to-transparent z-10"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-stone-950/20 to-transparent z-10"></div>
               <img
                 src={getImageUrl(work.image)}
                 alt={work.title}
@@ -238,19 +238,19 @@ function WorkCard({ work }: { work: SarkariWork }) {
               />
             </div>
           ) : (
-            <div className="h-full w-full bg-gradient-to-tr from-indigo-950 via-slate-900 to-indigo-900 flex items-center justify-center relative overflow-hidden min-h-[96px] md:min-h-0">
+            <div className="h-full w-full bg-gradient-to-tr from-emerald-950 via-stone-900 to-emerald-950 flex items-center justify-center relative overflow-hidden min-h-[96px] md:min-h-0">
               {/* Glowing Mesh Blobs */}
-              <div className="absolute top-1 right-1 w-14 h-14 bg-blue-500/10 rounded-full blur-xl group-hover:bg-blue-500/20 transition-all duration-700"></div>
-              <div className="absolute -bottom-1 -left-1 w-16 h-16 bg-purple-500/10 rounded-full blur-xl group-hover:bg-purple-500/20 transition-all duration-700"></div>
+              <div className="absolute top-1 right-1 w-14 h-14 bg-emerald-600/10 rounded-full blur-xl group-hover:bg-emerald-600/20 transition-all duration-700"></div>
+              <div className="absolute -bottom-1 -left-1 w-16 h-16 bg-emerald-600/10 rounded-full blur-xl group-hover:bg-emerald-600/20 transition-all duration-700"></div>
               
               {/* Decorative Vector Lines */}
               <div className="absolute inset-0 opacity-5 bg-[radial-gradient(circle_at_center,white_1px,transparent_1px)] bg-[size:10px_10px]"></div>
               
               <div className="z-10 flex flex-col items-center gap-1.5">
-                <div className="h-8 w-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-indigo-300 group-hover:scale-105 group-hover:bg-white/10 transition-all duration-500 backdrop-blur-sm shadow-inner">
+                <div className="h-8 w-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-emerald-300 group-hover:scale-105 group-hover:bg-white/10 transition-all duration-500 backdrop-blur-sm shadow-inner">
                   <Building2 className="h-4 w-4" />
                 </div>
-                <span className="text-[7px] font-bold tracking-widest text-indigo-200/40 uppercase">Portal</span>
+                <span className="text-[7px] font-bold tracking-widest text-emerald-200/40 uppercase">Portal</span>
               </div>
             </div>
           )}
@@ -293,7 +293,7 @@ function WorkCard({ work }: { work: SarkariWork }) {
             rel="noopener noreferrer"
             className="w-full"
           >
-            <Button className="w-full gap-1.5 font-semibold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 text-white border-0 shadow-sm hover:shadow-indigo-500/10 rounded-lg transition-all duration-300 h-10 hover:scale-[1.02] active:scale-[0.98] text-xs flex items-center justify-center">
+            <Button className="w-full gap-1.5 font-semibold bg-gradient-to-r from-emerald-800 via-emerald-800 to-teal-800 hover:from-emerald-900 hover:via-emerald-900 hover:to-teal-900 text-white border-0 shadow-sm hover:shadow-emerald-600/10 rounded-lg transition-all duration-300 h-10 hover:scale-[1.02] active:scale-[0.98] text-xs flex items-center justify-center">
               Apply / Visit
               <ExternalLink className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Button>

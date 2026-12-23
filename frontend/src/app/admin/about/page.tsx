@@ -216,9 +216,9 @@ export default function AdminAboutPage() {
         ) : (
           <div className="space-y-6">
             {/* Founder Section */}
-            <Card className="border-purple-200">
+            <Card className="border-emerald-200">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-purple-700">
+                <CardTitle className="flex items-center gap-2 text-emerald-900">
                   <Globe className="h-5 w-5" />
                   Founder Information
                 </CardTitle>
@@ -291,9 +291,9 @@ export default function AdminAboutPage() {
             </Card>
 
             {/* About Section - Header */}
-            <Card className="border-purple-200">
+            <Card className="border-emerald-200">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-purple-700">
+                <CardTitle className="flex items-center gap-2 text-emerald-900">
                   <Info className="h-5 w-5" />
                   Header Content
                 </CardTitle>
@@ -331,9 +331,9 @@ export default function AdminAboutPage() {
             </Card>
 
             {/* Mission & Vision */}
-            <Card className="border-purple-200">
+            <Card className="border-emerald-200">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-purple-700">
+                <CardTitle className="flex items-center gap-2 text-emerald-900">
                   <Target className="h-5 w-5" />
                   Mission & Vision
                 </CardTitle>
@@ -381,9 +381,9 @@ export default function AdminAboutPage() {
             </Card>
 
             {/* Stats Cards */}
-            <Card className="border-purple-200">
+            <Card className="border-emerald-200">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-purple-700">
+                <CardTitle className="flex items-center gap-2 text-emerald-900">
                   <Award className="h-5 w-5" />
                   Statistics
                 </CardTitle>
@@ -422,9 +422,9 @@ export default function AdminAboutPage() {
             </Card>
 
             {/* Core Values */}
-            <Card className="border-purple-200">
+            <Card className="border-emerald-200">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2 text-purple-700">
+                <CardTitle className="flex items-center gap-2 text-emerald-900">
                   <Star className="h-5 w-5" />
                   Core Values
                 </CardTitle>
@@ -466,9 +466,9 @@ export default function AdminAboutPage() {
             </Card>
 
             {/* Features */}
-            <Card className="border-purple-200">
+            <Card className="border-emerald-200">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2 text-purple-700">
+                <CardTitle className="flex items-center gap-2 text-emerald-900">
                   <Globe className="h-5 w-5" />
                   Features
                 </CardTitle>
@@ -510,9 +510,9 @@ export default function AdminAboutPage() {
             </Card>
 
             {/* Journey Milestones */}
-            <Card className="border-purple-200">
+            <Card className="border-emerald-200">
               <CardHeader className="flex flex-row items-center justify-between">
-                <CardTitle className="flex items-center gap-2 text-purple-700">
+                <CardTitle className="flex items-center gap-2 text-emerald-900">
                   <Clock className="h-5 w-5" />
                   Journey Milestones
                 </CardTitle>

@@ -42,7 +42,7 @@ export default function LatestJobsPage() {
       <Navbar />
 
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+      <div className="bg-gradient-to-r from-emerald-800 to-emerald-900 text-white">
         <div className="container mx-auto px-4 py-12">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-3xl md:text-4xl font-bold mb-4">
@@ -81,7 +81,7 @@ export default function LatestJobsPage() {
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredJobs.map((job: any) => (
-              <Card key={job._id} className="overflow-hidden hover:shadow-lg transition-shadow border-t-4 border-t-blue-500">
+              <Card key={job._id} className="overflow-hidden hover:shadow-lg transition-shadow border-t-4 border-t-emerald-700">
                 <CardContent className="p-5">
                   {/* Tags */}
                   <div className="flex gap-2 mb-3">
@@ -138,7 +138,7 @@ export default function LatestJobsPage() {
       </div>
 
       {/* Latest Notifications Board */}
-      <LatestNotificationsSection className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-zinc-950 mt-12" />
+      <LatestNotificationsSection className="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-zinc-950 mt-12" />
 
       <Footer />
     </div>

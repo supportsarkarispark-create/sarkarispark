@@ -236,7 +236,7 @@ export default function AdminSarkariKamPage() {
   }
 
   return (
-    <div className="min-h-screen bg-muted/30 dark:bg-slate-950">
+    <div className="min-h-screen bg-muted/30 dark:bg-stone-950">
       <Navbar />
 
       <div className="container mx-auto px-4 py-8 max-w-6xl">
@@ -364,7 +364,7 @@ export default function AdminSarkariKamPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="h-9 w-9 p-0 text-blue-600 border-blue-200 hover:bg-blue-50"
+                    className="h-9 w-9 p-0 text-emerald-800 border-teal-200 hover:bg-teal-50"
                     onClick={() => openEditDialog(work)}
                   >
                     <Edit className="h-4 w-4" />

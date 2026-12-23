@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { useQuery } from "react-query"
 import Link from "next/link"
-import { resultsAPI, govResultsAPI, computerCourseResultsAPI } from "@/lib/api"
+import { resultsAPI, govResultsAPI } from "@/lib/api"
 import { Button } from "@/components/ui/Button"
 import { Card, CardContent } from "@/components/ui/Card"
 import { Badge } from "@/components/ui/Badge"
@@ -20,9 +20,6 @@ import {
   Building2,
   ExternalLink,
   Sparkles,
-  Monitor,
-  CheckCircle,
-  XCircle,
 } from "lucide-react"
 
 export default function ResultsPage() {
@@ -40,15 +37,8 @@ export default function ResultsPage() {
     { enabled: activeTab === "gov-results" }
   )
 
-  const { data: computerResultsData, isLoading: isLoadingComputerResults } = useQuery(
-    ["computer-course-results"],
-    () => computerCourseResultsAPI.getMyResults(),
-    { enabled: activeTab === "computer-results" }
-  )
-
   const myResults = resultsData?.data?.results || []
   const govResults = govResultsData?.data?.results || []
-  const computerResults = computerResultsData?.data?.results || []
 
   return (
     <div className="min-h-screen bg-muted/30">
@@ -62,7 +52,7 @@ export default function ResultsPage() {
             Results
           </h1>
           <p className="text-muted-foreground">
-            View your exam results, computer course results, and government job results
+            View your exam results and government job results
           </p>
         </div>
 
@@ -75,10 +65,6 @@ export default function ResultsPage() {
             <TabsTrigger value="my-results" className="gap-2">
               <GraduationCap className="h-4 w-4" />
               My Exam Results
-            </TabsTrigger>
-            <TabsTrigger value="computer-results" className="gap-2">
-              <Monitor className="h-4 w-4" />
-              Computer Course
             </TabsTrigger>
           </TabsList>
 
@@ -151,77 +137,6 @@ export default function ResultsPage() {
             )}
           </TabsContent>
 
-          {/* Computer Course Results Tab */}
-          <TabsContent value="computer-results" className="mt-0">
-            {isLoadingComputerResults ? (
-              <div className="flex justify-center py-12">
-                <Loader2 className="h-8 w-8 animate-spin" />
-              </div>
-            ) : computerResults.length === 0 ? (
-              <Card className="p-12 text-center">
-                <Monitor className="h-12 w-12 mx-auto mb-4 text-muted-foreground" />
-                <h3 className="text-lg font-semibold mb-2">No Computer Course Results</h3>
-                <p className="text-muted-foreground mb-4">
-                  You haven&apos;t completed any computer course exams yet.
-                </p>
-                <Link href="/courses">
-                  <Button>
-                    Browse Computer Courses
-                    <ArrowRight className="h-4 w-4 ml-2" />
-                  </Button>
-                </Link>
-              </Card>
-            ) : (
-              <div className="grid gap-4">
-                {computerResults.map((result: any) => (
-                  <Link key={result.id} href={`/dashboard/computer-results/${result.id}`}>
-                    <Card className="hover:shadow-md transition-shadow cursor-pointer">
-                      <CardContent className="p-6">
-                        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-2">
-                              <Monitor className="h-5 w-5 text-muted-foreground" />
-                              <h3 className="font-semibold text-lg">
-                                {result.exam?.title || "Computer Exam"}
-                              </h3>
-                              <Badge className={result.passed ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"}>
-                                {result.passed ? "Passed" : "Failed"}
-                              </Badge>
-                            </div>
-                            <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                              <span className="flex items-center gap-1">
-                                <Calendar className="h-4 w-4" />
-                                {new Date(result.completedAt).toLocaleDateString("en-IN")}
-                              </span>
-                              <span>{result.course?.title || "Computer Course"}</span>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-6">
-                            <div className="text-center">
-                              <p className={`text-2xl font-bold ${result.passed ? 'text-green-600' : 'text-red-600'}`}>
-                                {result.percentage}%
-                              </p>
-                              <p className="text-sm text-muted-foreground">Score</p>
-                            </div>
-                            <div className="text-center">
-                              <p className="text-2xl font-bold text-green-600">{result.correctAnswers}</p>
-                              <p className="text-sm text-muted-foreground">Correct</p>
-                            </div>
-                            <div className="text-center">
-                              <p className="text-2xl font-bold text-red-600">{result.wrongAnswers}</p>
-                              <p className="text-sm text-muted-foreground">Wrong</p>
-                            </div>
-                            <ArrowRight className="h-5 w-5 text-muted-foreground" />
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </TabsContent>
-
           {/* Government Results Tab */}
           <TabsContent value="gov-results" className="mt-0">
             {isLoadingGovResults ? (
@@ -240,7 +155,7 @@ export default function ResultsPage() {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {govResults.map((result: any) => (
                   <Card key={result._id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                    <div className="h-40 bg-gradient-to-br from-primary/20 to-purple-500/20 flex items-center justify-center">
+                    <div className="h-40 bg-gradient-to-br from-primary/20 to-teal-600/20 flex items-center justify-center">
                       {result.image ? (
                         <img src={result.image} alt={result.title} className="w-full h-full object-cover" />
                       ) : (
@@ -282,7 +197,7 @@ export default function ResultsPage() {
       </div>
 
       {/* Latest Notifications Board */}
-      <LatestNotificationsSection className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-zinc-950 mt-12" />
+      <LatestNotificationsSection className="border-t border-stone-200 dark:border-stone-800 bg-white dark:bg-zinc-950 mt-12" />
 
       <Footer />
     </div>

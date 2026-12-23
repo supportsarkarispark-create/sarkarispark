@@ -86,7 +86,7 @@ export default function PrivacyPolicyPage() {
                 onClick={() => setLanguage('en')}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                   language === 'en'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-emerald-800 text-white'
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >
@@ -96,7 +96,7 @@ export default function PrivacyPolicyPage() {
                 onClick={() => setLanguage('hi')}
                 className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                   language === 'hi'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-emerald-800 text-white'
                     : 'text-gray-600 hover:bg-gray-100'
                 }`}
               >

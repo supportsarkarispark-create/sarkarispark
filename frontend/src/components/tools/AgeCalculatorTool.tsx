@@ -97,18 +97,18 @@ export default function AgeCalculatorTool() {
   }
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden p-6 md:p-8">
+    <div className="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xl overflow-hidden p-6 md:p-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-slate-100 dark:border-slate-800 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-stone-100 dark:border-stone-800 gap-4">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-400 text-xs font-bold mb-2">
             <Calculator className="w-3.5 h-3.5" />
             Accurate Cutoff Date Calculator
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
             Sarkari Exam Age Calculator & Eligibility Checker
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
             Date of Birth daal kar vacancy ki cutoff date tak exact age (Saal, Mahine, Din) aur category relaxation check karein.
           </p>
         </div>
@@ -117,9 +117,9 @@ export default function AgeCalculatorTool() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left: Inputs */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div className="p-5 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800 space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+              <label className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1.5 flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-amber-600" />
                 Date of Birth (Janam Tithi):
               </label>
@@ -127,12 +127,12 @@ export default function AgeCalculatorTool() {
                 type="date"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-sm font-bold text-stone-900 dark:text-white outline-none focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
+              <label className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1.5 flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-amber-600" />
                 Age As On (Vacancy Cutoff Date):
               </label>
@@ -140,30 +140,30 @@ export default function AgeCalculatorTool() {
                 type="date"
                 value={targetDate}
                 onChange={(e) => setTargetDate(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-bold text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 text-sm font-bold text-stone-900 dark:text-white outline-none focus:ring-2 focus:ring-amber-500"
               />
 
               {/* Quick Cutoff Date Presets */}
               <div className="flex flex-wrap gap-2 mt-2">
-                <span className="text-[11px] font-semibold text-slate-400 self-center">Quick:</span>
+                <span className="text-[11px] font-semibold text-stone-400 self-center">Quick:</span>
                 <button
                   type="button"
                   onClick={() => setQuickDate("2026-07-01")}
-                  className="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-amber-500"
+                  className="px-2.5 py-0.5 rounded-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-[11px] font-bold text-stone-700 dark:text-stone-300 hover:border-amber-500"
                 >
                   01 July 2026
                 </button>
                 <button
                   type="button"
                   onClick={() => setQuickDate("2026-01-01")}
-                  className="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-amber-500"
+                  className="px-2.5 py-0.5 rounded-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-[11px] font-bold text-stone-700 dark:text-stone-300 hover:border-amber-500"
                 >
                   01 Jan 2026
                 </button>
                 <button
                   type="button"
                   onClick={() => setQuickDate(new Date().toISOString().split("T")[0])}
-                  className="px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-300 hover:border-amber-500"
+                  className="px-2.5 py-0.5 rounded-md bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-[11px] font-bold text-stone-700 dark:text-stone-300 hover:border-amber-500"
                 >
                   Today (Aaj)
                 </button>
@@ -171,7 +171,7 @@ export default function AgeCalculatorTool() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-stone-700 dark:text-stone-300 mb-1.5">
                 Category (Age Relaxation):
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -187,8 +187,8 @@ export default function AgeCalculatorTool() {
                     onClick={() => setCategory(c.id as any)}
                     className={`py-2 px-2 text-xs font-bold rounded-xl border text-center transition-all ${
                       category === c.id
-                        ? "bg-amber-500 text-slate-950 border-amber-600 shadow-sm"
-                        : "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300"
+                        ? "bg-amber-500 text-stone-950 border-amber-600 shadow-sm"
+                        : "bg-white dark:bg-stone-900 border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-300"
                     }`}
                   >
                     {c.label}
@@ -208,20 +208,20 @@ export default function AgeCalculatorTool() {
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400 block mb-1">
                   Cutoff Date Tak Aapki Exact Age
                 </span>
-                <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mt-1">
-                  {result.years} <span className="text-base font-semibold text-slate-500">Saal</span>{" "}
-                  {result.months} <span className="text-base font-semibold text-slate-500">Mahine</span>{" "}
-                  {result.days} <span className="text-base font-semibold text-slate-500">Din</span>
+                <div className="text-3xl sm:text-4xl font-black text-stone-900 dark:text-white tracking-tight mt-1">
+                  {result.years} <span className="text-base font-semibold text-stone-500">Saal</span>{" "}
+                  {result.months} <span className="text-base font-semibold text-stone-500">Mahine</span>{" "}
+                  {result.days} <span className="text-base font-semibold text-stone-500">Din</span>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+                <p className="text-xs text-stone-500 dark:text-stone-400 mt-2">
                   Total {result.totalDays.toLocaleString()} din • Agle janamdin me {result.daysToNextBday} din bache hain
                 </p>
               </div>
 
               {/* Sarkari Exam Eligibility Matrix */}
-              <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                <h4 className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider mb-3 flex items-center gap-1.5">
-                  <Award className="w-4 h-4 text-indigo-600" />
+              <div className="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+                <h4 className="text-xs font-extrabold text-stone-900 dark:text-white uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                  <Award className="w-4 h-4 text-emerald-800" />
                   Popular Exams Me Eligibility Status ({category} Category):
                 </h4>
 
@@ -240,8 +240,8 @@ export default function AgeCalculatorTool() {
                         }`}
                       >
                         <div>
-                          <p className="font-bold text-slate-800 dark:text-slate-200">{exam.name}</p>
-                          <span className="text-[10px] text-slate-400">
+                          <p className="font-bold text-stone-800 dark:text-stone-200">{exam.name}</p>
+                          <span className="text-[10px] text-stone-400">
                             Age: {exam.minAge} - {effectiveMax} Yrs
                           </span>
                         </div>
@@ -261,7 +261,7 @@ export default function AgeCalculatorTool() {
               </div>
             </>
           ) : (
-            <div className="p-12 text-center rounded-3xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-slate-400">
+            <div className="p-12 text-center rounded-3xl bg-stone-50 dark:bg-stone-950/60 border border-stone-200 dark:border-stone-800 text-stone-400">
               <Calculator className="w-12 h-12 mx-auto mb-2 opacity-40" />
               <p className="text-xs font-semibold">Valid Date of Birth aur Cutoff Date enter karein</p>
             </div>

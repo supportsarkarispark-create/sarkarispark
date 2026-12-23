@@ -93,7 +93,7 @@ export default function PopularExamsPage() {
       maxMarks: "0",
       timeMinutes: "0",
       link: "",
-      color: "from-purple-500 to-blue-500",
+      color: "from-emerald-600 to-teal-600",
       order: prev.length
     }])
   }

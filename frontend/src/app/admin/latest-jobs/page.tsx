@@ -295,7 +295,7 @@ export default function AdminLatestJobsPage() {
                       {job.isLatest ? "Latest" : "Set Latest"}
                     </Button>
                     <Button variant="ghost" size="icon" onClick={() => openEditDialog(job)}>
-                      <Edit className="h-4 w-4 text-blue-500" />
+                      <Edit className="h-4 w-4 text-emerald-600" />
                     </Button>
                     <Button variant="ghost" size="icon" onClick={() => openDeleteDialog(job)}>
                       <Trash2 className="h-4 w-4 text-red-500" />

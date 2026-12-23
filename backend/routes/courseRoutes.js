@@ -1,51 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Course = require('../models/Course');
-const ComputerCourseExam = require('../models/ComputerCourseExam');
-const ComputerCourseQuestion = require('../models/ComputerCourseQuestion');
 const { protect, adminOnly } = require('../middleware/auth');
-
-// @route   GET /api/courses/computer
-// @desc    Get all computer courses with exam counts (independent courses only)
-// @access  Public
-router.get('/computer', async (req, res) => {
-  try {
-    const courses = await Course.find({ 
-      isActive: true,
-      categoryId: null  // Only get independent courses, not category-linked courses
-    })
-      .sort({ createdAt: -1 })
-      .select('title description image isActive createdAt');
-
-    // Get exam counts for each course
-    const courseIds = courses.map(c => c._id);
-    const examCounts = await ComputerCourseExam.aggregate([
-      { $match: { courseId: { $in: courseIds }, isActive: true } },
-      { $group: { _id: '$courseId', count: { $sum: 1 } } }
-    ]);
-
-    const examCountMap = {};
-    examCounts.forEach(item => {
-      examCountMap[item._id.toString()] = item.count;
-    });
-
-    res.json({
-      success: true,
-      courses: courses.map(course => ({
-        id: course._id,
-        title: course.title,
-        description: course.description,
-        image: course.image,
-        isActive: course.isActive,
-        createdAt: course.createdAt
-      })),
-      examCounts: examCountMap
-    });
-  } catch (error) {
-    console.error('Get computer courses error:', error);
-    res.status(500).json({ success: false, message: 'Server error' });
-  }
-});
 
 // @route   GET /api/courses
 // @desc    Get all courses with pagination (public - independent courses only)
@@ -76,26 +32,6 @@ router.get('/', async (req, res) => {
 
     const total = await Course.countDocuments(query);
 
-    // Get exam counts for each course
-    const courseIds = courses.map(c => c._id);
-    const examCountMap = {};
-    
-    if (courseIds.length > 0) {
-      try {
-        const exams = await ComputerCourseExam.find({ 
-          courseId: { $in: courseIds }, 
-          isActive: true 
-        });
-        
-        exams.forEach(exam => {
-          const courseId = exam.courseId.toString();
-          examCountMap[courseId] = (examCountMap[courseId] || 0) + 1;
-        });
-      } catch (aggError) {
-        console.error('Error fetching exam counts:', aggError);
-      }
-    }
-
     res.json({
       success: true,
       courses: courses.map(course => ({
@@ -106,7 +42,7 @@ router.get('/', async (req, res) => {
         isActive: course.isActive,
         createdAt: course.createdAt
       })),
-      examCounts: examCountMap,
+      examCounts: {},
       total,
       page: parseInt(page),
       pages: Math.ceil(total / limit)
@@ -148,26 +84,6 @@ router.get('/admin', protect, adminOnly, async (req, res) => {
 
     const total = await Course.countDocuments(query);
 
-    // Get exam counts for each course
-    const courseIds = courses.map(c => c._id);
-    const examCountMap = {};
-    
-    if (courseIds.length > 0) {
-      try {
-        const exams = await ComputerCourseExam.find({ 
-          courseId: { $in: courseIds }, 
-          isActive: true 
-        });
-        
-        exams.forEach(exam => {
-          const courseId = exam.courseId.toString();
-          examCountMap[courseId] = (examCountMap[courseId] || 0) + 1;
-        });
-      } catch (aggError) {
-        console.error('Error fetching exam counts:', aggError);
-      }
-    }
-
     res.json({
       success: true,
       courses: courses.map(course => ({
@@ -178,7 +94,7 @@ router.get('/admin', protect, adminOnly, async (req, res) => {
         isActive: course.isActive,
         createdAt: course.createdAt
       })),
-      examCounts: examCountMap,
+      examCounts: {},
       total,
       page: parseInt(page),
       pages: Math.ceil(total / limit)
@@ -287,11 +203,6 @@ router.delete('/:id', protect, adminOnly, async (req, res) => {
     if (!course) {
       return res.status(404).json({ success: false, message: 'Course not found' });
     }
-
-    // Also delete all exams and questions for this course
-    await ComputerCourseExam.deleteMany({ courseId: req.params.id });
-    const examIds = await ComputerCourseExam.find({ courseId: req.params.id }).select('_id');
-    await ComputerCourseQuestion.deleteMany({ examId: { $in: examIds } });
 
     res.json({
       success: true,

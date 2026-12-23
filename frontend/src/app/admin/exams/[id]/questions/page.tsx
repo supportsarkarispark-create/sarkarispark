@@ -282,7 +282,7 @@ export default function ExamQuestionsPage() {
                       </div>
 
                       {question.explanation && (
-                        <div className="p-3 bg-blue-50 rounded text-sm text-blue-800 mb-2">
+                        <div className="p-3 bg-teal-50 rounded text-sm text-emerald-900 mb-2">
                           <strong>Explanation:</strong> {question.explanation}
                         </div>
                       )}

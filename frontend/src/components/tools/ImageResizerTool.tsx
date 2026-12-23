@@ -324,18 +324,18 @@ export default function ImageResizerTool() {
   }
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden p-6 md:p-8">
+    <div className="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xl overflow-hidden p-6 md:p-8">
       {/* Tool Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-slate-100 dark:border-slate-800 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-stone-100 dark:border-stone-800 gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-400 text-xs font-bold mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-900 dark:text-emerald-400 text-xs font-bold mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             100% Free & Client-Side Private
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
             Sarkari Photo & Signature Resizer
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
             SSC, UP Police, Railway aur UPSC exam forms ke liye exact 20KB-50KB size aur dimensions me photo compress karein.
           </p>
         </div>
@@ -353,7 +353,7 @@ export default function ImageResizerTool() {
           {/* File Upload Box */}
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-indigo-200 dark:border-indigo-900/60 hover:border-indigo-500 dark:hover:border-indigo-500 bg-indigo-50/30 dark:bg-indigo-950/20 rounded-2xl p-6 text-center cursor-pointer transition-all group"
+            className="border-2 border-dashed border-emerald-200 dark:border-emerald-900/60 hover:border-emerald-600 dark:hover:border-emerald-500 bg-emerald-50/30 dark:bg-emerald-950/20 rounded-2xl p-6 text-center cursor-pointer transition-all group"
           >
             <input
               ref={fileInputRef}
@@ -366,26 +366,26 @@ export default function ImageResizerTool() {
                 }
               }}
             />
-            <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30 group-hover:scale-110 transition-transform">
+            <div className="w-12 h-12 mx-auto mb-3 rounded-2xl bg-emerald-800 text-white flex items-center justify-center shadow-lg shadow-emerald-800/30 group-hover:scale-110 transition-transform">
               <Upload className="w-6 h-6" />
             </div>
-            <p className="text-sm font-bold text-slate-900 dark:text-white">
+            <p className="text-sm font-bold text-stone-900 dark:text-white">
               {selectedFile ? selectedFile.name : "Apni Photo ya Signature Yahan Upload Karein"}
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
               Supports JPG, PNG, WEBP (Click ya Drag & Drop)
             </p>
           </div>
 
           {/* Sarkari Presets Selection */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-bold text-stone-700 dark:text-stone-300 uppercase tracking-wider mb-2">
               📋 Sarkari Exam Preset Chunein:
             </label>
             <select
               value={selectedPreset}
               onChange={(e) => handlePresetChange(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-slate-900 dark:text-white text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none"
+              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 text-stone-900 dark:text-white text-sm font-medium focus:ring-2 focus:ring-emerald-600 outline-none"
             >
               {PRESETS.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -393,7 +393,7 @@ export default function ImageResizerTool() {
                 </option>
               ))}
             </select>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
+            <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-1.5">
               {PRESETS.find((p) => p.id === selectedPreset)?.description}
             </p>
           </div>
@@ -401,29 +401,29 @@ export default function ImageResizerTool() {
           {/* Width & Height + Max KB Controls */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-bold text-stone-600 dark:text-stone-400 mb-1">
                 Width (Pixels)
               </label>
               <input
                 type="number"
                 value={targetWidth}
                 onChange={(e) => handleWidthChange(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-sm font-bold"
+                className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 text-sm font-bold"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-bold text-stone-600 dark:text-stone-400 mb-1">
                 Height (Pixels)
               </label>
               <input
                 type="number"
                 value={targetHeight}
                 onChange={(e) => handleHeightChange(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-sm font-bold"
+                className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 text-sm font-bold"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
+              <label className="block text-xs font-bold text-stone-600 dark:text-stone-400 mb-1">
                 Target Max Size (KB)
               </label>
               <input
@@ -432,19 +432,19 @@ export default function ImageResizerTool() {
                 max="500"
                 value={targetMaxKb}
                 onChange={(e) => setTargetMaxKb(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-sm font-bold text-indigo-600"
+                className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950 text-sm font-bold text-emerald-800"
               />
             </div>
           </div>
 
           {/* Aspect ratio lock and format */}
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-medium text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/40 p-3 rounded-xl border border-slate-200/60 dark:border-slate-800/60">
+          <div className="flex flex-wrap items-center justify-between gap-4 text-xs font-medium text-stone-600 dark:text-stone-400 bg-stone-50 dark:bg-stone-800/40 p-3 rounded-xl border border-stone-200/60 dark:border-stone-800/60">
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={keepAspect}
                 onChange={(e) => setKeepAspect(e.target.checked)}
-                className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="rounded border-stone-300 text-emerald-800 focus:ring-emerald-600"
               />
               <span>Aspect Ratio Lock Rakhein</span>
             </label>
@@ -456,8 +456,8 @@ export default function ImageResizerTool() {
                 onClick={() => setTargetFormat("jpeg")}
                 className={`px-2.5 py-1 rounded-md text-xs font-bold ${
                   targetFormat === "jpeg"
-                    ? "bg-indigo-600 text-white"
-                    : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"
+                    ? "bg-emerald-800 text-white"
+                    : "bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700"
                 }`}
               >
                 JPG (Recommended)
@@ -467,8 +467,8 @@ export default function ImageResizerTool() {
                 onClick={() => setTargetFormat("png")}
                 className={`px-2.5 py-1 rounded-md text-xs font-bold ${
                   targetFormat === "png"
-                    ? "bg-indigo-600 text-white"
-                    : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700"
+                    ? "bg-emerald-800 text-white"
+                    : "bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700"
                 }`}
               >
                 PNG
@@ -501,7 +501,7 @@ export default function ImageResizerTool() {
                     placeholder="e.g. RAHUL SHARMA"
                     value={candidateName}
                     onChange={(e) => setCandidateName(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-bold uppercase"
+                    className="w-full px-3 py-1.5 text-xs rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-stone-900 font-bold uppercase"
                   />
                 </div>
                 <div>
@@ -513,7 +513,7 @@ export default function ImageResizerTool() {
                     placeholder="e.g. 24/10/2026"
                     value={photoDate}
                     onChange={(e) => setPhotoDate(e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-slate-900 font-semibold"
+                    className="w-full px-3 py-1.5 text-xs rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-stone-900 font-semibold"
                   />
                 </div>
               </div>
@@ -522,14 +522,14 @@ export default function ImageResizerTool() {
         </div>
 
         {/* Right: Live Preview & Download Card */}
-        <div className="lg:col-span-5 flex flex-col justify-between p-6 rounded-3xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+        <div className="lg:col-span-5 flex flex-col justify-between p-6 rounded-3xl bg-stone-50 dark:bg-stone-950/60 border border-stone-200 dark:border-stone-800">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
                 Live Result Preview
               </span>
               {isProcessing ? (
-                <span className="inline-flex items-center gap-1 text-xs text-indigo-600 font-semibold animate-pulse">
+                <span className="inline-flex items-center gap-1 text-xs text-emerald-800 font-semibold animate-pulse">
                   <RefreshCw className="w-3.5 h-3.5 animate-spin" /> Processing...
                 </span>
               ) : (
@@ -542,7 +542,7 @@ export default function ImageResizerTool() {
             </div>
 
             {/* Preview Box */}
-            <div className="relative min-h-[260px] max-h-[340px] flex items-center justify-center p-3 rounded-2xl bg-slate-200/50 dark:bg-slate-900/80 border border-slate-300/60 dark:border-slate-800 overflow-hidden">
+            <div className="relative min-h-[260px] max-h-[340px] flex items-center justify-center p-3 rounded-2xl bg-stone-200/50 dark:bg-stone-900/80 border border-stone-300/60 dark:border-stone-800 overflow-hidden">
               {outputUrl ? (
                 <img
                   src={outputUrl}
@@ -550,7 +550,7 @@ export default function ImageResizerTool() {
                   className="max-h-[300px] max-w-full object-contain rounded-lg shadow-md"
                 />
               ) : (
-                <div className="text-center text-slate-400 p-6">
+                <div className="text-center text-stone-400 p-6">
                   <ImageIcon className="w-12 h-12 mx-auto mb-2 opacity-50" />
                   <p className="text-xs font-medium">Koi photo upload karein live preview dekhne ke liye</p>
                 </div>
@@ -560,24 +560,24 @@ export default function ImageResizerTool() {
             {/* Metrics Comparison */}
             {outputUrl && (
               <div className="grid grid-cols-2 gap-3 mt-4 text-xs">
-                <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Original Size</span>
-                  <span className="font-extrabold text-slate-700 dark:text-slate-300 text-sm">
+                <div className="p-3 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+                  <span className="text-stone-400 block text-[10px] uppercase font-bold">Original Size</span>
+                  <span className="font-extrabold text-stone-700 dark:text-stone-300 text-sm">
                     {(originalSize / 1024).toFixed(1)} KB
                   </span>
-                  <span className="block text-[10px] text-slate-400">
+                  <span className="block text-[10px] text-stone-400">
                     {originalDims.w} x {originalDims.h} px
                   </span>
                 </div>
 
-                <div className="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800">
-                  <span className="text-indigo-600 dark:text-indigo-400 block text-[10px] uppercase font-bold">
+                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800">
+                  <span className="text-emerald-800 dark:text-emerald-400 block text-[10px] uppercase font-bold">
                     Compressed Size
                   </span>
-                  <span className="font-black text-indigo-700 dark:text-indigo-300 text-sm">
+                  <span className="font-black text-emerald-900 dark:text-emerald-300 text-sm">
                     {(outputSize / 1024).toFixed(1)} KB
                   </span>
-                  <span className="block text-[10px] text-indigo-500 dark:text-indigo-400">
+                  <span className="block text-[10px] text-emerald-600 dark:text-emerald-400">
                     {targetWidth} x {targetHeight} px
                   </span>
                 </div>
@@ -591,7 +591,7 @@ export default function ImageResizerTool() {
               type="button"
               onClick={handleDownload}
               disabled={!outputUrl || isProcessing}
-              className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.98]"
+              className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-800 via-emerald-900 to-teal-800 hover:from-emerald-900 hover:to-teal-900 text-white font-extrabold text-sm shadow-lg shadow-emerald-800/30 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed transition-all active:scale-[0.98]"
             >
               <Download className="w-4 h-4" />
               Download Resized Photo ({(outputSize / 1024).toFixed(1)} KB)

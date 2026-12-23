@@ -1,4 +1,4 @@
-const { ExamCategory, Course, ComputerCourseExam, StudyMaterial } = require('../models');
+const { ExamCategory, Course, StudyMaterial } = require('../models');
 const { validationResult } = require('express-validator');
 
 // @desc    Get all categories (public)
@@ -54,10 +54,7 @@ exports.getCategory = async (req, res, next) => {
     // Get exam count and study material count for each course
     const coursesWithData = await Promise.all(
       courses.map(async (course) => {
-        const examCount = await ComputerCourseExam.countDocuments({
-          courseId: course._id,
-          isActive: true
-        });
+        const examCount = 0;
 
         const studyMaterialCount = await StudyMaterial.countDocuments({
           courseId: course._id,

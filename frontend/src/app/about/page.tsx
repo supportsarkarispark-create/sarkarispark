@@ -77,26 +77,26 @@ export default function AboutPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between">
+    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 text-stone-900 dark:text-stone-100 flex flex-col justify-between">
       <div>
         <Navbar />
 
         {/* Compact Hero */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-indigo-900 via-indigo-950 to-slate-950 text-white py-14 md:py-16 border-b border-indigo-900/50">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-500/20 via-transparent to-transparent pointer-events-none" />
+        <section className="relative overflow-hidden bg-gradient-to-b from-emerald-950 via-emerald-950 to-stone-950 text-white py-14 md:py-16 border-b border-emerald-950/50">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-600/20 via-transparent to-transparent pointer-events-none" />
           
           <div className="container mx-auto px-4 max-w-5xl relative z-10 text-center">
-            <div className="inline-flex items-center gap-2 bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 rounded-full px-4 py-1 text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 bg-emerald-600/20 border border-emerald-400/30 text-emerald-300 rounded-full px-4 py-1 text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               Sarkari Spark Overview
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 text-white">
               {title}
             </h1>
-            <p className="text-base md:text-xl text-indigo-200 font-medium mb-4 max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-emerald-200 font-medium mb-4 max-w-2xl mx-auto">
               {subtitle}
             </p>
-            <p className="text-sm md:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-sm md:text-base text-stone-300 max-w-3xl mx-auto leading-relaxed">
               {description}
             </p>
 
@@ -104,15 +104,15 @@ export default function AboutPage() {
             <div className="mt-8 grid grid-cols-3 gap-3 md:gap-6 max-w-2xl mx-auto">
               <div className="bg-white/5 border border-white/10 rounded-xl p-3 md:p-4 backdrop-blur-md">
                 <div className="text-2xl md:text-3xl font-extrabold text-amber-400">{stats.years}</div>
-                <div className="text-xs text-slate-300 font-medium mt-1">Years of Trust</div>
+                <div className="text-xs text-stone-300 font-medium mt-1">Years of Trust</div>
               </div>
               <div className="bg-white/5 border border-white/10 rounded-xl p-3 md:p-4 backdrop-blur-md">
                 <div className="text-2xl md:text-3xl font-extrabold text-emerald-400">{stats.students}</div>
-                <div className="text-xs text-slate-300 font-medium mt-1">Aspirants Guided</div>
+                <div className="text-xs text-stone-300 font-medium mt-1">Aspirants Guided</div>
               </div>
               <div className="bg-white/5 border border-white/10 rounded-xl p-3 md:p-4 backdrop-blur-md">
-                <div className="text-2xl md:text-3xl font-extrabold text-blue-400">{stats.successRate}</div>
-                <div className="text-xs text-slate-300 font-medium mt-1">Success Ratio</div>
+                <div className="text-2xl md:text-3xl font-extrabold text-emerald-400">{stats.successRate}</div>
+                <div className="text-xs text-stone-300 font-medium mt-1">Success Ratio</div>
               </div>
             </div>
           </div>
@@ -123,29 +123,29 @@ export default function AboutPage() {
           
           {/* Mission & Vision (2-Column Simple Grid) */}
           <div className="grid md:grid-cols-2 gap-6">
-            <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-shadow">
+            <Card className="border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-sm hover:shadow-md transition-shadow">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold">
+                  <div className="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-800 dark:text-emerald-400 font-bold">
                     <Target className="w-5 h-5" />
                   </div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">{mission.title}</h2>
+                  <h2 className="text-xl font-bold text-stone-900 dark:text-white">{mission.title}</h2>
                 </div>
-                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                <p className="text-stone-600 dark:text-stone-300 text-sm leading-relaxed">
                   {mission.content}
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:shadow-md transition-shadow">
+            <Card className="border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-sm hover:shadow-md transition-shadow">
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/50 flex items-center justify-center text-purple-600 dark:text-purple-400 font-bold">
+                  <div className="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-800 dark:text-emerald-400 font-bold">
                     <Compass className="w-5 h-5" />
                   </div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white">{vision.title}</h2>
+                  <h2 className="text-xl font-bold text-stone-900 dark:text-white">{vision.title}</h2>
                 </div>
-                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                <p className="text-stone-600 dark:text-stone-300 text-sm leading-relaxed">
                   {vision.content}
                 </p>
               </CardContent>
@@ -178,9 +178,9 @@ export default function AboutPage() {
                     <div className="inline-block text-xs font-semibold tracking-wider text-amber-800 dark:text-amber-300 uppercase mb-1">
                       Leadership Spotlight
                     </div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">{founder.name}</h3>
+                    <h3 className="text-xl font-bold text-stone-900 dark:text-white">{founder.name}</h3>
                     <p className="text-sm font-medium text-amber-700 dark:text-amber-400 mb-2">{founder.role}</p>
-                    <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <p className="text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
                       {founder.description}
                     </p>
                   </div>
@@ -192,10 +192,10 @@ export default function AboutPage() {
           {/* Core Highlights (4-Point Simple Grid) */}
           <div>
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-2xl font-bold text-stone-900 dark:text-white tracking-tight">
                 Why Aspirants Choose Sarkari Spark
               </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
                 Everything required to crack government exams with confidence
               </p>
             </div>
@@ -206,13 +206,13 @@ export default function AboutPage() {
                 return (
                   <div
                     key={idx}
-                    className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col"
+                    className="p-5 rounded-xl border border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-900 shadow-sm flex flex-col"
                   >
-                    <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+                    <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400 flex items-center justify-center mb-3">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="font-semibold text-slate-900 dark:text-white text-sm mb-1">{item.title}</h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mt-auto">
+                    <h3 className="font-semibold text-stone-900 dark:text-white text-sm mb-1">{item.title}</h3>
+                    <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mt-auto">
                       {item.desc}
                     </p>
                   </div>

@@ -21,7 +21,6 @@ import {
   Award,
   CreditCard,
   Home,
-  Laptop,
   Briefcase,
   FileText,
   Building2,
@@ -66,7 +65,6 @@ export default function Navbar() {
   const navLinks = [
     { href: "/", label: "Home", icon: Home },
     { href: "/exams", label: "Exams", icon: BookOpen },
-    { href: "/courses", label: "Computer Courses", icon: Laptop },
     { href: "/latest-jobs", label: "Latest Jobs", icon: Briefcase },
     { href: "/results", label: "Results", icon: Award },
     { href: "/sarkari-kam", label: "Sarkari Kam", icon: Building2 },
@@ -75,43 +73,43 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <nav className="sticky top-0 z-40 w-full border-b border-[#E6E1D6] dark:border-[#24322C] bg-[#FAF8F4]/95 dark:bg-[#0E1412]/95 backdrop-blur-md shadow-xs">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group transition-transform active:scale-95">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-amber-500 shadow-md shadow-indigo-500/20 group-hover:shadow-indigo-500/40 group-hover:scale-105 transition-all duration-300">
-              <GraduationCap className="h-5.5 w-5.5 text-white" />
-              <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-amber-400 text-slate-950 font-black shadow-xs">
-                <Sparkles className="h-2 w-2 text-slate-950 fill-slate-950" />
+            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#065F46] shadow-sm group-hover:bg-[#064E3B] transition-colors">
+              <GraduationCap className="h-5 w-5 text-white" />
+              <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#F59E0B] text-[#1C1917] font-black shadow-xs">
+                <Sparkles className="h-2 w-2 text-[#1C1917] fill-[#1C1917]" />
               </span>
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-1 leading-none">
-                <span className="text-lg sm:text-xl font-black tracking-tight text-slate-900 dark:text-white">
+                <span className="text-lg sm:text-xl font-black tracking-tight text-[#1C1917] dark:text-stone-50">
                   Sarkari
                 </span>
-                <span className="text-lg sm:text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600">
+                <span className="text-lg sm:text-xl font-black tracking-tight text-[#B45309] dark:text-amber-400">
                   Spark
                 </span>
               </div>
-              <span className="text-[9px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-widest mt-0.5 hidden xs:block">
+              <span className="text-[9px] font-bold text-[#065F46] dark:text-emerald-400 uppercase tracking-widest mt-0.5 hidden xs:block">
                 Govt Exam Portal
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-0.5 lg:gap-1.5 bg-background/85 dark:bg-slate-950/75 p-1.5 rounded-full border border-indigo-500/25 dark:border-indigo-500/35 shadow-sm shadow-indigo-500/5 backdrop-blur-md">
+          <div className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-white dark:bg-[#141C19] p-1 rounded-full border border-[#E6E1D6] dark:border-[#24322C] shadow-xs">
             {navLinks.map((link, index) => {
               const isActive = pathname === link.href
               return (
                 <Link
                   key={`desktop-nav-${index}-${link.href}`}
                   href={link.href}
-                  className={`relative flex items-center gap-1.5 text-xs font-semibold px-2.5 py-2 lg:px-3.5 lg:py-2 rounded-full transition-all duration-300 shrink-0 ${isActive
-                      ? "bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-500/25 scale-[1.02]"
-                      : "text-muted-foreground hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/30"
+                  className={`relative flex items-center gap-1.5 text-xs font-semibold px-2.5 py-2 lg:px-3.5 lg:py-2 rounded-full transition-all duration-200 shrink-0 ${isActive
+                      ? "bg-[#065F46] text-white shadow-sm"
+                      : "text-[#57534E] dark:text-stone-300 hover:text-[#065F46] dark:hover:text-emerald-400 hover:bg-[#ECFDF5] dark:hover:bg-[#064E3B]/30"
                     }`}
                 >
                   <link.icon className="h-3.5 w-3.5" />
@@ -217,17 +215,17 @@ export default function Navbar() {
                 <Link href="/login" className="md:hidden">
                   <Button
                     size="sm"
-                    className="h-8 px-3.5 text-xs font-extrabold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs"
+                    className="h-8 px-3.5 text-xs font-extrabold rounded-lg bg-[#065F46] hover:bg-[#064E3B] text-white shadow-xs"
                   >
                     Login
                   </Button>
                 </Link>
                 <div className="hidden md:flex items-center space-x-2">
                   <Link href="/login">
-                    <Button variant="ghost">Login</Button>
+                    <Button variant="ghost" className="text-[#292524] dark:text-stone-200 hover:text-[#065F46] hover:bg-[#ECFDF5] dark:hover:bg-[#064E3B]/30">Login</Button>
                   </Link>
                   <Link href="/register">
-                    <Button>Registration</Button>
+                    <Button className="rounded-lg bg-[#065F46] hover:bg-[#064E3B] text-white font-bold">Registration</Button>
                   </Link>
                 </div>
               </div>
@@ -253,7 +251,7 @@ export default function Navbar() {
         <div className="md:hidden fixed inset-0 z-50 flex">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-stone-950/60 backdrop-blur-sm transition-opacity"
             onClick={() => setIsMenuOpen(false)}
           />
 
@@ -267,14 +265,14 @@ export default function Navbar() {
                   className="flex items-center gap-2"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-amber-500 shadow-sm">
+                  <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#065F46] shadow-sm">
                     <GraduationCap className="h-5 w-5 text-white" />
                   </div>
                   <div className="flex items-center gap-1 leading-none">
-                    <span className="text-base font-black tracking-tight text-slate-900 dark:text-white">
+                    <span className="text-base font-black tracking-tight text-[#1C1917] dark:text-stone-50">
                       Sarkari
                     </span>
-                    <span className="text-base font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500">
+                    <span className="text-base font-black tracking-tight text-[#B45309] dark:text-amber-400">
                       Spark
                     </span>
                   </div>
@@ -291,16 +289,16 @@ export default function Navbar() {
 
               {/* User Greeting / Quick Profile Card */}
               {user ? (
-                <div className="mt-4 p-3.5 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 border border-indigo-500/20">
+                <div className="mt-4 p-3.5 rounded-xl bg-[#ECFDF5] dark:bg-[#064E3B]/30 border border-[#A7F3D0] dark:border-emerald-800/60">
                   <div className="flex items-center gap-3">
                     {user.avatar ? (
                       <img
                         src={getImageUrl(user.avatar)}
                         alt={user.name}
-                        className="h-10 w-10 rounded-full object-cover border-2 border-indigo-500"
+                        className="h-10 w-10 rounded-full object-cover border-2 border-[#065F46]"
                       />
                     ) : (
-                      <div className="h-10 w-10 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-bold flex items-center justify-center text-sm shadow-sm">
+                      <div className="h-10 w-10 rounded-full bg-[#065F46] text-[#FEF3C7] font-bold flex items-center justify-center text-sm shadow-sm">
                         {user.name?.charAt(0)?.toUpperCase() || "U"}
                       </div>
                     )}
@@ -309,17 +307,17 @@ export default function Navbar() {
                       <p className="text-xs text-muted-foreground truncate">{user.email}</p>
                     </div>
                   </div>
-                  <div className="mt-3 pt-3 border-t border-indigo-500/15 flex items-center gap-2">
+                  <div className="mt-3 pt-3 border-t border-[#A7F3D0]/70 dark:border-emerald-800/50 flex items-center gap-2">
                     <Link
                       href="/dashboard"
-                      className="flex-1 py-1.5 text-center text-xs font-semibold rounded-lg bg-indigo-600 text-white shadow-xs"
+                      className="flex-1 py-1.5 text-center text-xs font-semibold rounded-lg bg-[#065F46] text-white shadow-xs"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       Dashboard
                     </Link>
                     <Link
                       href="/profile"
-                      className="flex-1 py-1.5 text-center text-xs font-semibold rounded-lg bg-muted text-foreground hover:bg-muted/80"
+                      className="flex-1 py-1.5 text-center text-xs font-semibold rounded-lg bg-white dark:bg-[#141C19] border border-[#E6E1D6] dark:border-[#24322C] text-foreground hover:bg-muted/80"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       Profile
@@ -327,18 +325,18 @@ export default function Navbar() {
                   </div>
                 </div>
               ) : (
-                <div className="mt-4 p-3.5 rounded-2xl bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/40 dark:to-purple-950/40 border border-indigo-200 dark:border-indigo-900/50 text-center space-y-2.5">
-                  <p className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
-                    🎯 Crack Sarkari Exams with India&apos;s #1 Mock Test Portal
+                <div className="mt-4 p-3.5 rounded-xl bg-[#F4F0E8] dark:bg-[#141C19] border border-[#E6E1D6] dark:border-[#24322C] text-center space-y-2.5">
+                  <p className="text-xs font-semibold text-[#292524] dark:text-stone-200">
+                    Bilingual Mock Tests, Jobs & Free Form Tools
                   </p>
                   <div className="grid grid-cols-2 gap-2">
                     <Link href="/login" onClick={() => setIsMenuOpen(false)}>
-                      <Button variant="outline" size="sm" className="w-full text-xs font-bold rounded-xl">
+                      <Button variant="outline" size="sm" className="w-full text-xs font-bold rounded-lg">
                         Login
                       </Button>
                     </Link>
                     <Link href="/register" onClick={() => setIsMenuOpen(false)}>
-                      <Button size="sm" className="w-full text-xs font-bold rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs">
+                      <Button size="sm" className="w-full text-xs font-bold rounded-lg bg-[#065F46] hover:bg-[#064E3B] text-white shadow-xs">
                         Registration
                       </Button>
                     </Link>
@@ -358,7 +356,7 @@ export default function Navbar() {
                       key={`mobile-nav-${index}-${link.href}`}
                       href={link.href}
                       className={`flex items-center space-x-3 py-2.5 px-3.5 rounded-xl text-sm font-semibold transition-all ${isActive
-                          ? "bg-indigo-600 text-white shadow-sm"
+                          ? "bg-[#065F46] text-white shadow-sm"
                           : "text-muted-foreground hover:text-foreground hover:bg-muted/70"
                         }`}
                       onClick={() => setIsMenuOpen(false)}
@@ -374,12 +372,12 @@ export default function Navbar() {
                 {user && (
                   <Link
                     href="/payment"
-                    className="flex items-center space-x-3 py-2.5 px-3.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500/15 via-purple-500/15 to-indigo-500/15 border border-amber-500/30 text-amber-700 dark:text-amber-300 shadow-xs"
+                    className="flex items-center space-x-3 py-2.5 px-3.5 rounded-xl text-sm font-bold bg-[#FFFBEB] dark:bg-[#78350F]/30 border border-[#FCD34D] dark:border-[#92400E] text-[#92400E] dark:text-amber-300 shadow-xs"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    <Crown className="h-4 w-4 text-amber-500 shrink-0" />
+                    <Crown className="h-4 w-4 text-[#D97706] shrink-0" />
                     <span className="flex-1">Get Pro Pass</span>
-                    <span className="text-[10px] uppercase font-black px-1.5 py-0.5 bg-amber-500 text-slate-950 rounded-md">Save 50%</span>
+                    <span className="text-[10px] uppercase font-black px-1.5 py-0.5 bg-[#D97706] text-[#1C1917] rounded-md">Save 50%</span>
                   </Link>
                 )}
 
@@ -423,14 +421,14 @@ export default function Navbar() {
       {/* Cylindrical Floating Mobile Bottom Navigation Bar (Hidden on Admin pages) */}
       {!pathname?.startsWith("/admin") && (
         <div className="md:hidden fixed bottom-3 left-3 right-3 sm:left-6 sm:right-6 z-50 max-w-md mx-auto pointer-events-none">
-          <div className="pointer-events-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] rounded-full px-2.5 py-1.5 ring-1 ring-black/5 dark:ring-white/5">
+          <div className="pointer-events-auto bg-[#FAF8F4]/95 dark:bg-[#141C19]/95 backdrop-blur-xl border border-[#D6D0C4] dark:border-[#24322C] shadow-[0_12px_36px_rgba(28,25,23,0.16)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] rounded-full px-2.5 py-1.5">
             <div className="grid grid-cols-5 items-center">
               {/* 1. Home */}
               <Link
                 href="/"
                 className={`flex flex-col items-center justify-center py-1 px-1 rounded-full transition-all ${
                   pathname === "/"
-                    ? "text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50 dark:bg-indigo-950/50"
+                    ? "text-[#065F46] dark:text-emerald-400 font-bold bg-[#ECFDF5] dark:bg-[#064E3B]/50"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -443,7 +441,7 @@ export default function Navbar() {
                 href="/exams"
                 className={`flex flex-col items-center justify-center py-1 px-1 rounded-full transition-all ${
                   pathname?.startsWith("/exams")
-                    ? "text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50 dark:bg-indigo-950/50"
+                    ? "text-[#065F46] dark:text-emerald-400 font-bold bg-[#ECFDF5] dark:bg-[#064E3B]/50"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -456,10 +454,10 @@ export default function Navbar() {
                 href="/payment"
                 className="flex flex-col items-center justify-center py-0.5 -mt-3.5 group"
               >
-                <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 via-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/35 border-2 border-background group-hover:scale-105 transition-transform">
-                  <Crown className="h-5 w-5 fill-slate-950" />
+                <div className="w-11 h-11 rounded-full bg-[#D97706] text-[#1C1917] flex items-center justify-center shadow-lg shadow-amber-700/30 border-2 border-[#FAF8F4] dark:border-[#0E1412] group-hover:scale-105 transition-transform">
+                  <Crown className="h-5 w-5 fill-[#1C1917]" />
                 </div>
-                <span className="text-[9px] font-black text-amber-600 dark:text-amber-400 mt-0.5 uppercase tracking-wide">
+                <span className="text-[9px] font-black text-[#92400E] dark:text-amber-400 mt-0.5 uppercase tracking-wide">
                   Pro
                 </span>
               </Link>
@@ -469,7 +467,7 @@ export default function Navbar() {
                 href="/latest-jobs"
                 className={`flex flex-col items-center justify-center py-1 px-1 rounded-full transition-all ${
                   pathname?.startsWith("/latest-jobs")
-                    ? "text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50 dark:bg-indigo-950/50"
+                    ? "text-[#065F46] dark:text-emerald-400 font-bold bg-[#ECFDF5] dark:bg-[#064E3B]/50"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -482,7 +480,7 @@ export default function Navbar() {
                 href="/account"
                 className={`flex flex-col items-center justify-center py-1 px-1 rounded-full transition-all ${
                   pathname === "/account"
-                    ? "text-indigo-600 dark:text-indigo-400 font-bold bg-indigo-50 dark:bg-indigo-950/50"
+                    ? "text-[#065F46] dark:text-emerald-400 font-bold bg-[#ECFDF5] dark:bg-[#064E3B]/50"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >

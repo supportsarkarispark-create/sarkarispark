@@ -105,18 +105,18 @@ export default function PdfCompressorTool() {
   }
 
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden p-6 md:p-8">
+    <div className="bg-white dark:bg-stone-900 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xl overflow-hidden p-6 md:p-8">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-slate-100 dark:border-slate-800 gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-stone-100 dark:border-stone-800 gap-4">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-400 text-xs font-bold mb-2">
             <Minimize2 className="w-3.5 h-3.5" />
             Fast Client-Side Compression
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-white tracking-tight">
             Sarkari PDF Size Decreaser & Compressor
           </h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-sm text-stone-500 dark:text-stone-400 mt-1">
             Marksheet, caste certificate ya document ka PDF size 100KB, 200KB ya 300KB ke andar reduce karein.
           </p>
         </div>
@@ -150,14 +150,14 @@ export default function PdfCompressorTool() {
             <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg shadow-emerald-600/30 group-hover:scale-110 transition-transform">
               <FileText className="w-7 h-7" />
             </div>
-            <p className="text-base font-extrabold text-slate-900 dark:text-white">
+            <p className="text-base font-extrabold text-stone-900 dark:text-white">
               {file ? file.name : "PDF File Yahan Select Karein"}
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
               Supports any PDF document (Marksheet, Certificate, Form)
             </p>
             {file && (
-              <span className="inline-block mt-3 px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300">
+              <span className="inline-block mt-3 px-3 py-1 rounded-full bg-stone-200 dark:bg-stone-800 text-xs font-bold text-stone-700 dark:text-stone-300">
                 Original Size: {(originalSize / 1024).toFixed(1)} KB ({(originalSize / (1024 * 1024)).toFixed(2)} MB)
               </span>
             )}
@@ -165,7 +165,7 @@ export default function PdfCompressorTool() {
 
           {/* Compression Presets */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-3">
+            <label className="block text-xs font-bold text-stone-700 dark:text-stone-300 uppercase tracking-wider mb-3">
               🎯 Compression Mode Chunein:
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -178,13 +178,13 @@ export default function PdfCompressorTool() {
                 className={`p-3.5 rounded-2xl border text-left transition-all ${
                   compressionLevel === "extreme"
                     ? "border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20"
-                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
+                    : "border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950"
                 }`}
               >
-                <span className="block text-xs font-extrabold text-slate-900 dark:text-white">
+                <span className="block text-xs font-extrabold text-stone-900 dark:text-white">
                   🔥 Super Low Size
                 </span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">
+                <span className="text-[11px] text-stone-500 dark:text-stone-400 block mt-0.5">
                   Target &lt; 100 KB
                 </span>
                 <span className="text-[10px] text-emerald-600 font-bold block mt-1">
@@ -201,13 +201,13 @@ export default function PdfCompressorTool() {
                 className={`p-3.5 rounded-2xl border text-left transition-all ${
                   compressionLevel === "recommended"
                     ? "border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20"
-                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
+                    : "border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950"
                 }`}
               >
-                <span className="block text-xs font-extrabold text-slate-900 dark:text-white">
+                <span className="block text-xs font-extrabold text-stone-900 dark:text-white">
                   ⭐ Recommended
                 </span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">
+                <span className="text-[11px] text-stone-500 dark:text-stone-400 block mt-0.5">
                   Target &lt; 200 KB
                 </span>
                 <span className="text-[10px] text-emerald-600 font-bold block mt-1">
@@ -224,13 +224,13 @@ export default function PdfCompressorTool() {
                 className={`p-3.5 rounded-2xl border text-left transition-all ${
                   compressionLevel === "low"
                     ? "border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20"
-                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950"
+                    : "border-stone-200 dark:border-stone-800 bg-white dark:bg-stone-950"
                 }`}
               >
-                <span className="block text-xs font-extrabold text-slate-900 dark:text-white">
+                <span className="block text-xs font-extrabold text-stone-900 dark:text-white">
                   ✨ High Quality
                 </span>
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-0.5">
+                <span className="text-[11px] text-stone-500 dark:text-stone-400 block mt-0.5">
                   Target &lt; 500 KB
                 </span>
                 <span className="text-[10px] text-emerald-600 font-bold block mt-1">
@@ -241,9 +241,9 @@ export default function PdfCompressorTool() {
           </div>
 
           {/* Custom KB Target */}
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
+          <div className="p-4 rounded-2xl bg-stone-50 dark:bg-stone-800/40 border border-stone-200 dark:border-stone-800">
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <label className="text-xs font-bold text-stone-700 dark:text-stone-300">
                 Custom Target Maximum Size (KB):
               </label>
               <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
@@ -259,7 +259,7 @@ export default function PdfCompressorTool() {
               onChange={(e) => setCustomTargetKb(Number(e.target.value))}
               className="w-full accent-emerald-600 cursor-pointer"
             />
-            <div className="flex justify-between text-[10px] text-slate-400 mt-1 font-semibold">
+            <div className="flex justify-between text-[10px] text-stone-400 mt-1 font-semibold">
               <span>50 KB</span>
               <span>200 KB</span>
               <span>500 KB</span>
@@ -288,9 +288,9 @@ export default function PdfCompressorTool() {
         </div>
 
         {/* Right Column: Result Card */}
-        <div className="lg:col-span-5 flex flex-col justify-between p-6 rounded-3xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+        <div className="lg:col-span-5 flex flex-col justify-between p-6 rounded-3xl bg-stone-50 dark:bg-stone-950/60 border border-stone-200 dark:border-stone-800">
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 block mb-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-stone-500 block mb-4">
               Compression Summary
             </span>
 
@@ -306,9 +306,9 @@ export default function PdfCompressorTool() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                    <span className="text-slate-400 block text-[10px] uppercase font-bold">Pehle (Original)</span>
-                    <span className="font-extrabold text-slate-700 dark:text-slate-300 text-base">
+                  <div className="p-3.5 rounded-xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
+                    <span className="text-stone-400 block text-[10px] uppercase font-bold">Pehle (Original)</span>
+                    <span className="font-extrabold text-stone-700 dark:text-stone-300 text-base">
                       {(originalSize / 1024).toFixed(1)} KB
                     </span>
                   </div>
@@ -324,7 +324,7 @@ export default function PdfCompressorTool() {
                 </div>
               </div>
             ) : (
-              <div className="py-12 text-center text-slate-400">
+              <div className="py-12 text-center text-stone-400">
                 <Minimize2 className="w-12 h-12 mx-auto mb-2 opacity-40" />
                 <p className="text-xs font-medium">PDF file upload karein aur "Compress PDF Now" dabayein</p>
               </div>
@@ -336,7 +336,7 @@ export default function PdfCompressorTool() {
               type="button"
               onClick={handleDownload}
               disabled={!compressedBlobUrl}
-              className="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-extrabold text-sm shadow-md flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+              className="w-full py-3.5 px-6 rounded-2xl bg-stone-900 hover:bg-stone-800 dark:bg-white dark:hover:bg-stone-100 text-white dark:text-stone-900 font-extrabold text-sm shadow-md flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
             >
               <Download className="w-4 h-4" />
               Download Compressed PDF

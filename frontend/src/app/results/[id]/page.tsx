@@ -67,18 +67,18 @@ export default function ResultPage() {
   <title>Result - ${result?.exam?.title || "Exam"}</title>
   <style>
     body { font-family: Arial, sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
-    .header { text-align: center; border-bottom: 3px solid #3b82f6; padding-bottom: 20px; margin-bottom: 30px; }
-    .logo { font-size: 24px; font-weight: bold; color: #3b82f6; }
+    .header { text-align: center; border-bottom: 3px solid #059669; padding-bottom: 20px; margin-bottom: 30px; }
+    .logo { font-size: 24px; font-weight: bold; color: #059669; }
     .subtitle { color: #666; margin-top: 5px; }
     .status { display: inline-block; padding: 8px 20px; border-radius: 20px; font-weight: bold; margin: 20px 0; }
     .status-passed { background: #dcfce7; color: #166534; }
     .status-failed { background: #fee2e2; color: #991b1b; }
     .score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0; }
     .score-card { background: #f8fafc; padding: 20px; border-radius: 10px; text-align: center; }
-    .score-value { font-size: 32px; font-weight: bold; color: #3b82f6; }
+    .score-value { font-size: 32px; font-weight: bold; color: #059669; }
     .score-label { color: #64748b; margin-top: 5px; }
     .section { margin: 30px 0; }
-    .section-title { font-size: 18px; font-weight: bold; color: #1e293b; border-left: 4px solid #3b82f6; padding-left: 15px; margin-bottom: 15px; }
+    .section-title { font-size: 18px; font-weight: bold; color: #1e293b; border-left: 4px solid #059669; padding-left: 15px; margin-bottom: 15px; }
     .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
     .footer { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 2px solid #e2e8f0; color: #64748b; font-size: 12px; }
     @media print { body { padding: 20px; } }
@@ -201,7 +201,7 @@ Correct: ${result.correctAnswers}/${result.totalQuestions}`,
       <Navbar />
 
       {/* Header */}
-      <div className="bg-gradient-to-br from-primary/5 via-purple-500/5 to-blue-500/5">
+      <div className="bg-gradient-to-br from-primary/5 via-teal-600/5 to-teal-600/5">
         <div className="container mx-auto px-4 py-8">
           <div className="flex items-center gap-4 mb-6">
             <Link href="/results">
@@ -266,9 +266,9 @@ Correct: ${result.correctAnswers}/${result.totalQuestions}`,
                       <p className="text-2xl font-bold text-amber-600">{unattempted}</p>
                       <p className="text-sm text-muted-foreground">Unattempted</p>
                     </div>
-                    <div className="p-4 bg-blue-50 rounded-xl">
-                      <Target className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                      <p className="text-2xl font-bold text-blue-600">{accuracy.toFixed(2)}%</p>
+                    <div className="p-4 bg-teal-50 rounded-xl">
+                      <Target className="h-8 w-8 text-emerald-800 mx-auto mb-2" />
+                      <p className="text-2xl font-bold text-emerald-800">{accuracy.toFixed(2)}%</p>
                       <p className="text-sm text-muted-foreground">Accuracy</p>
                     </div>
                   </div>
@@ -333,7 +333,7 @@ Correct: ${result.correctAnswers}/${result.totalQuestions}`,
                           {((totalQuestions - unattempted) / totalQuestions * 100).toFixed(1)}%
                         </span>
                       </div>
-                      <Progress value={((totalQuestions - unattempted) / totalQuestions * 100)} className="bg-muted [&>div]:bg-blue-500" />
+                      <Progress value={((totalQuestions - unattempted) / totalQuestions * 100)} className="bg-muted [&>div]:bg-emerald-600" />
                     </div>
                   </CardContent>
                 </Card>
@@ -453,9 +453,9 @@ Correct: ${result.correctAnswers}/${result.totalQuestions}`,
                                 ))}
                               </div>
                               {answer.question?.explanation && (
-                                <div className="p-3 bg-blue-50 rounded-lg text-sm">
-                                  <span className="font-semibold text-blue-800">Explanation: </span>
-                                  <span className="text-blue-700">{answer.question.explanation}</span>
+                                <div className="p-3 bg-teal-50 rounded-lg text-sm">
+                                  <span className="font-semibold text-emerald-900">Explanation: </span>
+                                  <span className="text-emerald-900">{answer.question.explanation}</span>
                                 </div>
                               )}
                             </div>
@@ -506,7 +506,7 @@ Correct: ${result.correctAnswers}/${result.totalQuestions}`,
                   )}
                   {unattempted > totalQuestions * 0.2 && (
                     <li className="flex items-start gap-2">
-                      <Clock className="h-4 w-4 text-blue-500 mt-0.5" />
+                      <Clock className="h-4 w-4 text-emerald-600 mt-0.5" />
                       <span>Work on time management - try to attempt all questions</span>
                     </li>
                   )}

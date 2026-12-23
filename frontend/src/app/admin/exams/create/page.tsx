@@ -136,9 +136,9 @@ export default function CreateExamPage() {
             <CardTitle className="text-2xl">Create New Exam</CardTitle>
             <CardDescription className="space-y-2">
               <p>Fill in the details to create exams and tests.</p>
-              <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm">
-                <p className="font-medium text-blue-800 mb-1">📋 How to add content:</p>
-                <ul className="list-disc list-inside text-blue-700 space-y-0.5">
+              <div className="p-3 bg-teal-50 border border-teal-200 rounded-lg text-sm">
+                <p className="font-medium text-emerald-900 mb-1">📋 How to add content:</p>
+                <ul className="list-disc list-inside text-emerald-900 space-y-0.5">
                   <li><strong>Exam Group / PYQ:</strong> Creates a folder (e.g., &quot;SSC CGL&quot; or &quot;SSC CGL 2023 PYQ&quot;)</li>
                   <li><strong>Test:</strong> Creates an actual test inside a folder (e.g., &quot;Mock Test 1&quot;)</li>
                   <li><strong>Step 1:</strong> First create Exam Groups / PYQs</li>
@@ -171,7 +171,7 @@ export default function CreateExamPage() {
                     />
                     <div>
                       <p className="font-medium flex items-center gap-2">
-                        <Layers className="h-4 w-4 text-blue-500" />
+                        <Layers className="h-4 w-4 text-emerald-600" />
                         Exam Group / PYQ
                       </p>
                       <p className="text-xs text-muted-foreground">Creates a parent exam that contains multiple tests</p>

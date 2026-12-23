@@ -17,11 +17,7 @@ const {
   adminRoutes,
   settingsRoutes,
   govResultsRoutes,
-  sliderRoutes,
   courseRoutes,
-  computerCourseExamRoutes,
-  computerCourseQuestionRoutes,
-  computerCourseResultRoutes,
   examCategoryRoutes,
   studyMaterialRoutes,
   latestJobRoutes,
@@ -89,11 +85,7 @@ app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/gov-results', govResultsRoutes);
-app.use('/api/sliders', sliderRoutes);
 app.use('/api/courses', courseRoutes);
-app.use('/api/computer-course-exams', computerCourseExamRoutes);
-app.use('/api/computer-course-questions', computerCourseQuestionRoutes);
-app.use('/api/computer-course-results', computerCourseResultRoutes);
 app.use('/api/exam-categories', examCategoryRoutes);
 app.use('/api/study-materials', studyMaterialRoutes);
 app.use('/api/latest-jobs', latestJobRoutes);

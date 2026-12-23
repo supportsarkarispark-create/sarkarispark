@@ -62,9 +62,6 @@ export default function AdminQuestionsPage() {
   const { user } = useAuth()
   const queryClient = useQueryClient()
 
-  // Mode: 'regular' for regular exams, 'computer' for computer course exams
-  const [mode, setMode] = useState<"regular" | "computer">("regular")
-
   // Filter states
   const [selectedExamId, setSelectedExamId] = useState<string>("all")
   const [searchQuery, setSearchQuery] = useState("")
@@ -113,24 +110,12 @@ export default function AdminQuestionsPage() {
   // Fetch all exams for dropdown - filter to show only tests (with parentExamId)
   const { data: examsData, isLoading: examsLoading } = useQuery(
     ["exams"],
-    () => api.get("/exams", { params: { limit: 500 } }),
-    { enabled: mode === "regular" }
-  )
-
-  // Fetch computer course exams for dropdown
-  const { data: computerExamsData, isLoading: computerExamsLoading } = useQuery(
-    ["computer-course-exams"],
-    () => api.get("/computer-course-exams", { params: { limit: 500 } }),
-    { enabled: mode === "computer" }
+    () => api.get("/exams", { params: { limit: 500 } })
   )
 
   // Filter to show only tests (exams with parentExamId), not parent exam groups
   // Also include parent exam title for better identification
   const exams: Exam[] = useMemo(() => {
-    if (mode === "computer") {
-      return computerExamsData?.data?.exams || []
-    }
-
     const allExams = examsData?.data?.exams || []
     const parentExams = allExams.filter((e: any) => !e.parentExamId)
     const tests = allExams.filter((e: any) => e.parentExamId)
@@ -143,19 +128,13 @@ export default function AdminQuestionsPage() {
         parentTitle: parent?.title || "Unknown Group"
       }
     })
-  }, [examsData, computerExamsData, mode])
+  }, [examsData])
 
-  // Fetch questions based on selected exam and mode
+  // Fetch questions based on selected exam
   const { data: questionsData, isLoading: questionsLoading } = useQuery(
-    ["admin-questions", selectedExamId, currentPage, mode],
+    ["admin-questions", selectedExamId, currentPage],
     async () => {
       if (selectedExamId && selectedExamId !== "all" && selectedExamId !== "undefined") {
-        if (mode === "computer") {
-          const response = await api.get(`/computer-course-exams/${selectedExamId}/questions`, {
-            params: { page: currentPage, limit: ITEMS_PER_PAGE }
-          })
-          return response
-        }
         return adminAPI.getQuestions(selectedExamId, { page: currentPage, limit: ITEMS_PER_PAGE })
       }
       return Promise.resolve({ data: { questions: [], total: 0, page: 1, pages: 0 } })
@@ -203,23 +182,6 @@ export default function AdminQuestionsPage() {
   // Mutations
   const createMutation = useMutation(
     async (data: any) => {
-      if (mode === "computer") {
-        // Transform data format for computer course questions
-        const computerData = {
-          examId: data.examId,
-          question: data.question,
-          options: [
-            data.correctOption,
-            ...data.wrongOptions
-          ],
-          correctOption: 0, // First option is always correct in our format
-          explanation: data.explanation,
-          marks: data.marks,
-          difficulty: data.difficulty
-        }
-        const response = await api.post(`/computer-course-questions`, computerData)
-        return response
-      }
       return adminAPI.createQuestion(data)
     },
     {
@@ -228,7 +190,7 @@ export default function AdminQuestionsPage() {
         // Invalidate all admin-questions queries to refresh the list
         queryClient.invalidateQueries({ queryKey: ["admin-questions"] })
         // Refetch current page specifically
-        queryClient.refetchQueries({ queryKey: ["admin-questions", selectedExamId, currentPage, mode] })
+        queryClient.refetchQueries({ queryKey: ["admin-questions", selectedExamId, currentPage] })
         setIsAddDialogOpen(false)
         resetForm()
       },
@@ -246,22 +208,6 @@ export default function AdminQuestionsPage() {
 
   const updateMutation = useMutation(
     async ({ id, data }: { id: string; data: any }) => {
-      if (mode === "computer") {
-        // Transform data format for computer course questions
-        const computerData = {
-          question: data.question,
-          options: [
-            data.correctOption,
-            ...data.wrongOptions
-          ],
-          correctOption: 0,
-          explanation: data.explanation,
-          marks: data.marks,
-          difficulty: data.difficulty
-        }
-        const response = await api.put(`/computer-course-questions/${id}`, computerData)
-        return response
-      }
       return adminAPI.updateQuestion(id, data)
     },
     {
@@ -270,7 +216,7 @@ export default function AdminQuestionsPage() {
         // Invalidate all admin-questions queries to refresh the list
         queryClient.invalidateQueries({ queryKey: ["admin-questions"] })
         // Refetch current page specifically
-        queryClient.refetchQueries({ queryKey: ["admin-questions", selectedExamId, currentPage, mode] })
+        queryClient.refetchQueries({ queryKey: ["admin-questions", selectedExamId, currentPage] })
         setIsEditDialogOpen(false)
         setSelectedQuestion(null)
         resetForm()
@@ -283,10 +229,6 @@ export default function AdminQuestionsPage() {
 
   const deleteMutation = useMutation(
     async (id: string) => {
-      if (mode === "computer") {
-        const response = await api.delete(`/computer-course-questions/${id}`)
-        return response
-      }
       return adminAPI.deleteQuestion(id)
     },
     {
@@ -295,7 +237,7 @@ export default function AdminQuestionsPage() {
         // Invalidate all admin-questions queries to refresh the list
         queryClient.invalidateQueries({ queryKey: ["admin-questions"] })
         // Refetch current page specifically
-        queryClient.refetchQueries({ queryKey: ["admin-questions", selectedExamId, currentPage, mode] })
+        queryClient.refetchQueries({ queryKey: ["admin-questions", selectedExamId, currentPage] })
         setIsDeleteDialogOpen(false)
         setSelectedQuestion(null)
       },
@@ -540,34 +482,6 @@ export default function AdminQuestionsPage() {
           </Button>
         </div>
 
-        {/* Mode Tabs */}
-        <div className="flex gap-2 mb-6">
-          <Button
-            variant={mode === "regular" ? "default" : "outline"}
-            onClick={() => {
-              setMode("regular")
-              setSelectedExamId("all")
-              setCurrentPage(1)
-            }}
-            className="gap-2"
-          >
-            <BookOpen className="h-4 w-4" />
-            Regular Exams
-          </Button>
-          <Button
-            variant={mode === "computer" ? "default" : "outline"}
-            onClick={() => {
-              setMode("computer")
-              setSelectedExamId("all")
-              setCurrentPage(1)
-            }}
-            className="gap-2"
-          >
-            <GraduationCap className="h-4 w-4" />
-            Computer Courses
-          </Button>
-        </div>
-
         {/* Filters */}
         <Card className="mb-6">
           <CardContent className="p-4">
@@ -590,14 +504,14 @@ export default function AdminQuestionsPage() {
                 }}>
                   <SelectTrigger className="w-full">
                     <Filter className="h-4 w-4 mr-2" />
-                    <SelectValue placeholder={mode === "computer" ? "Select Course Test" : "Select Test"} />
+                    <SelectValue placeholder="Select Test" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">{mode === "computer" ? "All Course Tests (Please select one)" : "All Tests (Please select one)"}</SelectItem>
+                    <SelectItem value="all">All Tests (Please select one)</SelectItem>
                     {exams.map((exam: Exam) => (
                       <SelectItem key={exam.id} value={exam.id}>
                         <span className="font-medium">{exam.title}</span>
-                        {mode === "regular" && exam.parentTitle && (
+                        {exam.parentTitle && (
                           <span className="text-muted-foreground ml-2 text-xs">({exam.parentTitle})</span>
                         )}
                       </SelectItem>
@@ -760,7 +674,7 @@ export default function AdminQuestionsPage() {
                               variant="ghost"
                               size="sm"
                               onClick={() => openEditDialog(question)}
-                              className="text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                              className="text-emerald-800 hover:text-emerald-900 hover:bg-teal-50"
                             >
                               <Edit className="h-4 w-4" />
                             </Button>
